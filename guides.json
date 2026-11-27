@@ -87,6 +87,12 @@
           "file": "food-web-quest.html",
           "blurb": "Ride the sun's energy up the food chain, earn 7 stars, then beat the boss quiz.",
           "added": "2026-11-07"
+        },
+        {
+          "title": "Living Planet Expedition",
+          "file": "living-planet-expedition.html",
+          "blurb": "Collect 13 passport stamps on the reef, in a storm, on a farm and in the sky: symbiosis, climate change, sustainable farming, flight and a 10-round final exam.",
+          "added": "2026-11-27"
         }
       ]
     },
@@ -101,6 +107,12 @@
           "file": "decimal-frog-hop.html",
           "blurb": "Help Dot the Frog hop the decimal point to multiply and divide by 10, 100 and 1000, then take a 34-question challenge.",
           "added": "2026-11-03"
+        },
+        {
+          "title": "Algebra Code Breakers",
+          "file": "algebra-code-breakers.html",
+          "blurb": "Crack the algebra code: variables, turning words into expressions, negatives with Pelly the Pelican, substitution, patterns and a 32-question challenge.",
+          "added": "2026-11-27"
         }
       ]
     },

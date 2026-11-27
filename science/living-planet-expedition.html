@@ -1,0 +1,1032 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Living Planet Expedition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: an expedition passport — sticky zone bar, four colour-coded zones (Reef, Storm, Farm, Sky) of story + mini-games that award stamps, then a final exam. */
+:root{
+  --bg:#f1f6fb; --surface:#ffffff; --sunk:#e8eff8; --ink:#14233a; --muted:#56657d; --line:#d4dfec;
+  --reef:#f0426b; --reefsoft:#fde3ea; --storm:#2f6fe0; --stormsoft:#dfe9ff; --farm:#23964a; --farmsoft:#dcf3e3; --sky:#e88a00; --skysoft:#fff0d6;
+  --violet:#7547d6; --violetsoft:#ece4fd; --sea:#1aa6b7; --seasoft:#d8f4f6;
+  --good:#1d8a4b; --bad:#c9334a; --onfill:#ffffff;
+  --display:"Lilita One","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1526; --surface:#162139; --sunk:#111b30; --ink:#e9f0ff; --muted:#9ba9c6; --line:#29385a;
+  --reef:#ff6f8f; --reefsoft:#3b1523; --storm:#7aa6ff; --stormsoft:#15264a; --farm:#5fd38a; --farmsoft:#11331f; --sky:#ffb84a; --skysoft:#3a2a10;
+  --violet:#b391ff; --violetsoft:#261b45; --sea:#55d3e0; --seasoft:#0f3036;
+  --good:#5fd394; --bad:#ff7b8c; --onfill:#0d1526; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1526; --surface:#162139; --sunk:#111b30; --ink:#e9f0ff; --muted:#9ba9c6; --line:#29385a;
+  --reef:#ff6f8f; --reefsoft:#3b1523; --storm:#7aa6ff; --stormsoft:#15264a; --farm:#5fd38a; --farmsoft:#11331f; --sky:#ffb84a; --skysoft:#3a2a10;
+  --violet:#b391ff; --violetsoft:#261b45; --sea:#55d3e0; --seasoft:#0f3036;
+  --good:#5fd394; --bad:#ff7b8c; --onfill:#0d1526; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;padding-inline:16px;padding-block:0 80px}
+.wrap{max-width:940px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.12;text-wrap:balance;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(1.7rem,4.6vw,2.35rem)}
+h3{font-size:1.3rem}
+h4{font-size:1.08rem}
+p{margin:0}
+b,strong{font-weight:800}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.stack{display:grid;gap:14px}
+.mt{margin-top:16px}
+
+/* zone bar */
+.zbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;margin-inline:-16px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.zbar-in{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.zbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.zbar a{flex:none;text-decoration:none;font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:99px;border:2px solid var(--c);color:var(--c);background:var(--surface);white-space:nowrap}
+.zbar a.final{background:var(--violet);border-color:var(--violet);color:var(--onfill)}
+.stampcount{flex:none;font-weight:800;font-size:.85rem;white-space:nowrap}
+
+/* hero */
+.hero{padding-block:40px 10px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--sea)}
+.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);margin-top:6px;color:var(--ink)}
+.hero h1 span{color:var(--sea)}
+.lede{font-size:1.12rem;margin-top:12px;max-width:38em}
+.passport{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.stamp{position:relative;text-decoration:none;color:var(--ink);background:var(--surface);border:2px dashed var(--c);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0;transition:transform .2s}
+.stamp:hover{transform:rotate(-1.5deg) translateY(-2px)}
+.stamp .e{font-size:2.2rem;line-height:1}
+.stamp h3{color:var(--c);font-size:1.25rem}
+.stamp p{font-size:.85rem;color:var(--muted)}
+.stamp .prog{margin-top:6px;height:8px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.stamp .prog b{display:block;height:100%;width:0;background:var(--c);transition:width .6s}
+.stamp .cnt{font-size:.78rem;font-weight:800;color:var(--c)}
+.howto{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;font-size:.9rem}
+.howto span{background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:6px 12px}
+
+/* zone */
+.zone-head{margin-top:60px;border-radius:26px;padding:26px 22px;background:var(--cs);border:2px solid color-mix(in srgb,var(--c) 40%,var(--line));position:relative;overflow:hidden;scroll-margin-top:60px}
+.zone-head .ztag{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--onfill);background:var(--c);padding:3px 12px;border-radius:99px}
+.zone-head h2{margin-top:8px;color:var(--c);font-size:clamp(2rem,6vw,3rem)}
+.zone-head .big{position:absolute;right:16px;top:12px;font-size:clamp(3rem,10vw,5.5rem);line-height:1;opacity:.9}
+.zone-head p{max-width:40em;margin-top:8px}
+.story{margin-top:14px;background:var(--surface);border-radius:16px;padding:14px 16px;border-left:5px solid var(--c);font-size:1.02rem;max-width:44em}
+.story b.t{display:block;font-family:var(--display);font-weight:400;color:var(--c)}
+section.lesson{padding-block:34px 4px;scroll-margin-top:60px}
+.les-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.les-head h3{font-size:1.55rem;color:var(--ink)}
+.badge{margin-left:auto;font-size:.8rem;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:6px;border:1.5px dashed var(--line);padding:3px 10px;border-radius:99px}
+.badge i{font-style:normal;font-size:1.1rem;filter:grayscale(1);opacity:.4;transition:all .4s}
+.badge.on{color:var(--c);border-style:solid;border-color:var(--c)}
+.badge.on i{filter:none;opacity:1;transform:scale(1.2) rotate(-8deg)}
+.intro{max-width:44em;margin-bottom:14px}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{border-radius:16px;padding:14px;background:var(--surface);border:2px solid var(--line);min-width:0}
+.card .e{font-size:1.9rem;line-height:1}
+.card h4{margin-top:4px}
+.card p{font-size:.93rem;margin-top:4px}
+.sym{font-family:var(--display);font-size:1.5rem;letter-spacing:.04em}
+.analogy{margin-top:8px;font-size:.88rem;background:var(--sunk);border-radius:10px;padding:8px 10px}
+.analogy::before{content:"💡 Think of it like: ";font-weight:800}
+.note{border-radius:14px;padding:12px 14px;background:var(--skysoft);border:1.5px solid color-mix(in srgb,var(--sky) 45%,var(--line));margin-top:14px}
+.note b.t{display:block;font-family:var(--display);font-weight:400;font-size:1.1rem}
+.fix-note{background:var(--violetsoft);border-color:color-mix(in srgb,var(--violet) 40%,var(--line))}
+.pill{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;padding:2px 9px;border-radius:7px}
+.btn{border:none;background:var(--c,var(--sea));color:var(--onfill);padding:10px 18px;border-radius:12px;font-weight:800;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--c,var(--sea));border:2px solid var(--c,var(--sea))}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.msg{font-weight:800;min-height:1.6em}
+.msg.good{color:var(--good)} .msg.bad{color:var(--bad)}
+.def{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.def dt{font-family:var(--display);color:var(--c)}
+.def dd{margin:0}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.vs .mid{align-self:center;font-family:var(--display);font-size:1.6rem;color:var(--muted)}
+
+/* detective */
+.det{display:grid;gap:14px}
+.det-scn{font-size:1.05rem;background:var(--sunk);border-radius:14px;padding:14px}
+.det-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.org{border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;background:var(--surface)}
+.org .e{font-size:2.6rem;line-height:1}
+.org b{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem;margin:4px 0 8px}
+.pm{display:flex;justify-content:center;gap:6px}
+.pm button{width:52px;height:44px;border-radius:12px;border:2.5px solid var(--line);background:var(--bg);font-family:var(--display);font-size:1.4rem}
+.pm button.sel{border-color:var(--reef);background:var(--reefsoft);color:var(--reef)}
+.pm button.right{border-color:var(--good);background:var(--farmsoft);color:var(--good)}
+.pm button.wrong{border-color:var(--bad);background:var(--reefsoft);color:var(--bad);text-decoration:line-through}
+.det-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:800}
+.verdict{border-radius:14px;padding:12px 14px;font-weight:600}
+.verdict.good{background:var(--farmsoft);border-left:5px solid var(--good)}
+.verdict.bad{background:var(--reefsoft);border-left:5px solid var(--bad)}
+
+/* coral */
+.tank{position:relative;height:190px;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--sea) calc(30% + var(--heat,0)*1%),#7ec8ff);transition:background .4s}
+.tank .floor{position:absolute;left:0;right:0;bottom:0;height:42px;background:#e7d7a8}
+.tank .corals{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:space-around;font-size:3rem;transition:filter .5s}
+.tank .fish{position:absolute;inset:0;font-size:1.7rem;transition:opacity .6s}
+.tank .fish span{position:absolute}
+@media (prefers-reduced-motion:no-preference){.tank .fish span{animation:swim 7s ease-in-out infinite alternate}.tank .fish span:nth-child(2){animation-duration:9s}.tank .fish span:nth-child(3){animation-duration:6s}}
+@keyframes swim{to{transform:translateX(60px)}}
+.temp{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.temp input{flex:1;min-width:180px;accent-color:var(--reef)}
+.temp output{font-family:var(--display);font-size:1.6rem;min-width:86px}
+
+/* sea level */
+.coast{position:relative;height:230px;border-radius:18px;overflow:hidden;background:linear-gradient(#bfe4ff,#e6f5ff)}
+.coast .land{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(170deg,transparent 0 22%,#f1dfa6 22% 48%,#8fc27a 48%)}
+.coast .water{position:absolute;left:0;right:0;bottom:0;height:20%;background:rgba(32,128,214,.72);transition:height .3s;border-top:3px solid rgba(255,255,255,.7)}
+.coast .lm{position:absolute;text-align:center;font-size:.72rem;font-weight:800;color:#13304e;line-height:1.1;transition:all .4s}
+.coast .lm span{display:block;font-size:1.9rem}
+.coast .lm.gone{opacity:.45;filter:grayscale(1)}
+.causes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gauge{display:flex;align-items:center;gap:10px;background:var(--sunk);border-radius:14px;padding:10px 12px;font-size:.9rem}
+.gauge .ic{font-size:1.8rem;transition:transform .3s}
+
+/* hurricane + farm toggles */
+.toggles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tog{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transition:all .2s;min-width:0}
+.tog .e{font-size:1.5rem;line-height:1}
+.tog b{font-size:.95rem}
+.tog small{font-size:.8rem;color:var(--muted);line-height:1.35}
+.tog[aria-pressed="true"]{border-color:var(--c);background:var(--cs)}
+.tog.harm[aria-pressed="true"]{border-color:var(--bad);background:var(--reefsoft)}
+.tog .st{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tog[aria-pressed="true"] .st{color:var(--c)}
+.tog.harm[aria-pressed="true"] .st{color:var(--bad)}
+.bars{display:grid;gap:10px;margin-top:14px}
+.barrow{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:.9rem;font-weight:700}
+.track{height:16px;border-radius:99px;background:var(--sunk);overflow:hidden;border:1px solid var(--line)}
+.track b{display:block;height:100%;width:0;border-radius:99px;transition:width .8s ease;background:var(--good)}
+.storyout{margin-top:12px;font-weight:700;min-height:3em}
+
+/* forces */
+.skybox{position:relative;height:230px;border-radius:18px;overflow:hidden;background:linear-gradient(#7cc4ff,#d8efff)}
+.skybox .cloud{position:absolute;font-size:2rem;opacity:.9}
+.skybox .plane{position:absolute;left:42%;font-size:2.8rem;transition:top .25s linear,transform .3s}
+.skybox .arrowf{position:absolute;font-weight:800;font-size:.75rem;color:#0b2a4a}
+.skybox .ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:#6fb35a}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.sl label{display:flex;justify-content:space-between;font-weight:800;font-size:.92rem}
+.sl input{width:100%;accent-color:var(--sky)}
+.state{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.state span{padding:4px 10px;border-radius:99px;background:var(--sunk);font-size:.82rem;font-weight:800;color:var(--muted)}
+.state span.got{background:var(--skysoft);color:var(--sky)}
+.forces4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.force{border-radius:14px;padding:12px;text-align:center;background:var(--surface);border:2px solid var(--line)}
+.force .e{font-size:1.8rem;line-height:1}
+.force .fn{display:block;font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--sky)}
+.force p{font-size:.85rem}
+
+/* timeline */
+.tl{position:relative;display:grid;gap:10px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:4px;border-radius:4px;background:linear-gradient(var(--sky),var(--violet))}
+.ev{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.ev::before{content:"";position:absolute;left:-24px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--sky)}
+.ev .yr{font-family:var(--display);color:var(--sky);font-size:1.1rem;white-space:nowrap}
+.ev .ic{font-size:1.5rem;grid-row:span 2}
+.ev p{font-size:.93rem}
+
+/* questions */
+.q{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:18px}
+.q + .q{margin-top:12px}
+.q-stem{font-weight:800;margin-bottom:12px;display:flex;gap:10px}
+.qn{font-family:var(--display);font-weight:400;color:var(--violet);flex:none}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;transition:border-color .15s,background .15s;font-size:.96rem}
+.opt:hover:not(:disabled){border-color:var(--violet)}
+.opt.sel{border-color:var(--violet);background:var(--violetsoft);font-weight:800}
+.opt.right{border-color:var(--good);background:var(--farmsoft)}
+.opt.wrong{border-color:var(--bad);background:var(--reefsoft);text-decoration:line-through}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.tf .opt{text-align:center;font-weight:800}
+.tfrow{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px;align-items:center}
+.tfrow + .tfrow{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.fb{display:none;margin-top:10px;font-size:.93rem;padding:10px 12px;border-radius:10px}
+.fb.show{display:block}
+.fb.good{background:var(--farmsoft);border-left:4px solid var(--good)}
+.fb.bad{background:var(--reefsoft);border-left:4px solid var(--bad)}
+.tfrow .fb{grid-column:1/-1;margin-top:0}
+
+/* drag and drop */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:12px;border-radius:14px;border:2px dashed var(--line);background:var(--sunk);margin-bottom:12px}
+.pool:empty::after{content:"All placed! Press check.";color:var(--muted);font-size:.88rem;align-self:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;background:var(--surface);border:2px solid var(--violet);font-size:.92rem;font-weight:800;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;max-width:100%}
+.chip.dragging{opacity:.4}
+.chip.ghost{position:fixed;z-index:999;pointer-events:none;opacity:.94;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.chip .x{border:none;background:var(--reefsoft);color:var(--bad);width:22px;height:22px;border-radius:50%;font-size:.7rem;display:grid;place-items:center;padding:0;flex:none}
+.chip.locked{cursor:default}
+.chip.right{border-color:var(--good);background:var(--farmsoft)}
+.chip.wrong{border-color:var(--bad);background:var(--reefsoft)}
+.chip .fix{font-size:.74rem;color:var(--bad);font-weight:800}
+.bins{display:grid;gap:12px}
+.zone{border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--surface);transition:all .15s;min-width:0}
+.zone.over{border-color:var(--sky);background:var(--skysoft);transform:scale(1.01)}
+.zone h4{margin:0 0 8px}
+.zone .zb{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;align-content:flex-start}
+.matchrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:center}
+.matchrow + .matchrow{margin-top:10px}
+.matchrow .sc{font-size:.95rem}
+.matchrow .zone,.ordrow .zone{padding:6px;border-style:dashed}
+.ordrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.ordrow + .ordrow{margin-top:8px}
+.slotn{font-family:var(--display);font-size:1.3rem;color:var(--sky);width:30px;text-align:center}
+.ordrow .chip{width:100%}
+.ordrow .zone .zb,.matchrow .zone .zb{min-height:44px}
+
+/* final */
+.qsec{margin-top:26px}
+.qsec-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.qsec-head h3{color:var(--violet)}
+.qsec .how{font-size:.92rem;color:var(--muted);margin-bottom:12px}
+.result{font-family:var(--display);font-size:1.2rem}
+.warn{color:var(--sky);font-size:.88rem;font-weight:800}
+.board{position:relative;overflow:hidden;background:var(--violet);color:#fff;border-radius:24px;padding:24px;margin-top:30px}
+.board h3{font-size:1.5rem}
+.board .total{font-family:var(--display);font-size:3.2rem;line-height:1}
+.board .rows{display:grid;gap:6px;margin-top:14px;font-size:.9rem}
+.board .row{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:10px;align-items:center}
+.board .bb{height:8px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:3px}
+.board .bb b{display:block;height:100%;background:#ffd34d;transition:width .6s}
+.board .btn{background:#fff;color:#4a2a99}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;z-index:60;transition:transform .4s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+@media (max-width:780px){
+  .passport{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3,.toggles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid4,.forces4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2,.causes,.sliders{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}.vs .mid{justify-self:center}
+  .matchrow{grid-template-columns:1fr}
+  .tfrow{grid-template-columns:1fr}
+  .barrow{grid-template-columns:110px minmax(0,1fr) 42px}
+}
+@media (max-width:460px){
+  .grid3,.toggles,.passport{grid-template-columns:1fr}
+  .det-pair{grid-template-columns:1fr}
+}
+</style>
+
+<div class="zbar"><div class="zbar-in">
+  <nav aria-label="Zones">
+    <a href="#reef" style="--c:var(--reef)">🪸 Reef</a>
+    <a href="#storm" style="--c:var(--storm)">🌀 Storm</a>
+    <a href="#farm" style="--c:var(--farm)">🌱 Farm</a>
+    <a href="#sky" style="--c:var(--sky)">✈️ Sky</a>
+    <a href="#final" class="final">⭐ Final exam</a>
+  </nav>
+  <span class="stampcount" id="stampCount">🎟️ 0/13</span>
+</div></div>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Science · Adiaha's expedition passport</div>
+  <h1>Living Planet <span>Expedition</span></h1>
+  <p class="lede">Pack your bag, explorer. You'll dive onto a coral reef, chase a hurricane, run a farm and take to the sky. Each zone has stories, experiments and games. Win a game and you earn a stamp in your passport. Collect all 13, then face the final exam.</p>
+  <div class="passport">
+    <a class="stamp" href="#reef" style="--c:var(--reef)"><span class="e">🪸</span><h3>The Reef</h3><p>Living closely together: symbiosis</p><div class="prog"><b data-zone="reef"></b></div><span class="cnt" data-zcnt="reef"></span></a>
+    <a class="stamp" href="#storm" style="--c:var(--storm)"><span class="e">🌀</span><h3>The Storm</h3><p>Climate change and biodiversity</p><div class="prog"><b data-zone="storm"></b></div><span class="cnt" data-zcnt="storm"></span></a>
+    <a class="stamp" href="#farm" style="--c:var(--farm)"><span class="e">🌱</span><h3>The Farm</h3><p>Sustainable agriculture</p><div class="prog"><b data-zone="farm"></b></div><span class="cnt" data-zcnt="farm"></span></a>
+    <a class="stamp" href="#sky" style="--c:var(--sky)"><span class="e">✈️</span><h3>The Sky</h3><p>Flight and its history</p><div class="prog"><b data-zone="sky"></b></div><span class="cnt" data-zcnt="sky"></span></a>
+  </div>
+  <div class="howto"><span>📖 Read the story</span><span>🧪 Try the experiment</span><span>🎮 Win the game to earn a stamp 🎟️</span><span>⭐ Final exam at the end</span></div>
+</header>
+
+<!-- ================= ZONE 1: REEF ================= -->
+<div class="zone-head" id="reef" style="--c:var(--reef);--cs:var(--reefsoft)">
+  <span class="big" aria-hidden="true">🐠</span>
+  <span class="ztag">Zone 1 · The Reef</span>
+  <h2>Living closely together</h2>
+  <p>Some living things don't just share a habitat. They live <b>side by side</b>, every day, for life. Scientists call this <b>symbiosis</b>.</p>
+  <div class="story"><b class="t">Story: a snorkel off Nevis</b>You float face-down over the reef. An orange-and-white clownfish darts into a waving anemone, right into the stinging tentacles, and comes out fine! In the distance a humpback whale glides past with crusty barnacles stuck to its skin. Then you spot a fish with a tiny pale bug clamped to its side, sucking its blood. Three pairs of living things. Three very different relationships. Your mission: find out which is which.</div>
+</div>
+
+<section class="lesson" style="--c:var(--reef);--cs:var(--reefsoft)">
+  <div class="les-head"><h3>The three kinds of symbiosis</h3></div>
+  <p class="intro"><b>Symbiosis</b> is a close relationship between two <b>different species</b>. Scientists use a shorthand: <b>+</b> means the organism benefits, <b>0</b> means it's unaffected, and <b>−</b> means it's harmed.</p>
+  <div class="grid3">
+    <div class="card" style="border-color:var(--farm)">
+      <span class="e">🤝</span><h4 style="color:var(--farm)">Mutualism</h4><div class="sym" style="color:var(--farm)">( + , + )</div>
+      <p><b>The win-win partnership.</b> Both partners gain an advantage.</p>
+      <p><b>Clownfish and sea anemone:</b> the anemone protects the clownfish with stinging tentacles the fish is immune to. In return, the clownfish defends the anemone from butterflyfish and leaves food scraps.</p>
+      <p><b>Bee and flowering plant:</b> the bee drinks sweet, sugary nectar while carrying pollen powder to fertilize the next flower.</p>
+      <div class="analogy">a duet. When two singers harmonise, both of them sound better than they would alone.</div>
+    </div>
+    <div class="card" style="border-color:var(--storm)">
+      <span class="e">🤷</span><h4 style="color:var(--storm)">Commensalism</h4><div class="sym" style="color:var(--storm)">( + , 0 )</div>
+      <p><b>One wins, one shrugs.</b> One organism gains food, transportation or shelter, while the other is unaffected.</p>
+      <p><b>Barnacles and whale:</b> barnacles anchor to the skin of giant whales. As the whale swims through plankton-rich currents, the barnacle filter-feeds on floating food. The whale feels no pain and suffers no harm.</p>
+      <div class="analogy">hitching a ride on a friend's school bus. You get to school; the bus driver doesn't even notice.</div>
+    </div>
+    <div class="card" style="border-color:var(--reef)">
+      <span class="e">🦟</span><h4 style="color:var(--reef)">Parasitism</h4><div class="sym" style="color:var(--reef)">( + , − )</div>
+      <p><b>Benefiting at a cost: the host pays the price.</b> The parasite lives on or inside another organism called the <b>host</b>. It takes nutrients, energy or blood, weakening the host over time.</p>
+      <p><b>Examples:</b> ticks on a dog, fleas on a cat, tapeworms inside an animal's gut.</p>
+      <div class="analogy">a classmate who sneaks a bite of your lunch every single day. You don't starve, but you get weaker, and they never want you to stop bringing lunch!</div>
+    </div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card">
+      <h4>🦁 Predator vs 🪱 parasite</h4>
+      <p>Both get a meal from another animal, so what's the difference? Predators <b>kill their prey immediately</b> for a meal. Parasites <b>keep the host alive</b> for as long as possible, so their food supply continues.</p>
+      <p class="muted" style="font-size:.85rem">Reminder: parasites feed on a living host without wanting to kill it quickly.</p>
+    </div>
+    <div class="card" style="border-color:var(--sky);background:var(--skysoft)">
+      <h4>⭐ The Golden Rule</h4>
+      <p>Look at <b>both organisms separately</b>. Decide whether each one receives <b>(+)</b>, <b>(0)</b> or <b>(−)</b>. Then the two signs tell you the relationship.</p>
+      <p style="font-size:.9rem;margin-top:6px">+ + → mutualism &nbsp;·&nbsp; + 0 → commensalism &nbsp;·&nbsp; + − → parasitism</p>
+    </div>
+  </div>
+</section>
+
+<section class="lesson" style="--c:var(--reef);--cs:var(--reefsoft)">
+  <div class="les-head"><h3>🔍 Relationship detective</h3><span class="badge" data-badge="r1"><i>🎟️</i>stamp</span></div>
+  <p class="intro">Use the Golden Rule. Read the case, give <b>each</b> organism its sign, then reveal. Solve 8 cases. Get 6 right to earn the stamp.</p>
+  <div class="panel det" id="det"></div>
+</section>
+
+<section class="lesson" style="--c:var(--reef);--cs:var(--reefsoft)">
+  <div class="les-head"><h3>🏷️ Sort the relationships</h3><span class="badge" data-badge="r2"><i>🎟️</i>stamp</span></div>
+  <p class="intro">Drag each pair into the right kind of symbiosis.</p>
+  <div class="panel"><div id="symSort"></div><div class="btnrow"><button class="btn" type="button" id="symBtn">Check my sorting</button><span class="msg" id="symMsg"></span></div></div>
+</section>
+
+<!-- ================= ZONE 2: STORM ================= -->
+<div class="zone-head" id="storm" style="--c:var(--storm);--cs:var(--stormsoft)">
+  <span class="big" aria-hidden="true">🌀</span>
+  <span class="ztag">Zone 2 · The Storm</span>
+  <h2>Climate change and biodiversity</h2>
+  <p>The planet is warming. That changes the weather, the seas and the timing of nature. Some species can keep up. Many can't.</p>
+  <div class="story"><b class="t">Story: mystery on the reef</b>Imagine diving into your favourite bay, where bright corals used to teem with fish. Today you find stark white structures and quiet water. What could cause a whole vibrant underwater community to lose its colour and life in just a few weeks? Let's investigate.</div>
+</div>
+
+<section class="lesson" style="--c:var(--storm);--cs:var(--stormsoft)">
+  <div class="les-head"><h3>🌡️ Solve the reef mystery</h3><span class="badge" data-badge="c1"><i>🎟️</i>stamp</span></div>
+  <p class="intro">Here's a secret: corals are animals, and they live in <b>mutualism</b> with tiny algae that live inside them. The algae make food from sunlight and give the coral its bright colours. The coral gives the algae a safe home. Slide the water temperature up and watch what happens. Then cool it back down.</p>
+  <div class="panel">
+    <div class="tank" id="tank"><div class="fish"><span style="left:10%;top:18%">🐠</span><span style="left:45%;top:30%">🐟</span><span style="left:70%;top:14%">🐡</span></div><div class="floor"></div><div class="corals" id="corals">🪸🪸🪸🪸🪸</div></div>
+    <div class="temp"><label for="tempR"><b>Water temperature</b></label><input type="range" id="tempR" min="26" max="33" step="0.5" value="27"><output id="tempO">27 °C</output></div>
+    <p class="msg" id="coralMsg" style="margin-top:6px">Healthy reef. The algae are happy, the coral is colourful and fish are everywhere.</p>
+  </div>
+  <div class="note fix-note"><b class="t">Case solved</b>Your notes guessed <i>pollution</i>. Good thinking, because pollution does stress reefs! But the main culprit is <b>water that stays too hot</b>. Stressed coral spits out its algae, so only the white skeleton shows. That's <b>coral bleaching</b>. If the water cools quickly, the algae can return. If it stays hot, the coral starves and dies.</div>
+</section>
+
+<section class="lesson" style="--c:var(--storm);--cs:var(--stormsoft)">
+  <div class="les-head"><h3>☀️ Weather vs climate</h3><span class="badge" data-badge="c2"><i>🎟️</i>stamp</span></div>
+  <div class="vs">
+    <div class="card" style="border-color:var(--sky)"><span class="e">🌦️</span><h4 style="color:var(--sky)">Weather: short-term</h4><p>What is happening in the atmosphere <b>right now or this week</b>, like a sudden afternoon downpour or a sunny breeze.</p><div class="analogy">your <b>mood</b> today. Happy, grumpy, sleepy. It changes fast.</div></div>
+    <div class="mid">vs</div>
+    <div class="card" style="border-color:var(--storm)"><span class="e">📊</span><h4 style="color:var(--storm)">Climate: long-term pattern</h4><p>The <b>average weather pattern</b> of a region recorded over <b>30 years or more</b>. It tells us what weather is typically expected.</p><div class="analogy">your <b>personality</b>. Who you usually are, year after year.</div></div>
+  </div>
+  <div class="card mt"><h4>🧬 Adaptation</h4><p>A <b>physical feature or behaviour</b> that helps an organism survive in its specific environment. Examples: a cactus storing water, thick fur on a polar bear, birds migrating south for winter, the clownfish's immunity to stings.</p></div>
+  <div class="panel mt"><h4>Weather or climate?</h4><p class="muted" style="font-size:.9rem">Drag each statement to the right box.</p><div id="wcSort" style="margin-top:10px"></div><div class="btnrow"><button class="btn" type="button" id="wcBtn">Check</button><span class="msg" id="wcMsg"></span></div></div>
+</section>
+
+<section class="lesson" style="--c:var(--storm);--cs:var(--stormsoft)">
+  <div class="les-head"><h3>🌧️ Shifting temperatures and rainfall</h3></div>
+  <p class="intro">Climate change is causing <b>average global temperatures to rise</b>. This shifts normal weather cycles across the planet, causing <b>prolonged dry spells</b> and <b>more intense downpours</b>.</p>
+  <div class="grid3">
+    <div class="card"><span class="e">🏜️</span><h4>Longer droughts</h4><p>Freshwater streams dry up faster.</p></div>
+    <div class="card"><span class="e">🌱</span><h4>Thirsty soil</h4><p>Farm soils lose moisture, so crops struggle.</p></div>
+    <div class="card"><span class="e">🦎</span><h4>Stressed wildlife</h4><p>Wild plants and animals lose the water and food they depend on.</p></div>
+  </div>
+</section>
+
+<section class="lesson" style="--c:var(--storm);--cs:var(--stormsoft)">
+  <div class="les-head"><h3>🌊 Rising seas and coastal habitats</h3><span class="badge" data-badge="c3"><i>🎟️</i>stamp</span></div>
+  <p class="intro">Why are oceans rising? There are <b>two reasons</b>. Slide the warming up all the way and watch the coast.</p>
+  <div class="panel">
+    <div class="coast" id="coast">
+      <div class="land"></div>
+      <div class="lm" id="lmNest" style="left:22%;bottom:30%"><span>🐢</span>turtle nest</div>
+      <div class="lm" id="lmWet" style="left:52%;bottom:40%"><span>🌿</span>freshwater wetland</div>
+      <div class="lm" id="lmHome" style="left:78%;bottom:52%"><span>🏠</span>coastal village</div>
+      <div class="water" id="water"></div>
+    </div>
+    <div class="temp"><label for="seaR"><b>Global warming</b></label><input type="range" id="seaR" min="0" max="100" step="1" value="0" style="accent-color:var(--storm)"><output id="seaO">0%</output></div>
+    <div class="causes">
+      <div class="gauge"><span class="ic" id="ice">🧊</span><span><b>1. Melting ice:</b> polar ice caps and glaciers melt, adding extra water to ocean basins.</span></div>
+      <div class="gauge"><span class="ic" id="therm">🌡️</span><span><b>2. Warm water expands:</b> water takes up more space (volume) when it warms, just like the liquid rising in a thermometer.</span></div>
+    </div>
+    <p class="msg" id="seaMsg" style="margin-top:10px">The beach is wide and safe. Sea turtles can lay their eggs.</p>
+  </div>
+</section>
+
+<section class="lesson" style="--c:var(--storm);--cs:var(--stormsoft)">
+  <div class="les-head"><h3>🐦 Why some species struggle to adapt</h3><span class="badge" data-badge="c4"><i>🎟️</i>stamp</span></div>
+  <div class="grid4">
+    <div class="card"><span class="e">⏩</span><h4>Rapid change</h4><p>Natural adaptation takes <b>many generations</b>, but today's climate shifts happen too fast for many animals.</p></div>
+    <div class="card"><span class="e">⛰️</span><h4>No escape route</h4><p>Mountain and island species <b>cannot migrate</b> further upward or inland when temperatures get too hot.</p></div>
+    <div class="card"><span class="e">⏰</span><h4>Broken timing</h4><p>Insect hatching dates may shift <b>before migratory birds arrive</b>, leaving baby birds without enough food.</p></div>
+    <div class="card"><span class="e">🍽️</span><h4>Specialized diets</h4><p>Creatures that eat <b>only one plant or coral</b> can't simply switch food sources when that host vanishes.</p></div>
+  </div>
+  <div class="panel mt"><h4>Match the case to the reason</h4><div id="struggle" style="margin-top:10px"></div><div class="btnrow"><button class="btn" type="button" id="strBtn">Check</button><span class="msg" id="strMsg"></span></div></div>
+</section>
+
+<section class="lesson" style="--c:var(--storm);--cs:var(--stormsoft)">
+  <div class="les-head"><h3>⚡ Ecosystems experience disturbances</h3></div>
+  <p class="intro">A <b>disturbance</b> is a <b>temporary event</b> that causes a major change in an ecosystem. There are natural shocks, like <b>hurricanes, wildfires and floods</b>, and human shocks, like clearing a forest or an oil spill. Healthy ecosystems have evolved to <b>cope with occasional shocks</b>, but <b>frequent or severe</b> disturbances push them toward <b>collapse</b>.</p>
+  <div class="note"><b class="t">Think of it like catching a cold</b>One cold a year? Your body bounces back. A new illness every week, with no time to recover? Your body gets weaker and weaker. Ecosystems work the same way.</div>
+</section>
+
+<section class="lesson" style="--c:var(--storm);--cs:var(--stormsoft)">
+  <div class="les-head"><h3>💪 How biodiversity builds resilience</h3><span class="badge" data-badge="c5"><i>🎟️</i>stamp</span></div>
+  <div class="grid2">
+    <div class="card" style="border-color:var(--bad)"><h4 style="color:var(--bad)">Low biodiversity = fragile</h4><p>If a single pest or fungus attacks a forest with only one tree species, the entire habitat can be <b>wiped out in one season</b>.</p></div>
+    <div class="card" style="border-color:var(--good)"><h4 style="color:var(--good)">High biodiversity = resilient</h4><p>When many different species perform <b>similar ecological roles</b>, others quickly <b>step in</b> if one species declines, keeping the web alive.</p></div>
+  </div>
+  <div class="note"><b class="t">Think of it like a steel pan band</b>If one tenor pan player is sick, another can carry the melody and the song goes on. A band with only one player? Silence.</div>
+  <h4 style="margin-top:22px">Human actions shape recovery</h4>
+  <p class="intro" style="margin-top:4px">Human pressures like <b>deforestation, plastic pollution and overfishing</b> weaken an ecosystem <b>before the storm even arrives</b>. When we <b>protect mangrove swamps, reforest hillsides and create marine protected areas</b>, we give nature the <b>buffer</b> it needs to bounce back.</p>
+  <div class="panel">
+    <h4>Hurricane test: get your island ready</h4>
+    <p class="muted" style="font-size:.9rem">Switch actions on or off, then send the hurricane. Reach 85% recovery to earn the stamp.</p>
+    <div class="toggles mt" id="hurrTog"></div>
+    <div class="btnrow"><button class="btn" type="button" id="hurrBtn">🌀 Send the hurricane</button></div>
+    <div class="bars" id="hurrBars"></div>
+    <p class="storyout" id="hurrSay"></p>
+  </div>
+</section>
+
+<!-- ================= ZONE 3: FARM ================= -->
+<div class="zone-head" id="farm" style="--c:var(--farm);--cs:var(--farmsoft)">
+  <span class="big" aria-hidden="true">🚜</span>
+  <span class="ztag">Zone 3 · The Farm</span>
+  <h2>Sustainable agriculture</h2>
+  <p>Farming for our planet and our future.</p>
+  <div class="story"><b class="t">Story: can we farm forever?</b>Every meal you eat started on a farm. But farming changes natural ecosystems <b>more than any other human activity</b>. Whole forests are cleared for fields, wild animals lose their homes, and rain can wash bare soil into rivers and out toward the coral reefs you met in Zone 1. <b>Sustainable agriculture</b> gives us the tools to protect both our food supply and the Earth. It produces food while caring for soil, water and wildlife.</div>
+</div>
+
+<section class="lesson" style="--c:var(--farm);--cs:var(--farmsoft)">
+  <div class="les-head"><h3>📒 Farm words to know</h3></div>
+  <div class="grid4">
+    <div class="card"><span class="e">♾️</span><h4 style="color:var(--farm)">Sustainability</h4><p>Meeting <b>today's needs</b> without limiting <b>future generations'</b> ability to meet theirs.</p></div>
+    <div class="card"><span class="e">💨</span><h4 style="color:var(--farm)">Soil erosion</h4><p>The <b>movement of soil</b> by water or wind.</p></div>
+    <div class="card"><span class="e">🛡️</span><h4 style="color:var(--farm)">Conservation</h4><p>The careful use and <b>protection</b> of valuable natural resources.</p></div>
+    <div class="card"><span class="e">🌞</span><h4 style="color:var(--farm)">Natural resources</h4><p>Things from nature that people use. Farmers use <b>soil, water and sunlight</b> to grow crops.</p></div>
+  </div>
+  <div class="note"><b class="t">Sustainability is like a family fruit tree</b>Pick the mangoes you need this year, but don't chop the tree down. That way your grandchildren get mangoes too.</div>
+</section>
+
+<section class="lesson" style="--c:var(--farm);--cs:var(--farmsoft)">
+  <div class="les-head"><h3>🟫 Saving our soil and water</h3></div>
+  <p class="intro">Healthy <b>topsoil</b> contains organic matter and nutrients and supports living things. Forming <b>just one inch of topsoil can take hundreds of years</b>, but one heavy storm can wash it away. It's like a savings jar that takes a lifetime to fill and a day to empty.</p>
+  <div class="grid3">
+    <div class="card"><span class="e">〰️</span><h4>Contour plowing</h4><p>Plowing <b>across</b> hillsides rather than straight up and down. The rows act like little walls that slow rain and reduce runoff channels.</p></div>
+    <div class="card"><span class="e">🪜</span><h4>Terracing</h4><p>Creating <b>flat steps</b> on steep slopes. This slows rainwater and lets it soak into the ground.</p></div>
+    <div class="card"><span class="e">🍀</span><h4>Cover crops</h4><p>Planting <b>clover or grass</b> between seasons. Their roots hold the soil and protect it from washing or blowing away.</p></div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card" style="border-color:var(--bad)"><span class="e">💦</span><h4>Sprinklers</h4><p>Spray water into the air. Much of it is lost to <b>evaporation</b> before it reaches plant roots.</p><div class="analogy">throwing a cup of water at someone's face to give them a drink.</div></div>
+    <div class="card" style="border-color:var(--good)"><span class="e">💧</span><h4>Drip irrigation</h4><p>Uses <b>narrow tubes</b> to deliver water slowly to the soil near plants, reducing water lost to evaporation and runoff.</p><div class="analogy">drinking through a straw. Every drop goes where it's needed.</div></div>
+  </div>
+</section>
+
+<section class="lesson" style="--c:var(--farm);--cs:var(--farmsoft)">
+  <div class="les-head"><h3>🫘 Crops, pests and chemicals</h3></div>
+  <div class="grid3">
+    <div class="card"><span class="e">🔄</span><h4>Crop rotation</h4><p>Growing <b>different crops in the same field in sequence</b> (corn this season, beans next). Pests that love one crop lose their food, which <b>disrupts pest life cycles</b>.</p><div class="analogy">a pest's favourite restaurant suddenly changing its whole menu.</div></div>
+    <div class="card"><span class="e">🫛</span><h4>Crop diversity: legumes</h4><p>How does growing <b>legumes like peas or beans</b> help? Their roots hold tiny bacteria that pull <b>nitrogen</b> out of the air and put it into the soil. Nitrogen is a natural fertilizer for the next crop. And that's <b>mutualism</b> (+,+), from Zone 1!</p></div>
+    <div class="card"><span class="e">🐞</span><h4>Integrated Pest Management (IPM)</h4><p>Combines <b>pest monitoring traps</b> and <b>natural predators</b> (like ladybugs that eat aphids), so pesticides are used only carefully, when really needed.</p></div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card" style="border-color:var(--bad)"><span class="e">☠️</span><h4>Reducing harmful chemicals</h4><p>Pesticides and excess fertilizer can <b>wash into streams</b> and harm aquatic creatures like fish, frogs and, further downstream, coral reefs.</p></div>
+    <div class="card"><span class="e">🦋</span><h4>Protecting wild habitat</h4><p>Wildlife and agriculture can thrive side by side when farms are planned with nature in mind: <b>hedgerows</b> and <b>flower strips</b> for pollinators, <b>buffer strips</b> of plants along streams, and patches of forest left standing as wildlife homes.</p></div>
+  </div>
+</section>
+
+<section class="lesson" style="--c:var(--farm);--cs:var(--farmsoft)">
+  <div class="les-head"><h3>🧑‍🌾 Farm builder: run a hillside farm</h3><span class="badge" data-badge="f1"><i>🎟️</i>stamp</span></div>
+  <p class="intro">You manage a farm on a steep hillside above a stream that flows to the sea. Choose your methods, then run a rainy season. Get every meter to 80 or higher to earn the stamp.</p>
+  <div class="panel">
+    <div class="toggles" id="farmTog"></div>
+    <div class="btnrow"><button class="btn" type="button" id="farmBtn">🌧️ Run a rainy season</button></div>
+    <div class="bars" id="farmBars"></div>
+    <p class="storyout" id="farmSay"></p>
+  </div>
+</section>
+
+<section class="lesson" style="--c:var(--farm);--cs:var(--farmsoft)">
+  <div class="les-head"><h3>⚖️ Comparing farming methods</h3><span class="badge" data-badge="f2"><i>🎟️</i>stamp</span></div>
+  <div class="grid2">
+    <div class="card"><span class="e">🏭</span><h4>Industrial farming</h4><p>Some large farms use <b>heavy machinery</b>, <b>single crops</b> over huge areas, <b>intensive plowing</b> and <b>chemical sprays</b>. Intensive plowing and chemical sprays can <b>reduce soil quality</b>.</p></div>
+    <div class="card"><span class="e">🌻</span><h4>Sustainable farming</h4><p>Can use <b>compost</b>, <b>drip irrigation</b>, <b>diverse crops</b> and <b>habitat protection</b> to care for soil, water and wildlife.</p></div>
+  </div>
+  <div class="panel mt"><h4>Which kind of farm?</h4><div id="farmSort" style="margin-top:10px"></div><div class="btnrow"><button class="btn" type="button" id="fsBtn">Check</button><span class="msg" id="fsMsg"></span></div></div>
+</section>
+
+<section class="lesson" style="--c:var(--farm);--cs:var(--farmsoft)">
+  <div class="les-head"><h3>🧩 Farm word match</h3><span class="badge" data-badge="f3"><i>🎟️</i>stamp</span></div>
+  <div class="panel"><div id="farmMatch"></div><div class="btnrow"><button class="btn" type="button" id="fmBtn">Check</button><span class="msg" id="fmMsg"></span></div></div>
+</section>
+
+<!-- ================= ZONE 4: SKY ================= -->
+<div class="zone-head" id="sky" style="--c:var(--sky);--cs:var(--skysoft)">
+  <span class="big" aria-hidden="true">🛩️</span>
+  <span class="ztag">Zone 4 · The Sky</span>
+  <h2>Flight</h2>
+  <p><b>Flight</b> is the action or process of flying through the air. Birds and insects have been flying for millions of years. Even some prehistoric reptiles, like the pterodactyl, could fly. Human flying machines are relatively new!</p>
+  <div class="story"><b class="t">Story: on the runway at RLB airport</b>Your plane rolls to the end of the runway. The engines roar, you're pressed back into your seat, the ground rushes by, and then… the bumping stops. A metal machine heavier than 100 cars is floating on air. How?! Four invisible forces are having a tug-of-war, and the plane is winning.</div>
+</div>
+
+<section class="lesson" style="--c:var(--sky);--cs:var(--skysoft)">
+  <div class="les-head"><h3>🦅 Flying animals</h3><span class="badge" data-badge="s1"><i>🎟️</i>stamp</span></div>
+  <p class="intro">Animals have <b>adaptations</b> for flight. <b>Birds</b> have hollow, lightweight bones, feathers and strong chest muscles. <b>Bats</b> fly on wings made of stretchy skin over long finger bones. <b>Insects</b> beat thin wings super fast (a bee's wings beat about 200 times a second!). Some animals don't truly fly. They <b>glide</b>, using flaps of skin or fins to float down from high places.</p>
+  <div class="panel"><h4>True flyer or glider?</h4><div id="flySort" style="margin-top:10px"></div><div class="btnrow"><button class="btn" type="button" id="flyBtn">Check</button><span class="msg" id="flyMsg"></span></div></div>
+</section>
+
+<section class="lesson" style="--c:var(--sky);--cs:var(--skysoft)">
+  <div class="les-head"><h3>🎛️ The four forces of flight</h3><span class="badge" data-badge="s2"><i>🎟️</i>stamp</span></div>
+  <div class="forces4">
+    <div class="force"><span class="e">⬆️</span><span class="fn">Lift</span><p>Pushes the plane <b>up</b>. Made by the wings.</p></div>
+    <div class="force"><span class="e">⬇️</span><span class="fn">Weight</span><p>Gravity pulling the plane <b>down</b>.</p></div>
+    <div class="force"><span class="e">➡️</span><span class="fn">Thrust</span><p>Pushes the plane <b>forward</b>. Made by engines or propellers.</p></div>
+    <div class="force"><span class="e">⬅️</span><span class="fn">Drag</span><p>Air resistance pulling <b>back</b>.</p></div>
+  </div>
+  <div class="note"><b class="t">How do wings make lift?</b>A wing is curved on top and flatter underneath, and it's tilted slightly up. Air rushing over the curved top moves faster, which lowers the pressure above the wing. The tilted wing also pushes air <b>down</b>, so the air pushes the wing <b>up</b>. Try it: hold a strip of paper under your lip and blow over the top. It rises!</div>
+  <div class="panel mt">
+    <h4>Fly the plane</h4>
+    <p class="muted" style="font-size:.9rem">Weight and drag stay the same. Use thrust and lift to make the plane <b>climb</b>, <b>cruise level</b> and <b>descend</b>. Do all three to earn the stamp.</p>
+    <div class="skybox mt" id="skybox"><span class="cloud" style="left:8%;top:14%">☁️</span><span class="cloud" style="left:58%;top:30%">☁️</span><span class="cloud" style="left:82%;top:10%">☁️</span><span class="plane" id="plane">✈️</span><div class="ground"></div></div>
+    <div class="sliders">
+      <div class="sl"><label for="thrR"><span>➡️ Thrust</span><span id="thrO">50</span></label><input type="range" id="thrR" min="0" max="100" value="50"></div>
+      <div class="sl"><label for="liftR"><span>⬆️ Lift</span><span id="liftO">50</span></label><input type="range" id="liftR" min="0" max="100" value="50"></div>
+    </div>
+    <p class="msg" id="flightMsg" style="margin-top:8px"></p>
+    <div class="state"><span id="stClimb">⬆️ Climb</span><span id="stLevel">➡️ Cruise level</span><span id="stDesc">⬇️ Descend</span></div>
+  </div>
+</section>
+
+<section class="lesson" style="--c:var(--sky);--cs:var(--skysoft)">
+  <div class="les-head"><h3>📜 The history of flight</h3><span class="badge" data-badge="s3"><i>🎟️</i>stamp</span></div>
+  <div class="tl" id="timeline"></div>
+  <div class="grid2 mt">
+    <div class="card"><h4>📅 The busiest day ever</h4><p><b>July 24, 2019</b> was the busiest day in aviation: about <b>225,000 flights</b>, including helicopters, jets, private aircraft and gliders. Why so busy? It was the middle of summer holidays in North America and Europe, when millions of families travel.</p></div>
+    <div class="card"><h4>🚀 Flight of the future</h4><p>As scientists learn more about the principles of flight, expect <b>electric and solar-powered planes</b>, <b>delivery drones</b>, <b>flying taxis</b> that take off straight up, and quieter supersonic jets. Maybe even your idea, <b>flying bicycles</b>!</p></div>
+  </div>
+  <div class="panel mt"><h4>Put history in order</h4><p class="muted" style="font-size:.9rem">Drag the events from oldest (1) to newest (8).</p><div id="tlOrder" style="margin-top:10px"></div><div class="btnrow"><button class="btn" type="button" id="tlBtn">Check</button><span class="msg" id="tlMsg"></span></div></div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="lesson" id="final" style="--c:var(--violet);--cs:var(--violetsoft)">
+  <div class="zone-head" style="margin-top:20px;--c:var(--violet);--cs:var(--violetsoft)">
+    <span class="big" aria-hidden="true">🏆</span>
+    <span class="ztag">Final exam</span>
+    <h2>Expedition final exam</h2>
+    <p>Ten rounds across all four zones. Finish a round, press <b>Check</b>, read the feedback. Your scoreboard waits at the bottom.</p>
+  </div>
+  <div id="quizBody"></div>
+  <div class="board">
+    <canvas class="confetti" id="confetti"></canvas>
+    <div style="position:relative">
+      <div class="eyebrow" style="color:#fff;opacity:.85">Scoreboard</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <h3 id="boardMsg">Check each round to fill your scoreboard</h3>
+        <div class="total" id="total">0%</div>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="btnrow"><button class="btn" id="retake" type="button">Retake with shuffled questions</button></div>
+    </div>
+  </div>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const h=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const praise=["Nailed it!","Correct!","Brilliant!","Spot on!","Yes!","Explorer-level answer!"];
+
+/* ---------- stamps ---------- */
+const ZONES={reef:['r1','r2'],storm:['c1','c2','c3','c4','c5'],farm:['f1','f2','f3'],sky:['s1','s2','s3']};
+const ALL=Object.values(ZONES).flat();
+let got=new Set();
+try{JSON.parse(localStorage.getItem('lpe-stamps')||'[]').forEach(x=>got.add(x));}catch(_){}
+function drawStamps(){
+  $$('.badge').forEach(b=>{const on=got.has(b.dataset.badge); b.classList.toggle('on',on); b.lastChild.textContent=on?'stamped!':'stamp';});
+  Object.entries(ZONES).forEach(([z,ids])=>{const n=ids.filter(i=>got.has(i)).length; $(`[data-zone="${z}"]`).style.width=(n/ids.length*100)+'%'; $(`[data-zcnt="${z}"]`).textContent=`${n} / ${ids.length} stamps`;});
+  $('#stampCount').textContent=`🎟️ ${got.size}/${ALL.length}`;
+}
+let toastT;
+function toast(t){const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2600);}
+function stamp(id){ if(got.has(id))return; got.add(id); try{localStorage.setItem('lpe-stamps',JSON.stringify([...got]));}catch(_){} drawStamps(); toast(got.size===ALL.length?'🏆 All 13 stamps! Passport complete!':'🎟️ Stamp earned! '+got.size+' of '+ALL.length); }
+drawStamps();
+
+/* ---------- drag & drop engine ---------- */
+const DnD=(()=>{
+  let drag=null,ghost=null,offX=0,offY=0,over=null;
+  const pool=c=>document.getElementById(c.dataset.pool);
+  function addX(c){ if(c.querySelector('.x'))return; const x=h('button','x','✕'); x.type='button'; x.setAttribute('aria-label','Send back'); x.addEventListener('click',e=>{e.stopPropagation();back(c);}); x.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true}); c.appendChild(x); }
+  function back(c){ if(c.classList.contains('locked'))return; c.querySelector('.x')?.remove(); pool(c).appendChild(c); }
+  function place(c,z){ const b=z.querySelector('.zb'); const cap=+z.dataset.cap||Infinity; if(b.contains(c))return; const ins=b.querySelectorAll('.chip'); if(ins.length>=cap) back(ins[0]); b.appendChild(c); addX(c); }
+  function setOver(z){ if(over&&over!==z) over.classList.remove('over'); over=z; z&&z.classList.add('over'); }
+  function chip(c){
+    c.draggable=true;
+    c.addEventListener('dragstart',e=>{ if(c.classList.contains('locked')){e.preventDefault();return;} drag=c; e.dataTransfer.effectAllowed='move'; try{e.dataTransfer.setData('text/plain','x');}catch(_){} setTimeout(()=>c.classList.add('dragging'),0); });
+    c.addEventListener('dragend',()=>{ c.classList.remove('dragging'); drag=null; setOver(null); });
+    c.addEventListener('touchstart',e=>{
+      if(c.classList.contains('locked')||e.target.closest('.x'))return;
+      const t=e.touches[0],r=c.getBoundingClientRect(); drag=c; offX=t.clientX-r.left; offY=t.clientY-r.top;
+      ghost=c.cloneNode(true); ghost.classList.add('ghost'); ghost.querySelector('.x')?.remove(); ghost.style.width=r.width+'px';
+      ghost.style.left=(t.clientX-offX)+'px'; ghost.style.top=(t.clientY-offY)+'px'; document.body.appendChild(ghost); c.classList.add('dragging');
+    },{passive:true});
+    c.addEventListener('touchmove',e=>{ if(!ghost)return; e.preventDefault(); const t=e.touches[0]; ghost.style.left=(t.clientX-offX)+'px'; ghost.style.top=(t.clientY-offY)+'px'; const z=document.elementFromPoint(t.clientX,t.clientY)?.closest('.zone'); setOver(z&&z.dataset.group===drag.dataset.group?z:null); },{passive:false});
+    const end=()=>{ if(!ghost)return; ghost.remove(); ghost=null; drag.classList.remove('dragging'); if(over) place(drag,over); setOver(null); drag=null; };
+    c.addEventListener('touchend',end); c.addEventListener('touchcancel',end);
+  }
+  function zone(z){
+    z.addEventListener('dragover',e=>{ if(!drag||drag.dataset.group!==z.dataset.group)return; e.preventDefault(); setOver(z); });
+    z.addEventListener('dragleave',e=>{ if(!z.contains(e.relatedTarget)) z.classList.remove('over'); });
+    z.addEventListener('drop',e=>{ e.preventDefault(); if(drag&&drag.dataset.group===z.dataset.group) place(drag,z); setOver(null); });
+  }
+  return {chip,zone};
+})();
+let gid=0;
+function makeChip(t,k,pid,g){ const c=h('div','chip',`<span>${t}</span>`); c.dataset.key=k; c.dataset.pool=pid; c.dataset.group=g; c.tabIndex=0; DnD.chip(c); return c; }
+function makeZone(g,cap,k,title){ const z=h('div','zone'); z.dataset.group=g; z.dataset.cap=cap; z.dataset.key=k; if(title) z.appendChild(h('h4',null,title)); z.appendChild(h('div','zb')); DnD.zone(z); return z; }
+function lock(root){ root.querySelectorAll('.chip').forEach(c=>{c.classList.add('locked');c.draggable=false;c.querySelector('.x')?.remove();}); }
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function sortActivity(el,bins,items,minw=180){
+  const g='g'+(++gid),pid=g+'-pool'; el.innerHTML='';
+  const pool=h('div','pool'); pool.id=pid; el.appendChild(pool);
+  shuffle(items).forEach(([t,b])=>pool.appendChild(makeChip(t,b,pid,g)));
+  const wrap=h('div','bins'); wrap.style.gridTemplateColumns=`repeat(auto-fit,minmax(${minw}px,1fr))`;
+  bins.forEach((b,i)=>wrap.appendChild(makeZone(g,0,i,b))); el.appendChild(wrap);
+  return {answered:()=>!pool.querySelector('.chip'),grade(){
+    let s=0; el.querySelectorAll('.chip').forEach(c=>{ const z=c.closest('.zone'); if(z&&z.dataset.key===c.dataset.key){c.classList.add('right');s++;} else {c.classList.add('wrong'); c.insertAdjacentHTML('beforeend',`<span class="fix">→ ${strip(bins[c.dataset.key])}</span>`);} });
+    lock(el); return {score:s,max:items.length}; }};
+}
+function matchActivity(el,pairs){
+  const g='g'+(++gid),pid=g+'-pool'; el.innerHTML='';
+  const pool=h('div','pool'); pool.id=pid; el.appendChild(pool);
+  shuffle(pairs.map((p,i)=>[p[0],i])).forEach(([t,i])=>pool.appendChild(makeChip(t,i,pid,g)));
+  shuffle(pairs.map((p,i)=>[p[1],i])).forEach(([sc,i])=>{ const r=h('div','matchrow'); r.appendChild(h('div','sc',sc)); r.appendChild(makeZone(g,1,i)); el.appendChild(r); });
+  return {answered:()=>!pool.querySelector('.chip'),grade(){
+    let s=0; el.querySelectorAll('.zone').forEach(z=>{ const c=z.querySelector('.chip'); if(c&&c.dataset.key===z.dataset.key){c.classList.add('right');s++;} else { if(c)c.classList.add('wrong'); z.insertAdjacentHTML('beforeend',`<span class="fix" style="color:var(--bad);font-size:.78rem;font-weight:800">Answer: ${strip(pairs[z.dataset.key][0])}</span>`);} });
+    lock(el); return {score:s,max:pairs.length}; }};
+}
+function orderActivity(el,steps){
+  const g='g'+(++gid),pid=g+'-pool'; el.innerHTML='';
+  const pool=h('div','pool'); pool.id=pid; el.appendChild(pool);
+  shuffle(steps.map((t,i)=>[t,i])).forEach(([t,i])=>pool.appendChild(makeChip(t,i,pid,g)));
+  steps.forEach((_,i)=>{ const r=h('div','ordrow'); r.appendChild(h('div','slotn',i+1)); r.appendChild(makeZone(g,1,i)); el.appendChild(r); });
+  return {answered:()=>!pool.querySelector('.chip'),grade(){
+    let s=0; el.querySelectorAll('.ordrow .zone').forEach(z=>{ const c=z.querySelector('.chip'); if(c&&c.dataset.key===z.dataset.key){c.classList.add('right');s++;} else if(c){c.classList.add('wrong'); c.insertAdjacentHTML('beforeend',`<span class="fix">→ #${+c.dataset.key+1}</span>`);} });
+    lock(el); return {score:s,max:steps.length}; }};
+}
+function choice(container,opts,answer,why,{multi=false,cls=''}={}){
+  const box=h('div','opts '+cls); const sel=new Set();
+  const order=cls==='tf'?opts.map((t,j)=>({t,j})):shuffle(opts.map((t,j)=>({t,j})));
+  const btns=order.map(o=>{ const b=h('button','opt',o.t); b.type='button'; b.dataset.j=o.j;
+    b.onclick=()=>{ if(multi){sel.has(o.j)?sel.delete(o.j):sel.add(o.j); b.classList.toggle('sel');} else {sel.clear(); sel.add(o.j); btns.forEach(x=>x.classList.remove('sel')); b.classList.add('sel');} };
+    box.appendChild(b); return b; });
+  const fb=h('div','fb'); container.append(box,fb);
+  const ans=multi?new Set(answer):new Set([answer]);
+  return {answered:()=>sel.size>0,grade(){
+    btns.forEach(b=>{const j=+b.dataset.j; b.disabled=true; if(ans.has(j))b.classList.add('right'); else if(sel.has(j))b.classList.add('wrong');});
+    let score,max; if(multi){let hit=0,miss=0; sel.forEach(j=>ans.has(j)?hit++:miss++); max=ans.size; score=Math.max(0,hit-miss);} else {max=1; score=sel.has(answer)?1:0;}
+    const ok=score===max; fb.className='fb show '+(ok?'good':'bad');
+    fb.innerHTML=`<b>${ok?pick(praise):(multi&&score>0?`Partly right (${score}/${max}).`:'Not quite.')}</b> ${why}`;
+    return {score,max}; }};
+}
+/* wire a lesson drag game to a button + stamp */
+function lessonGame(boxSel,btnSel,msgSel,build,need,stampId,winText){
+  let act=build($(boxSel));
+  const b=$(btnSel),m=$(msgSel);
+  b.onclick=()=>{
+    if(b.dataset.done){ act=build($(boxSel)); b.textContent='Check'; delete b.dataset.done; m.textContent=''; m.className='msg'; return; }
+    if(!act.answered()){ m.className='msg bad'; m.textContent='Place every card first.'; return; }
+    const r=act.grade(); const ok=r.score>=Math.min(need,r.max);
+    m.className='msg '+(r.score===r.max?'good':ok?'good':'bad');
+    m.textContent=r.score===r.max?`${winText} ${r.score} / ${r.max}`:`${r.score} / ${r.max}. ${ok?'Stamp earned, but check':'Check'} the red labels, then play again.`;
+    if(ok) stamp(stampId); b.textContent='Play again'; b.dataset.done=1;
+  };
+}
+
+/* ============ ZONE 1 ============ */
+const CASES=[
+ ["🐠","Clownfish","🌺","Sea anemone","The clownfish hides in the anemone's stinging tentacles for protection. It chases away butterflyfish that would eat the anemone and drops food scraps.",["+","+"]],
+ ["🐝","Bee","🌸","Flower","The bee drinks the flower's nectar and carries its pollen to the next flower so it can make seeds.",["+","+"]],
+ ["🦪","Barnacle","🐋","Whale","Barnacles ride on the whale's skin and filter-feed in plankton-rich water. The whale feels no pain and suffers no harm.",["+","0"]],
+ ["🕷️","Tick","🐕","Dog","A tick burrows into a dog's skin and drinks its blood for days. The dog gets itchy and weak, and may get sick.",["+","−"]],
+ ["🐟","Remora","🦈","Shark","A remora sticks to a shark with a sucker, gets a free ride and eats leftover scraps. The shark doesn't seem to notice.",["+","0"]],
+ ["🦐","Cleaner shrimp","🐟","Grouper","The shrimp walks into the grouper's open mouth and eats the parasites stuck to it. The shrimp gets a meal and the grouper gets cleaned.",["+","+"]],
+ ["🪱","Tapeworm","🐄","Cow","A tapeworm lives in the cow's gut and soaks up its digested food. The cow loses nutrients and gets thinner.",["+","−"]],
+ ["🌸","Orchid","🌳","Tree","An orchid grows high on a tree branch to reach sunlight. It takes nothing from the tree, which is unaffected.",["+","0"]],
+ ["🌿","Mistletoe","🌳","Tree","Mistletoe pushes roots into a tree's branches and steals its water and nutrients. The branch weakens.",["+","−"]],
+ ["🪸","Coral","🦠","Tiny algae","Algae live inside coral and make food from sunlight to share. The coral gives the algae a safe home.",["+","+"]],
+ ["🐦","Cattle egret","🐄","Cow","As the cow walks through grass, insects jump up and the egret eats them. The cow isn't helped or harmed.",["+","0"]],
+ ["🫘","Bean plant","🦠","Soil bacteria","Bacteria live in bumps on the bean's roots and turn air into nitrogen fertilizer for the plant. The plant feeds them sugar.",["+","+"]]
+];
+const REL={"++":"Mutualism (+,+)","+0":"Commensalism (+,0)","+−":"Parasitism (+,−)"};
+let detQ=[],detI=0,detScore=0;
+function detStart(){ detQ=shuffle(CASES).slice(0,8); detI=0; detScore=0; detShow(); }
+function detShow(){
+  const el=$('#det'); el.innerHTML='';
+  if(detI>=detQ.length){
+    el.innerHTML=`<h4>Cases closed: ${detScore} / 8</h4><p>${detScore>=6?'🎟️ Detective stamp earned! You used the Golden Rule like a scientist.':'You need 6 to earn the stamp. Remember: judge each organism separately.'}</p>`;
+    if(detScore>=6) stamp('r1');
+    const r=h('div','btnrow'); const b=h('button','btn','New set of cases'); b.type='button'; b.onclick=detStart; r.appendChild(b); el.appendChild(r); return;
+  }
+  const [e1,n1,e2,n2,txt,ans]=detQ[detI];
+  el.appendChild(h('div','det-top',`<span>Case ${detI+1} of 8</span><span>Score: ${detScore}</span>`));
+  el.appendChild(h('div','det-scn',txt));
+  const pair=h('div','det-pair'); const picks=[null,null];
+  [[e1,n1],[e2,n2]].forEach(([e,n],i)=>{
+    const o=h('div','org',`<span class="e">${e}</span><b>${n}</b>`); const pm=h('div','pm');
+    ['+','0','−'].forEach(s=>{ const b=h('button',null,s); b.type='button'; b.setAttribute('aria-label',`${n}: ${s==='+'?'benefits':s==='0'?'unaffected':'harmed'}`);
+      b.onclick=()=>{ if(el.dataset.locked)return; picks[i]=s; pm.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); };
+      pm.appendChild(b); });
+    o.appendChild(pm); pair.appendChild(o);
+  });
+  el.appendChild(pair);
+  const row=h('div','btnrow'); const go=h('button','btn','Reveal'); go.type='button'; const msg=h('span','msg'); row.append(go,msg); el.appendChild(row);
+  const out=h('div'); el.appendChild(out); delete el.dataset.locked;
+  go.onclick=()=>{
+    if(el.dataset.locked){ detI++; detShow(); return; }
+    if(!picks[0]||!picks[1]){ msg.className='msg bad'; msg.textContent='Give both organisms a sign first.'; return; }
+    el.dataset.locked=1;
+    pair.querySelectorAll('.pm').forEach((pm,i)=>pm.querySelectorAll('button').forEach(b=>{ if(b.textContent===ans[i]) b.classList.add('right'); else if(b.classList.contains('sel')) b.classList.add('wrong'); }));
+    const ok=picks[0]===ans[0]&&picks[1]===ans[1]; if(ok) detScore++;
+    out.className='verdict '+(ok?'good':'bad');
+    out.innerHTML=`${ok?'✅ '+pick(praise):'❌ Not quite.'} ${n1} <b>(${ans[0]})</b>, ${n2} <b>(${ans[1]})</b> = <b>${REL[ans.join('')]}</b>.`;
+    msg.textContent=''; go.textContent=detI<7?'Next case →':'See results';
+  };
+}
+detStart();
+
+const SYM=[["🐦 Hummingbird + flower",0],["🍄 Fungus + alga (lichen)",0],["🐜 Ants + acacia tree",0],["🐟 Cleaner fish + big fish",0],["🪺 Bird nesting in a tree",1],["🐢 Sea turtle + barnacles",1],["🕸️ Spider web on a bush",1],["🐒 Monkey riding on a tree branch to travel",1],["🦟 Mosquito biting a person",2],["🐈 Flea on a cat",2],["🩸 Leech on a swimmer",2],["🪳 Lice in hair",2]];
+lessonGame('#symSort','#symBtn','#symMsg',el=>sortActivity(el,['🤝 Mutualism (+,+)','🤷 Commensalism (+,0)','🦟 Parasitism (+,−)'],SYM,180),10,'r2','Perfect sorting!');
+
+/* ============ ZONE 2 ============ */
+let coralHot=false;
+function coral(){
+  const t=+$('#tempR').value; $('#tempO').textContent=t+' °C';
+  const b=clamp((t-29.5)/2.5,0,1);
+  $('#corals').style.filter=`grayscale(${b}) brightness(${1+b*.9}) saturate(${1-b})`;
+  $('.tank .fish').style.opacity=1-b*.85; $('#tank').style.setProperty('--heat',Math.round(b*40));
+  const m=$('#coralMsg');
+  if(t>=32){ coralHot=true; m.className='msg bad'; m.textContent='BLEACHED! The coral has spat out its algae. Only the white skeleton shows. The fish have left. Can you save it?'; }
+  else if(t>=30){ m.className='msg'; m.style.color='var(--sky)'; m.textContent='Stressed. The water is too warm, and the coral starts pushing out its algae. Colour is fading.'; }
+  else { m.style.color=''; if(coralHot&&t<=28.5){ m.className='msg good'; m.textContent='Recovery! The water cooled in time, the algae moved back in, and the colour and fish returned.'; stamp('c1'); }
+         else { m.className='msg good'; m.textContent='Healthy reef. The algae are happy, the coral is colourful and fish are everywhere.'; } }
+}
+$('#tempR').addEventListener('input',coral);
+
+const WC=[["☔ It's raining in Basseterre this afternoon",0],["🌬️ A cool breeze is blowing right now",0],["⛈️ A thunderstorm is forecast for Friday",0],["🌡️ It's 31 °C today",0],["🗓️ St Kitts is usually warm all year round",1],["🌀 The Caribbean gets most hurricanes from June to November",1],["📈 Over 30 years, the island's average rainfall has dropped",1],["🏜️ Deserts get very little rain year after year",1]];
+lessonGame('#wcSort','#wcBtn','#wcMsg',el=>sortActivity(el,['🌦️ Weather (short-term)','📊 Climate (long-term pattern)'],WC,220),7,'c2','Perfect!');
+
+let seaMax=false;
+function sea(){
+  const v=+$('#seaR').value; $('#seaO').textContent=v+'%';
+  $('#water').style.height=(18+v*.42)+'%';
+  $('#ice').style.transform=`scale(${1-v/140})`; $('#therm').style.transform=`scale(${1+v/250})`;
+  $('#lmNest').classList.toggle('gone',v>=30); $('#lmWet').classList.toggle('gone',v>=62); $('#lmHome').classList.toggle('gone',v>=92);
+  $('#lmNest').firstChild.textContent=v>=30?'💧':'🐢'; $('#lmWet').firstChild.textContent=v>=62?'🥀':'🌿';
+  const m=$('#seaMsg');
+  if(v>=92){ m.className='msg bad'; m.textContent='The coastal village floods. Rising seas affect people too!'; if(!seaMax){seaMax=true; stamp('c3');} }
+  else if(v>=62){ m.className='msg bad'; m.textContent='Excess saltwater floods the coastal wetland, killing sensitive freshwater plants.'; }
+  else if(v>=30){ m.className='msg bad'; m.textContent='Rising tides submerge the sandy beach where sea turtles lay eggs. The nest is underwater!'; }
+  else { m.className='msg good'; m.textContent='The beach is wide and safe. Sea turtles can lay their eggs.'; }
+}
+$('#seaR').addEventListener('input',sea); sea();
+
+const STR=[["Rapid change","A lizard species would need 1,000 years to adapt to hotter weather, but the island heats up in just 50."],["No escape route","A frog lives only on the cool mountaintop. As it warms, there is no higher place to move to."],["Broken timing","Caterpillars now hatch two weeks earlier, so when the warblers arrive, their chicks have little to eat."],["Specialized diets","A butterfly's caterpillars eat only one kind of plant. When drought kills that plant, they starve."]];
+lessonGame('#struggle','#strBtn','#strMsg',el=>matchActivity(el,STR),4,'c4','All matched!');
+
+const HURR=[
+ {id:'mang',e:'🌳',t:'Protect mangrove swamps',s:'Roots slow storm waves and shelter baby fish.',good:true},
+ {id:'refo',e:'🌱',t:'Reforest hillsides',s:'Tree roots hold soil so it doesn\'t slide into the sea.',good:true},
+ {id:'mpa',e:'🐠',t:'Create a marine protected area',s:'No fishing zone. Reef fish multiply and keep algae down.',good:true},
+ {id:'defo',e:'🪓',t:'Allow deforestation',s:'Cut hillside forests for building.',good:false},
+ {id:'plas',e:'🧴',t:'Ignore plastic pollution',s:'Plastic chokes turtles and smothers coral.',good:false},
+ {id:'over',e:'🎣',t:'Allow overfishing',s:'Catch as many reef fish as we like.',good:false}
+];
+const hon=new Set(['defo','over']);
+function drawToggles(sel,list,set,col){
+  const el=$(sel); el.innerHTML='';
+  list.forEach(a=>{ const b=h('button','tog'+(a.good===false?' harm':''),`<span class="e">${a.e}</span><b>${a.t}</b><small>${a.s}</small><span class="st">${set.has(a.id)?'ON':'OFF'}</span>`);
+    b.type='button'; b.setAttribute('aria-pressed',set.has(a.id));
+    b.onclick=()=>{ set.has(a.id)?set.delete(a.id):set.add(a.id); b.setAttribute('aria-pressed',set.has(a.id)); b.querySelector('.st').textContent=set.has(a.id)?'ON':'OFF'; };
+    el.appendChild(b); });
+}
+drawToggles('#hurrTog',HURR,hon);
+function bars(sel,rows){ const el=$(sel); el.innerHTML=rows.map(([l])=>`<div class="barrow"><span>${l}</span><div class="track"><b></b></div><span>0</span></div>`).join('');
+  requestAnimationFrame(()=>setTimeout(()=>{ [...el.children].forEach((r,i)=>{ const v=Math.round(rows[i][1]); const b=r.querySelector('b'); b.style.width=v+'%'; b.style.background=v>=80?'var(--good)':v>=50?'var(--sky)':'var(--bad)'; r.lastChild.textContent=v; }); },60)); }
+$('#hurrBtn').onclick=()=>{
+  const g=HURR.filter(a=>a.good&&hon.has(a.id)).length, bd=HURR.filter(a=>!a.good&&hon.has(a.id)).length;
+  const pre=clamp(70+10*g-15*bd,0,100), hit=clamp(35-7*g+6*bd,0,100), after=clamp(pre-hit,0,100), rec=clamp(after+12*g-8*bd+(g===3?10:0),0,100);
+  bars('#hurrBars',[['Before the storm',pre],['Right after',after],['5 years later',rec]]);
+  const s=$('#hurrSay');
+  if(rec>=85){ s.style.color='var(--good)'; s.textContent='Your island bounced back! Mangroves softened the waves, forests held the soil, and protected fish helped the reef recover. That is resilience.'; stamp('c5'); }
+  else if(rec>=50){ s.style.color='var(--sky)'; s.textContent='The ecosystem is limping back. Some buffers worked, but human pressures weakened it before the storm. Try switching off the harmful actions.'; }
+  else { s.style.color='var(--bad)'; s.textContent='Collapse. The ecosystem was already weak before the hurricane hit, so it could not bounce back. Remember: deforestation, plastic and overfishing weaken nature before the storm arrives.'; }
+};
+
+/* ============ ZONE 3 ============ */
+const FARM=[
+ {id:'contour',e:'〰️',t:'Contour plowing',s:'Rows across the hill slow runoff.'},
+ {id:'terrace',e:'🪜',t:'Terracing',s:'Flat steps let rain soak in.'},
+ {id:'cover',e:'🍀',t:'Cover crops',s:'Clover roots hold the soil.'},
+ {id:'drip',e:'💧',t:'Drip irrigation',s:'Tubes water the roots, not the air.'},
+ {id:'rotate',e:'🔄',t:'Crop rotation',s:'Change crops each season to confuse pests.'},
+ {id:'legume',e:'🫛',t:'Plant legumes',s:'Beans add nitrogen to the soil.'},
+ {id:'ipm',e:'🐞',t:'Pest management (IPM)',s:'Traps + ladybugs; spray only if needed.'},
+ {id:'hedge',e:'🦋',t:'Hedgerows and buffer strips',s:'Homes for wildlife; plants filter the stream.'},
+ {id:'compost',e:'🍂',t:'Compost, not extra fertilizer',s:'Feeds soil without chemical runoff.'}
+];
+const fon=new Set();
+drawToggles('#farmTog',FARM,fon);
+const W={soil:{contour:25,terrace:25,cover:25,compost:10},water:{drip:45,terrace:15,cover:10,compost:10},pests:{rotate:30,ipm:30,hedge:15,legume:5},stream:{ipm:20,compost:20,cover:15,hedge:15,contour:10},wild:{hedge:35,ipm:20,legume:10,rotate:10,cover:5}};
+$('#farmBtn').onclick=()=>{
+  const sc=k=>clamp(20+Object.entries(W[k]).reduce((a,[id,v])=>a+(fon.has(id)?v:0),0),0,100);
+  const v={soil:sc('soil'),water:sc('water'),pests:sc('pests'),stream:sc('stream'),wild:sc('wild')};
+  bars('#farmBars',[['🟫 Soil kept',v.soil],['💧 Water saved',v.water],['🐛 Pests controlled',v.pests],['🐟 Stream health',v.stream],['🦋 Wildlife',v.wild]]);
+  const low=Object.entries(v).filter(([,x])=>x<80).map(([k])=>({soil:'soil',water:'water',pests:'pests',stream:'the stream',wild:'wildlife'})[k]);
+  const s=$('#farmSay');
+  if(!low.length){ s.style.color='var(--good)'; s.textContent='A truly sustainable farm! Healthy food today, healthy soil, water and wildlife for future generations.'; stamp('f1'); }
+  else { s.style.color='var(--sky)'; s.textContent=`The rains came. Your farm needs more help with: ${low.join(', ')}. Which methods protect those?`; }
+};
+const FS=[["🚜 Heavy machinery",0],["🌽 One single crop over a huge area",0],["⛏️ Intensive plowing",0],["🧪 Lots of chemical sprays",0],["🍂 Compost",1],["💧 Drip irrigation",1],["🌻 Many different crops",1],["🦋 Habitat protection",1]];
+lessonGame('#farmSort','#fsBtn','#fsMsg',el=>sortActivity(el,['🏭 Industrial farming','🌻 Sustainable farming'],FS,220),7,'f2','Perfect!');
+const FM=[["Sustainability","Meeting today's needs without limiting future generations' ability to meet theirs"],["Soil erosion","The movement of soil by water or wind"],["Conservation","The careful use and protection of valuable natural resources"],["Natural resources","Things from nature that people use, like soil, water and sunlight"],["Crop rotation","Growing different crops in the same field in sequence"],["Drip irrigation","Narrow tubes deliver water slowly to the soil near plants"],["Terracing","Creating flat steps on steep slopes"]];
+lessonGame('#farmMatch','#fmBtn','#fmMsg',el=>matchActivity(el,FM),6,'f3','All matched!');
+
+/* ============ ZONE 4 ============ */
+const FLY=[["🐦 Hummingbird",0],["🦇 Bat",0],["🐝 Bee",0],["🦅 Frigate bird",0],["🦋 Butterfly",0],["🐟 Flying fish",1],["🐿️ Flying squirrel",1],["🦎 Flying lizard",1],["🍁 Maple 'helicopter' seed",1]];
+lessonGame('#flySort','#flyBtn','#flyMsg',el=>sortActivity(el,['🦅 True flyer (flaps its wings)','🪂 Glider (floats down)'],FLY,220),8,'s1','Perfect!');
+
+let py=45, ach=new Set();
+function flight(){
+  const T=+$('#thrR').value, L=+$('#liftR').value; $('#thrO').textContent=T; $('#liftO').textContent=L;
+  const W=50,D=50, m=$('#flightMsg'); let st;
+  if(T<15){ st='stall'; }
+  else if(L>W+8) st='climb'; else if(L<W-8) st='desc'; else st='level';
+  const sp=T>D+8?'speeding up':T<D-8?'slowing down':'at a steady speed';
+  if(st==='stall'){ m.className='msg bad'; m.textContent='Not enough thrust! With almost no forward speed, the wings can\'t make lift. The plane drops.'; }
+  else if(st==='climb'){ m.className='msg good'; m.textContent=`Lift is bigger than weight, so the plane CLIMBS, ${sp}.`; ach.add('climb'); }
+  else if(st==='desc'){ m.className='msg'; m.style.color='var(--sky)'; m.textContent=`Weight is bigger than lift, so the plane DESCENDS, ${sp}.`; ach.add('desc'); }
+  else { m.className='msg good'; m.textContent=`Lift balances weight, so the plane CRUISES LEVEL, ${sp}.`; if(Math.abs(T-D)<=8) ach.add('level'); }
+  if(st!=='desc') m.style.color='';
+  $('#stClimb').classList.toggle('got',ach.has('climb')); $('#stLevel').classList.toggle('got',ach.has('level')); $('#stDesc').classList.toggle('got',ach.has('desc'));
+  if(ach.size===3) stamp('s2');
+  return {st,L,T};
+}
+['#thrR','#liftR'].forEach(s=>$(s).addEventListener('input',flight));
+let flightState=flight();
+setInterval(()=>{
+  const T=+$('#thrR').value,L=+$('#liftR').value; let dy;
+  if(T<15) dy=3; else dy=clamp((50-L)/10,-3,3);
+  py=clamp(py+dy,4,70); const p=$('#plane'); p.style.top=py+'%';
+  p.style.transform=`rotate(${T<15?20:clamp((50-L)/2,-18,18)}deg)`;
+  $$('#skybox .cloud').forEach(c=>{ let x=parseFloat(c.style.left); x-=T/60; if(x<-12) x=105; c.style.left=x+'%'; });
+},120);
+
+const TL=[
+ ["5th century BCE","🪁","The kite, invented in China, was one of the first forms of human-made aircraft."],
+ ["3rd century BCE","🏮","In China, paper lanterns were launched during festivals."],
+ ["1783","🎈","Hot air balloons became popular. The Montgolfier brothers demonstrated the first hot air balloon with passengers. Hot air is lighter than cool air, so it rises."],
+ ["1846","📐","Sir George Cayley made major scientific findings in the principles of flight."],
+ ["1900","🫧","Brazilian Alberto Santos-Dumont flew a non-rigid airship (blimp) over Paris. German Ferdinand von Zeppelin flew the first rigid airship."],
+ ["1903","🛩️","The Wright brothers made the first controlled and sustained human flight in a plane, at Kitty Hawk, USA. The first flight lasted just 12 seconds!"],
+ ["1914–1918","⚔️","Planes were used in World War I. Manfred von Richthofen, known as \"The Red Baron\", shot down 80 planes in air-to-air combat."],
+ ["1939–1945","💣","Planes had a major role in World War II for strategic bombing. The first jet aircraft was flown in 1942."],
+ ["1969","🚀","Neil Armstrong and Buzz Aldrin became the first people to step onto the Moon, in the Apollo 11 spacecraft."],
+ ["2019","📅","July 24, 2019 was the busiest day ever in aviation: 225,000 flights."]
+];
+$('#timeline').innerHTML=TL.map(([y,ic,t])=>`<div class="ev"><span class="ic">${ic}</span><span class="yr">${y}</span><p>${t}</p></div>`).join('');
+const TLO=["🪁 Kite invented in China","🎈 Montgolfier hot air balloon","📐 Cayley's principles of flight","🫧 Santos-Dumont's blimp over Paris","🛩️ Wright brothers' first flight","⚔️ The Red Baron in World War I","🚀 Apollo 11 Moon landing","📅 Busiest day in aviation"];
+lessonGame('#tlOrder','#tlBtn','#tlMsg',el=>orderActivity(el,TLO),7,'s3','Historian level!');
+
+/* ============ FINAL EXAM ============ */
+const Q_SYM=[
+ ["A remora rides on a shark and eats its scraps. The shark is unaffected. Which relationship is this?",["Mutualism","Commensalism","Parasitism","Predation"],1,"One benefits (+), the other is unaffected (0): commensalism."],
+ ["What is the BEST definition of symbiosis?",["Any animal eating another animal","A close relationship between two different species","Two animals of the same species living together","A plant making food from sunlight"],1,"Symbiosis is a close relationship between two different species."],
+ ["Why does a parasite NOT want to kill its host quickly?",["It is friends with the host","The host would stop being its food supply","Parasites cannot kill anything","It wants the host to have babies first"],1,"Parasites keep the host alive as long as possible so their food supply continues."],
+ ["The clownfish is immune to the anemone's stings. This is an example of…",["An adaptation","A disturbance","Soil erosion","Climate"],0,"An adaptation is a physical feature or behaviour that helps an organism survive in its environment."],
+ ["In mutualism, scientists use the shorthand…",["(+, 0)","(+, −)","(+, +)","(−, −)"],2,"Both partners benefit: (+, +)."],
+ ["A lion chases and kills a zebra right away. How is this DIFFERENT from parasitism?",["It isn't different","A predator kills its prey immediately; a parasite keeps its host alive","The zebra benefits","The lion is the host"],1,"Predators kill quickly for a meal. Parasites feed slowly on a living host."]
+];
+const Q_CLIM=[
+ ["Which statement describes CLIMATE, not weather?",["It is raining right now","Tomorrow will be windy","The region's average weather recorded over 30+ years","A sudden afternoon downpour"],2,"Climate is the long-term average pattern, usually over 30 years or more."],
+ ["What is the MAIN cause of coral bleaching?",["Too many fish","Water that stays too hot, so coral pushes out its algae","Cold winters","Too much sunlight on the beach"],1,"Heat stress makes coral expel its colourful algae. Pollution can add stress, but heat is the main trigger."],
+ ["What are the TWO reasons the oceans are rising?",["Rain and rivers","Melting ice caps/glaciers and warm water expanding","Whales and boats","Volcanoes and earthquakes"],1,"Melting ice adds water, and warm water takes up more volume."],
+ ["Insects now hatch before migratory birds arrive, so baby birds go hungry. This is called…",["Broken timing","No escape route","Specialized diet","Resilience"],0,"When natural timing gets out of sync, it's broken timing."],
+ ["Why is a forest with only ONE tree species fragile?",["It grows too fast","One pest or fungus can wipe out the entire habitat in one season","It has too many animals","It makes too much shade"],1,"Low biodiversity means no backups."],
+ ["Which human action gives nature a BUFFER to bounce back after a hurricane?",["Overfishing","Clearing mangroves","Creating marine protected areas","Dumping plastic"],2,"Protecting mangroves, reforesting hillsides and marine protected areas all build resilience."],
+ ["Frogs live only on a cool mountaintop, and the climate is warming. Why are they in danger?",["They have no escape route: there is nowhere higher to go","They eat too much","They can fly away","They prefer heat"],0,"Mountain and island species can't migrate further upward or inland."]
+];
+const Q_FARM=[
+ ["Forming one inch of topsoil can take…",["One day","One week","Hundreds of years","Ten minutes"],2,"That's why protecting soil matters so much!"],
+ ["Which method is BEST for a farm on a steep hillside?",["Plowing straight up and down","Terracing: creating flat steps","Removing all plants","Using more sprinklers"],1,"Terraces slow rainwater and let it soak into the ground."],
+ ["Why is drip irrigation better than sprinklers?",["It uses more water","It delivers water near the roots, so less is lost to evaporation","It is louder","It waters the leaves"],1,"Sprinklers lose a lot of water to evaporation before it reaches the roots."],
+ ["How does crop rotation help farmers?",["It disrupts pest life cycles","It makes the soil wash away","It uses more chemicals","It grows only one crop forever"],0,"Changing crops in sequence takes away a pest's favourite food."],
+ ["How do legumes like peas and beans help the soil?",["They add nitrogen to the soil","They remove all nutrients","They attract pests","They block sunlight"],0,"Bacteria in their roots turn nitrogen from the air into natural fertilizer."],
+ ["What does Integrated Pest Management (IPM) combine?",["Only chemical sprays","Pest monitoring traps, natural predators, and careful pesticide use only when needed","Burning fields","Plowing more often"],1,"IPM uses nature first and chemicals last."]
+];
+const Q_SKY=[
+ ["Which force pulls a plane DOWN?",["Lift","Thrust","Weight (gravity)","Drag"],2,"Weight is gravity pulling the plane toward the ground."],
+ ["A plane is climbing. Which must be true?",["Lift is greater than weight","Drag is greater than thrust","Weight is greater than lift","There is no lift"],0,"When lift beats weight, the plane goes up."],
+ ["Which force is created by a plane's engines or propellers?",["Drag","Thrust","Weight","Gravity"],1,"Thrust pushes the plane forward."],
+ ["Who made the first controlled and sustained human flight in a plane, and when?",["The Montgolfier brothers, 1783","The Wright brothers, 1903","Neil Armstrong, 1969","Sir George Cayley, 1846"],1,"The Wright brothers, 1903."],
+ ["What role did planes have in World War II?",["Only carrying mail","A major role in strategic bombing","None at all","Delivering pizza"],1,"Planes had a major role in WWII for strategic bombing, and the first jet flew in 1942."],
+ ["What was the busiest day ever in aviation?",["July 24, 2019","December 17, 1903","July 20, 1969","January 1, 2000"],0,"About 225,000 flights in one day!"],
+ ["Which of these is an adaptation that helps birds fly?",["Heavy, solid bones","Hollow, lightweight bones","Scales","Gills"],1,"Lightweight hollow bones make flying easier."]
+];
+const TF=[
+ ["Symbiosis is a close relationship between two different species.",true,"Correct definition."],
+ ["In commensalism, both organisms are harmed.",false,"Commensalism is (+, 0): one benefits, the other is unaffected."],
+ ["Weather describes conditions over 30 years or more.",false,"That's climate. Weather is short-term."],
+ ["Warm water takes up more space than cold water.",true,"Thermal expansion is one reason sea levels rise."],
+ ["Healthy ecosystems can cope with occasional shocks.",true,"But frequent or severe disturbances push them toward collapse."],
+ ["Pesticides and excess fertilizer can wash into streams and harm aquatic creatures.",true,"That's why sustainable farms reduce harmful chemicals."],
+ ["Contour plowing means plowing straight up and down a hill.",false,"It means plowing ACROSS the hill."],
+ ["Drag is the force that pushes a plane forward.",false,"Drag pulls back. Thrust pushes forward."],
+ ["The kite, invented in China, was one of the first human-made aircraft.",true,"Around the 5th century BCE."],
+ ["Natural adaptation usually happens within just a few years.",false,"It takes many generations, which is why rapid climate change is a problem."]
+];
+const MATCH=[
+ ["Mutualism","Both organisms benefit (+, +)"],
+ ["Commensalism","One benefits, the other is unaffected (+, 0)"],
+ ["Parasitism","One benefits, the host is harmed (+, −)"],
+ ["Adaptation","A feature or behaviour that helps an organism survive in its environment"],
+ ["Disturbance","A temporary event that causes a major change in an ecosystem"],
+ ["Resilience","An ecosystem's ability to bounce back after a shock"],
+ ["Conservation","Careful use and protection of natural resources"],
+ ["Flight","The action or process of flying through the air"]
+];
+const SORT3=[["🦈 Remora on a shark",1],["🐜 Ants guarding aphids for their sweet honeydew",0],["🌸 Butterfly and flower",0],["🦟 Mosquito on a dog",2],["🪺 Owl nesting in a tree hole",1],["🦐 Cleaner shrimp and fish",0],["🪱 Roundworm in a pig",2],["🐟 Fish hiding among sea urchin spines",1],["🌿 Mistletoe on a tree",2]];
+const HELP=[["〰️ Contour plowing",0],["🍀 Cover crops",0],["💧 Drip irrigation",0],["🌳 Protecting mangroves",0],["🐞 Ladybugs eating aphids",0],["🪓 Clearing hillside forest",1],["🧪 Spraying extra fertilizer",1],["🎣 Overfishing",1],["⛏️ Intensive plowing",1]];
+const FORCES=[["Lift","The wings push the plane up as air rushes past"],["Weight","Gravity pulls the plane toward the ground"],["Thrust","The engines push the plane forward"],["Drag","Air resistance slows the plane down"]];
+const ORD=["🪁 Kite (5th century BCE)","🎈 First passenger hot air balloon","🛩️ Wright brothers' flight","⚔️ Planes in World War I","🚀 First steps on the Moon","📅 225,000 flights in one day"];
+const ORDNOLABEL=["🪁 Kite invented in China","🎈 Montgolfier balloon with passengers","🛩️ Wright brothers' flight","⚔️ The Red Baron's dogfights","🚀 Apollo 11 lands on the Moon","📅 Busiest day in aviation"];
+
+function group(items){ return {answered:()=>items.every(i=>i.answered()),grade(){let s=0,m=0; items.forEach(i=>{const r=i.grade(); s+=r.score; m+=r.max;}); return {score:s,max:m};}}; }
+function mcqRound(list){ return el=>group(shuffle(list).map((q,i)=>{ const c=h('div','q'); c.appendChild(h('p','q-stem',`<span class="qn">${i+1}</span><span>${q[0]}</span>`)); el.appendChild(c); return choice(c,q[1],q[2],q[3]); })); }
+const sections=[
+ {t:"Round 1 · 🪸 Symbiosis",how:"Choose the best answer.",build:mcqRound(Q_SYM)},
+ {t:"Round 2 · 🏷️ Sort the relationships",how:"Use the Golden Rule on each pair.",build(el){ const c=h('div','q'); el.appendChild(c); return sortActivity(c,['🤝 Mutualism','🤷 Commensalism','🦟 Parasitism'],SORT3); }},
+ {t:"Round 3 · 🌀 Climate change",how:"Choose the best answer.",build:mcqRound(Q_CLIM)},
+ {t:"Round 4 · ✅ True or false",how:"Read every word. Some are sneaky.",build(el){ const c=h('div','q'); el.appendChild(c); return group(shuffle(TF).map(([s,a,w])=>{ const r=h('div','tfrow'); r.appendChild(h('div',null,s)); c.appendChild(r); return choice(r,['True','False'],a?0:1,w,{cls:'tf'}); })); }},
+ {t:"Round 5 · 🧩 Key word match",how:"Drag each word onto its meaning.",build(el){ const c=h('div','q'); el.appendChild(c); return matchActivity(c,MATCH); }},
+ {t:"Round 6 · 🌱 Sustainable farming",how:"Choose the best answer.",build:mcqRound(Q_FARM)},
+ {t:"Round 7 · ⚖️ Helps or harms the planet?",how:"Drag each action into the right box.",build(el){ const c=h('div','q'); el.appendChild(c); return sortActivity(c,['💚 Helps soil, water or wildlife','💔 Harms soil, water or wildlife'],HELP,220); }},
+ {t:"Round 8 · ✈️ Flight",how:"Choose the best answer.",build:mcqRound(Q_SKY)},
+ {t:"Round 9 · 🎛️ Name that force",how:"Drag each force onto what it does.",build(el){ const c=h('div','q'); el.appendChild(c); return matchActivity(c,FORCES); }},
+ {t:"Round 10 · 📜 History of flight in order",how:"Oldest at 1, newest at 6.",build(el){ const c=h('div','q'); el.appendChild(c); return orderActivity(c,ORDNOLABEL); }}
+];
+let results=[];
+function buildQuiz(){
+  const body=$('#quizBody'); body.innerHTML=''; results=sections.map(()=>null);
+  sections.forEach((s,i)=>{
+    const sec=h('div','qsec'); const head=h('div','qsec-head'); head.appendChild(h('h3',null,s.t)); const res=h('span','result'); head.appendChild(res);
+    sec.append(head,h('p','how',s.how)); const inner=h('div'); sec.appendChild(inner); body.appendChild(sec);
+    const api=s.build(inner);
+    const row=h('div','btnrow'); const btn=h('button','btn','Check this round'); btn.type='button'; btn.style.background='var(--violet)'; const warn=h('span','warn'); row.append(btn,warn); sec.appendChild(row);
+    let warned=false;
+    btn.onclick=()=>{
+      if(!api.answered()&&!warned){ warned=true; warn.textContent='Some answers are still empty. Press again to check anyway.'; btn.textContent='Check anyway'; return; }
+      warn.textContent=''; const r=api.grade(); results[i]=r; btn.disabled=true; btn.textContent='Checked';
+      res.textContent=`${r.score} / ${r.max}`; res.style.color=r.score/r.max>=.8?'var(--good)':r.score/r.max>=.5?'var(--sky)':'var(--bad)';
+      updateBoard();
+    };
+  });
+  updateBoard();
+}
+function updateBoard(){
+  const rows=$('#rows'); rows.innerHTML=''; let s=0,m=0,done=0;
+  sections.forEach((sec,i)=>{ const r=results[i]; const pct=r?Math.round(r.score/r.max*100):0; if(r){s+=r.score;m+=r.max;done++;}
+    rows.insertAdjacentHTML('beforeend',`<div class="row"><div>${sec.t.split('·')[1].trim()}<div class="bb"><b style="width:${pct}%"></b></div></div><div style="text-align:right">${r?r.score+'/'+r.max:'–'}</div></div>`); });
+  $('#total').textContent=m?Math.round(s/m*100)+'%':'0%';
+  if(done===sections.length){ const p=s/m;
+    $('#boardMsg').textContent=p>=.9?`Master Explorer! ${s}/${m}`:p>=.75?`Strong work! ${s}/${m}. Review the red ones.`:p>=.5?`Getting there: ${s}/${m}. Revisit the zones with the lowest bars.`:`${s}/${m}. Replay the zone games and try again.`;
+    if(p>=.75) confetti();
+  } else $('#boardMsg').textContent=done?`${done} of ${sections.length} rounds checked`:'Check each round to fill your scoreboard';
+}
+$('#retake').onclick=()=>{ buildQuiz(); $('#final').scrollIntoView({behavior:'smooth'}); };
+buildQuiz();
+
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv=$('#confetti'),b=cv.parentElement; cv.width=b.clientWidth; cv.height=b.clientHeight; const x=cv.getContext('2d');
+  const cols=['#ffd34d','#5fd38a','#ff6f8f','#7aa6ff','#ffffff'];
+  const ps=[...Array(140)].map(()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height,vy:2+Math.random()*3,vx:-1+Math.random()*2,c:pick(cols),a:Math.random()*6}));
+  let f=0;(function loop(){ x.clearRect(0,0,cv.width,cv.height); ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.a+=.1; x.fillStyle=p.c; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillRect(-4,-2,8,4); x.restore();}); if(++f<200) requestAnimationFrame(loop); else x.clearRect(0,0,cv.width,cv.height); })();
+}
+</script>
+
+</body></html>
