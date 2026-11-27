@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empires of the Two Rivers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6EEDC; --paper:#FFFBF2; --ink:#221C2E; --muted:#6B6276; --line:#E5D7B8;
+  --gold:#B7861A; --lapis:#2D52B8; --crimson:#B4302B; --iron:#4B5563; --teal:#127C7A; --plum:#6B3A86; --leaf:#3D8A3D;
+  --ok:#23944A; --okbg:#DDF5E4; --bad:#CF3B3B; --badbg:#FBE1E1;
+  --screen:#0F0B1A;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141020; --paper:#1E1830; --ink:#F3ECDD; --muted:#B4AAC2; --line:#3A3150;
+    --gold:#F0C14B; --lapis:#8EA8FF; --crimson:#F27A70; --iron:#A9B2BF; --teal:#4CC9C2; --plum:#C69AE0; --leaf:#7CC46F;
+    --okbg:#173A26; --badbg:#3E1C22; --ok:#5FD68A; --bad:#FF7B7B;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141020; --paper:#1E1830; --ink:#F3ECDD; --muted:#B4AAC2; --line:#3A3150;
+  --gold:#F0C14B; --lapis:#8EA8FF; --crimson:#F27A70; --iron:#A9B2BF; --teal:#4CC9C2; --plum:#C69AE0; --leaf:#7CC46F;
+  --okbg:#173A26; --badbg:#3E1C22; --ok:#5FD68A; --bad:#FF7B7B;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,"Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:800;line-height:1.08;margin:0}
+h3{font-size:1.15rem;margin:1.4em 0 .4em}
+p{margin:.5em 0 .9em}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #F0C14B;outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:#0F0B1A;box-shadow:0 3px 0 #F0C14B}
+nav.top .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.top a{flex:none;color:#F3ECDD;text-decoration:none;font-size:.84rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(243,236,221,.3);white-space:nowrap}
+nav.top a:hover,nav.top a:focus-visible{background:#F0C14B;color:#1a1305;border-color:#F0C14B}
+nav.top a.quizlink{background:#B4302B;border-color:#B4302B;color:#fff}
+
+/* HERO = movie poster */
+.poster{background:radial-gradient(ellipse at 50% 0%,#3A2B6B 0%,#17102C 55%,#0F0B1A 100%);color:#F3ECDD;padding:34px 0 30px;position:relative;overflow:hidden}
+.poster .stars{position:absolute;inset:0;pointer-events:none}
+.poster .presents{letter-spacing:.3em;font-size:.78rem;color:#C9B98F;text-transform:uppercase}
+.poster h1{font-size:clamp(2.3rem,8.5vw,4.6rem);color:#F0C14B;text-shadow:0 0 30px rgba(240,193,75,.35);margin-top:8px}
+.poster .tag{font-size:1.1rem;max-width:44ch;margin-top:10px;color:#E3D8F5}
+.poster .billing{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.poster .billing span{border:1px solid rgba(240,193,75,.5);border-radius:999px;padding:4px 12px;font-size:.82rem;color:#F3ECDD}
+.host{display:flex;gap:14px;align-items:center;margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:12px 14px;max-width:640px}
+.host .face{width:64px;height:64px;border-radius:50%;background:#E07B39;display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex:none;border:3px solid #F0C14B}
+.reels{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:20px}
+.reels a{text-decoration:none;color:#F3ECDD;text-align:center;font-size:.72rem;font-weight:700;line-height:1.2}
+.reels .r{aspect-ratio:1;border-radius:12px;background:#241A40;border:2px solid #4A3A7A;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:4px;transition:transform .15s}
+.reels a:hover .r{transform:translateY(-3px);border-color:#F0C14B}
+@media (max-width:560px){.reels{grid-template-columns:repeat(4,1fr)}}
+
+/* episodes */
+section.ep{margin:36px auto;background:var(--paper);border-radius:28px;border:3px solid var(--line);overflow:hidden}
+.ephead{padding:18px 22px 4px}
+.eptag{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;border-radius:999px;padding:3px 12px}
+.ephead h2{font-size:clamp(1.7rem,5.2vw,2.5rem);margin-top:8px}
+.ephead .when{color:var(--muted);font-weight:600;margin:.3em 0 0}
+.epbody{padding:6px 22px 26px}
+
+/* cinema player */
+.player{background:#000;border-radius:20px;overflow:hidden;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.player .screen{position:relative}
+.player .screen svg{display:block;width:100%;height:auto}
+.player .bars::before,.player .bars::after{content:"";position:absolute;left:0;right:0;height:7%;background:#000;z-index:2}
+.player .bars::before{top:0}.player .bars::after{bottom:0}
+.subs{background:#000;color:#fff;padding:14px 18px 6px;min-height:120px}
+.subs .who{font-family:Cinzel,serif;font-weight:800;font-size:.82rem;letter-spacing:.14em;color:#F0C14B}
+.subs .who.zara{color:#FF9E6B}
+.subs .txt{font-size:1.06rem;line-height:1.5;margin-top:2px}
+.subs .txt b{color:#FFE29A}
+.pctl{background:#000;display:flex;gap:8px;align-items:center;padding:8px 14px 14px;flex-wrap:wrap}
+.pctl button{border:none;border-radius:10px;padding:8px 14px;font-weight:700}
+.pctl .play{background:#F0C14B;color:#1a1305}
+.pctl .back{background:#2B2540;color:#fff}
+.pctl .script{background:none;color:#C9B98F;text-decoration:underline;padding:8px 4px}
+.pctl .prog{flex:1;min-width:80px;height:6px;background:#2B2540;border-radius:6px;overflow:hidden}
+.pctl .prog i{display:block;height:100%;width:0;background:#F0C14B;transition:width .3s}
+.pctl .num{color:#9C93B0;font-size:.8rem;font-weight:600}
+.fullscript{display:none;background:#14101F;color:#EDE6F7;padding:12px 18px 16px;font-size:.95rem;max-height:420px;overflow:auto}
+.fullscript.show{display:block}
+.fullscript p{margin:.35em 0}
+.fullscript b.w{font-family:Cinzel,serif;color:#F0C14B;font-size:.78rem;letter-spacing:.1em;margin-right:6px}
+.twinkle{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.flick{animation:flick 1.2s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.75}50%{opacity:1}}
+.drift{animation:drift 6s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(14px)}}
+
+.bts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.fact{border:2px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--bg)}
+.fact .k{font-size:.8rem;color:var(--muted);font-weight:600}
+.fact .v{font-weight:700;font-size:1.02rem}
+.h3row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.world{background:linear-gradient(135deg,rgba(18,124,122,.12),rgba(61,138,61,.12));border:2px solid var(--teal);border-radius:18px;padding:12px 16px;margin:14px 0}
+.world b:first-child{color:var(--teal)}
+.tip{background:var(--okbg);border:2px solid var(--ok);border-radius:18px;padding:12px 16px;margin:14px 0}
+.tip b:first-child{color:var(--ok)}
+.heads{background:var(--badbg);border:2px solid var(--bad);border-radius:18px;padding:12px 16px;margin:14px 0}
+.heads b:first-child{color:var(--bad)}
+.startag{font-size:.75rem;background:#F0C14B;color:#1a1305;border-radius:999px;padding:2px 9px;font-weight:700}
+.btn{border:none;border-radius:12px;padding:9px 16px;font-weight:700;color:#fff;background:var(--lapis)}
+.panel{border:3px dashed var(--line);border-radius:18px;padding:12px 16px;min-height:110px}
+
+/* stars bar */
+.starbar{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;background:#0F0B1A;color:#F0C14B;border:2px solid #F0C14B;border-radius:999px;padding:7px 14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.toast{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:61;background:#0F0B1A;color:#F3ECDD;border:2px solid #F0C14B;border-radius:16px;padding:12px 18px;font-weight:600;text-align:center;transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* conquest map */
+.conq svg,.warmap svg,.babmap svg{display:block;width:100%;height:auto;border-radius:18px}
+.cs{cursor:pointer}
+.cs circle{transition:fill .3s}
+.cs.won circle{fill:#F0C14B}
+.conqlog{font-weight:600;margin-top:8px}
+.warbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.warbtns button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700}
+.warbtns button[aria-pressed="true"]{color:#fff;border-color:transparent}
+.emp{transition:opacity .5s}
+.hs{cursor:pointer}
+.hs circle{transition:r .15s}
+.hs:hover circle,.hs:focus circle{r:16}
+.hs.seen circle{fill:#23944A}
+
+/* adventure */
+.adv{border:3px solid var(--line);border-radius:22px;padding:16px;background:var(--bg)}
+.adv .emo{font-size:2.2rem}
+.choices{display:grid;gap:8px;margin-top:10px}
+.choices button{text-align:left;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:10px 12px;font-weight:600}
+.choices button:hover:not(:disabled){border-color:var(--lapis)}
+.choices button.right{background:var(--okbg);border-color:var(--ok)}
+.choices button.wrong{background:var(--badbg);border-color:var(--bad)}
+.progress{display:flex;gap:6px;margin-bottom:10px}
+.progress i{flex:1;height:8px;border-radius:8px;background:var(--line)}
+.progress i.done{background:var(--leaf)}
+
+/* timeline film strip */
+.strip{display:flex;gap:12px;overflow-x:auto;padding:10px 2px 16px;scroll-snap-type:x mandatory}
+.frame{flex:none;width:200px;scroll-snap-align:start;background:#0F0B1A;color:#F3ECDD;border-radius:12px;padding:12px;position:relative;border-top:10px dashed #2B2540;border-bottom:10px dashed #2B2540}
+.frame .y{font-family:Cinzel,serif;font-weight:800;color:#F0C14B;font-size:1.15rem}
+.frame .e{font-size:1.6rem}
+.frame p{font-size:.88rem;margin:.3em 0 0}
+
+/* practice */
+.pq{border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.pq .tag2{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.pq .qq{font-weight:700;font-size:1.05rem}
+.pq .think{color:var(--muted);font-size:.9rem;margin:.3em 0 .6em}
+.pq .ans{display:none;margin-top:10px;border-top:2px dashed var(--line);padding-top:10px}
+.pq.open .ans{display:block}
+.pq .model{background:var(--paper);border-left:5px solid var(--leaf);border-radius:4px 14px 14px 4px;padding:10px 14px;margin:8px 0}
+.pq .keys{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.pq .keys label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.pq .keys input{width:20px;height:20px;accent-color:var(--leaf);flex:none;margin-top:3px}
+.pq .got{font-weight:700;color:var(--leaf);font-size:.9rem;margin-top:6px}
+.cheat{columns:2 260px;column-gap:18px}
+.cheat > div{break-inside:avoid;border-radius:16px;padding:12px 14px;margin:0 0 12px;border:3px solid;background:var(--bg)}
+.cheat b.t{font-family:Cinzel,serif;font-size:1.1rem;display:block;margin-bottom:4px}
+.cheat ul{margin:0;padding-left:18px;font-size:.93rem}
+
+/* QUIZ */
+.garden{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:center}
+@media (max-width:560px){.garden{grid-template-columns:1fr}.garden svg{max-width:280px;margin:auto}}
+.garden svg{width:100%;height:auto;display:block}
+.flower{opacity:0;transform-box:fill-box;transform-origin:center bottom;transform:scale(.2);transition:opacity .4s,transform .4s}
+.flower.on{opacity:1;transform:scale(1)}
+#falls{opacity:0;transition:opacity .8s}
+.scorebar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:40;background:#0F0B1A;color:#F3ECDD;border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:14px 0;font-weight:700;font-size:.9rem}
+.meter{height:12px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3D8A3D,#F0C14B);transition:width .4s}
+.qpart{margin:28px 0 8px}
+.qpart h3{font-size:1.3rem;margin:0;color:var(--crimson);font-family:Cinzel,serif}
+.qpart .how{color:var(--muted);font-size:.92rem;margin:.2em 0 0}
+.q{border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.q .stem{font-weight:600;margin-bottom:10px}
+.q .num{display:inline-block;background:var(--lapis);color:#fff;border-radius:999px;min-width:30px;text-align:center;font-size:.85rem;padding:1px 8px;margin-right:6px}
+.opts{display:grid;gap:8px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.odd{grid-template-columns:repeat(2,1fr)}
+@media (min-width:640px){.opts.odd{grid-template-columns:repeat(4,1fr)}}
+.opt{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:10px 12px;text-align:left;font-weight:500;transition:transform .12s}
+.opt:hover:not(:disabled){transform:translateX(3px);border-color:var(--lapis)}
+.opts.tf .opt,.opts.odd .opt{text-align:center;font-weight:700}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through}
+.fb{margin-top:10px;font-size:.93rem;border-radius:12px;padding:8px 12px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--okbg);border-left:5px solid var(--ok)}
+.fb.oops{background:var(--badbg);border-left:5px solid var(--bad)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:10px;border:2px dashed var(--line);border-radius:16px;margin-bottom:12px;background:var(--paper)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#2D52B8;color:#fff;border-radius:12px;padding:8px 10px;font-weight:600;font-size:.9rem;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.chip:active{cursor:grabbing}
+.chip.dragging{opacity:.35}
+.chip .x{border:none;background:rgba(255,255,255,.25);color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;padding:0;font-size:.75rem;flex:none}
+.chip.ok{background:var(--ok)}
+.chip.no{background:var(--bad)}
+.chip .fix{font-weight:500;font-size:.78rem}
+.locked .chip{cursor:default}
+.ghost{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);opacity:.95}
+.target{border:2.5px dashed var(--line);border-radius:14px;padding:8px;min-height:52px;background:var(--paper);transition:background .15s,border-color .15s}
+.target.over{background:rgba(240,193,75,.22);border-color:#F0C14B;border-style:solid}
+.target .lbl{font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.target .items{display:flex;flex-wrap:wrap;gap:6px}
+.matchgrid{display:grid;gap:8px}
+.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.matchrow .def{border-radius:14px;padding:10px 12px;background:var(--paper);border:2px solid var(--line);font-size:.93rem;display:flex;align-items:center}
+.bins{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:10px}
+@media (max-width:620px){.bins{grid-template-columns:1fr}.matchrow{grid-template-columns:1fr}}
+.bins .target{min-height:140px}
+.bins .target .lbl{font-size:1rem;color:#fff;border-radius:10px;padding:4px 10px;display:inline-block}
+.slots{display:grid;gap:8px}
+.slots .target{display:flex;align-items:center;gap:10px}
+.slots .target .lbl{margin:0;min-width:96px}
+.checkbtn{margin-top:12px;border:none;background:var(--lapis);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700}
+.checkbtn:disabled{opacity:.45;cursor:default}
+.warn{color:var(--bad);font-weight:600;font-size:.9rem;margin-left:8px}
+.sentence{display:flex;flex-wrap:wrap;gap:6px;font-size:1.05rem}
+.word{border:2px solid transparent;background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 8px}
+.word:hover:not(:disabled){border-color:#F0C14B}
+.word.right{background:var(--okbg);border-color:var(--ok)}
+.word.wrong{background:var(--badbg);border-color:var(--bad)}
+.word.reveal{background:#F0C14B;color:#1a1305}
+.mapq{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;align-items:start}
+@media (max-width:640px){.mapq{grid-template-columns:1fr}}
+.prompt{font-size:1.15rem;font-weight:700;color:var(--lapis);margin:4px 0 8px}
+.maplog{list-style:none;padding:0;margin:8px 0 0;font-size:.92rem}
+.hit{cursor:pointer}
+.results{display:none;text-align:center;border-radius:24px;padding:26px 18px;margin-top:20px;background:#0F0B1A;color:#F3ECDD}
+.results.show{display:block}
+.results .big{font-family:Cinzel,serif;color:#F0C14B;font-size:3rem;font-weight:800}
+.results ul{text-align:left;max-width:520px;margin:12px auto}
+.again{border:none;background:#F0C14B;color:#1a1305;border-radius:14px;padding:12px 20px;font-weight:700;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 70px}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Episodes">
+  <div class="wrap">
+    <a href="#ep0">Previously</a>
+    <a href="#ep1">1 · Sargon</a>
+    <a href="#ep2">2 · Hammurabi</a>
+    <a href="#ep3">3 · Iron Army</a>
+    <a href="#ep4">4 · Library</a>
+    <a href="#ep5">5 · Comeback</a>
+    <a href="#ep6">6 · Babylon</a>
+    <a href="#maproom">Map room</a>
+    <a href="#credits">Timeline</a>
+    <a href="#homework">Homework</a>
+    <a href="#cheat">Cheat sheet</a>
+    <a href="#quiz" class="quizlink">The test</a>
+  </div>
+</nav>
+
+<div class="starbar" aria-live="polite">⭐ <span id="starCount">0/6</span></div>
+<div class="toast" id="toast" role="status"></div>
+
+<header class="poster">
+  <svg class="stars" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#fff"><circle class="twinkle" cx="30" cy="20" r="1.2"/><circle class="twinkle" style="animation-delay:.6s" cx="90" cy="50" r="1"/><circle class="twinkle" style="animation-delay:1.2s" cx="160" cy="18" r="1.3"/><circle class="twinkle" style="animation-delay:.3s" cx="250" cy="40" r="1"/><circle class="twinkle" style="animation-delay:1.8s" cx="320" cy="15" r="1.4"/><circle class="twinkle" style="animation-delay:.9s" cx="370" cy="60" r="1"/><circle class="twinkle" style="animation-delay:1.5s" cx="210" cy="80" r=".9"/></g>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <div class="presents">Social Studies Studios presents · Lesson 3</div>
+    <h1>Empires of the Two Rivers</h1>
+    <p class="tag">Four empires. Five unforgettable rulers. One baby in a basket, one stone full of rules, one iron army, one library of 25,000 tablets, and a mountain of flowers built for love.</p>
+    <div class="billing"><span>Sargon the Great</span><span>Hammurabi</span><span>The Assyrians</span><span>Ashurbanipal</span><span>Nabopolassar</span><span>Nebuchadnezzar</span></div>
+    <div class="host"><div class="face" aria-hidden="true">👧🏾</div><div><b style="color:#FF9E6B">Your director: Zara, 12, from Basseterre.</b><br><span style="color:#E3D8F5;font-size:.95rem">She's making a history documentary for class. Press ▶ on each episode to watch her film. Finish the challenge after each one to earn a ⭐.</span></div></div>
+    <div class="reels">
+      <a href="#ep0"><div class="r">⚔️</div>Previously</a>
+      <a href="#ep1"><div class="r">🧺</div>Sargon</a>
+      <a href="#ep2"><div class="r">⚖️</div>Hammurabi</a>
+      <a href="#ep3"><div class="r">🛡️</div>Iron Army</a>
+      <a href="#ep4"><div class="r">📚</div>Library</a>
+      <a href="#ep5"><div class="r">🔥</div>Comeback</a>
+      <a href="#ep6"><div class="r">🌺</div>Babylon</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- EP0 -->
+<section class="ep" id="ep0">
+  <div class="ephead"><span class="eptag" style="background:#4B5563">Previously on Mesopotamia</span><h2>When city-states fight, empires rise</h2><p class="when">🎬 Southern Mesopotamia · around 2400 B.C.</p></div>
+  <div class="epbody">
+    <div class="player" data-scene="ep0"></div>
+    <h3>🎞️ Behind the scenes</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">By 2400 B.C.</div><div class="v">Sumer's city-states were weakened by conflict (fighting each other)</div></div>
+      <div class="fact"><div class="k">Then</div><div class="v">Powerful kingdoms arose in northern and western Mesopotamia</div></div>
+      <div class="fact"><div class="k">Why build empires?</div><div class="v">Their rulers were seeking new lands</div></div>
+      <div class="fact"><div class="k">Empire</div><div class="v">A large territory or group of many territories (different lands) governed by one ruler</div></div>
+      <div class="fact"><div class="k">How empires spread their culture</div><div class="v">Through conquest and trade, over a wide region</div></div>
+    </div>
+    <div class="world"><b>🏝️ In your world:</b> picture every island in the Caribbean (St. Kitts, Nevis, Antigua, Montserrat and more) each with its own government, always arguing. Then one ruler conquers them all and rules them together. Each island alone = a city-state. All of them under one ruler = an <b>empire</b>.</div>
+    <h3>🎮 Challenge: empire or not? <span class="startag">earn ⭐</span></h3>
+    <div class="adv" id="adv0" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- EP1 -->
+<section class="ep" id="ep1">
+  <div class="ephead"><span class="eptag" style="background:#127C7A">Episode 1</span><h2>The Basket Baby Who Became King</h2><p class="when">🎬 Akkad, northern Mesopotamia · about 2340 B.C. · starring Sargon the Great</p></div>
+  <div class="epbody">
+    <div class="player" data-scene="ep1"></div>
+    <h3>🎞️ Behind the scenes</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">Kingdom</div><div class="v">Akkad, in northern Mesopotamia</div></div>
+      <div class="fact"><div class="k">People</div><div class="v">The Akkadians; Sargon was their leader</div></div>
+      <div class="fact"><div class="k">About 2340 B.C.</div><div class="v">Moved his well-trained armies south and conquered the Sumerian city-states one by one</div></div>
+      <div class="fact"><div class="k">His title</div><div class="v">King of Sumer and Akkad</div></div>
+      <div class="fact"><div class="k">His record</div><div class="v">Formed the world's first empire, then extended it to include all the people of Mesopotamia</div></div>
+      <div class="fact"><div class="k">How long it lasted</div><div class="v">More than 200 years, until invaders conquered it</div></div>
+    </div>
+    <div class="heads"><b>Legend vs. history:</b> the baby-in-a-basket story is a <b>legend</b> people told about Sargon. The conquering and the first empire are <b>history</b>. Only the history will be on your test.</div>
+    <h3>🎮 Challenge: conquer Sumer like Sargon <span class="startag">earn ⭐</span></h3>
+    <p>Sargon's armies march south from Akkad. Tap each Sumerian city-state to conquer it, one by one.</p>
+    <div class="conq" id="conq"></div>
+    <div class="conqlog" id="conqLog" aria-live="polite">0 of 7 city-states conquered.</div>
+    <div class="tip"><b>🎬 Director's tip:</b> <b>SARG</b>on sounds like <b>SARG</b>e (a sergeant), an army man. The Sarge marched south and took the city-states <b>one by one</b>, like knocking over dominoes. Akkad + Sumer = the first empire.</div>
+  </div>
+</section>
+
+<!-- EP2 -->
+<section class="ep" id="ep2">
+  <div class="ephead"><span class="eptag" style="background:#B7861A">Episode 2</span><h2>The Rules on the Wall</h2><p class="when">🎬 Babylon · around 1792 B.C. · starring Hammurabi</p></div>
+  <div class="epbody">
+    <div class="player" data-scene="ep2"></div>
+    <h3>🎞️ Behind the scenes</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">Amorites</div><div class="v">Lived west of Mesopotamia; conquered it in the 1800s B.C. and built their own cities</div></div>
+      <div class="fact"><div class="k">Babylon</div><div class="v">The grandest Amorite city, on the eastern bank of the Euphrates, in present-day Iraq</div></div>
+      <div class="fact"><div class="k">Around 1792 B.C.</div><div class="v">Hammurabi began conquering Amorite-controlled cities to the north and south</div></div>
+      <div class="fact"><div class="k">Babylonian Empire</div><div class="v">North from the Persian Gulf through the Tigris-Euphrates valley, and west to the Mediterranean Sea</div></div>
+      <div class="fact"><div class="k">Reputation</div><div class="v">Thought to be a just (fair) leader</div></div>
+      <div class="fact"><div class="k">The Code</div><div class="v">A set of laws posted for all to read, with a punishment for each crime</div></div>
+      <div class="fact"><div class="k">Topics</div><div class="v">Crimes, farming, business, marriage and the family</div></div>
+      <div class="fact"><div class="k">“An eye for an eye, a tooth for a tooth”</div><div class="v">The punishment should match the seriousness of the crime</div></div>
+      <div class="fact"><div class="k">Influence</div><div class="v">Later law codes, like those of Greece and Rome</div></div>
+    </div>
+    <h3>📹 “Do Now” video facts (Daily Bellringer)</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">When written</div><div class="v">Around 1754 B.C., near the end of Hammurabi's reign</div></div>
+      <div class="fact"><div class="k">Stele (STEE-lee)</div><div class="v">A tall, upright stone slab carved with writing or pictures. Hammurabi's is black stone, over 7 feet tall, with about 282 laws</div></div>
+      <div class="fact"><div class="k">Basic principle</div><div class="v">The punishment should fit the crime (“an eye for an eye”), with rules written down so everyone knows them. Also: an accuser has to prove their case</div></div>
+      <div class="fact"><div class="k">U.S. buildings with Hammurabi</div><div class="v">The U.S. Supreme Court building and the U.S. Capitol (House chamber)</div></div>
+      <div class="fact"><div class="k">Where the stele is now</div><div class="v">The Louvre museum in Paris</div></div>
+    </div>
+    <div class="world"><b>🏝️ In your world:</b> on the first day of school, your teacher sticks the class rules on the wall. Now nobody can say “I didn't know!” That's Hammurabi's big idea: <b>written, public rules</b> that are the same every time. And “eye for an eye” is like this: if you break your neighbour's window with a cricket ball, you pay for the window, not for their whole house.</div>
+    <h3>🎮 Challenge: you be the judge <span class="startag">earn ⭐</span></h3>
+    <p>These are real cases from Hammurabi's Code. Pick the punishment the stele gives.</p>
+    <div class="adv" id="judge" aria-live="polite"></div>
+    <div class="tip"><b>🎬 Director's tip:</b> <b>HAMMER</b>-abi <b>hammered</b> his laws into stone. And the dates go <b>17-9-2</b> for conquering (1792 B.C.), then <b>17-5-4</b> for the laws (about 1754 B.C.).</div>
+  </div>
+</section>
+
+<!-- EP3 -->
+<section class="ep" id="ep3">
+  <div class="ephead"><span class="eptag" style="background:#B4302B">Episode 3</span><h2>The Iron Army</h2><p class="when">🎬 Assyria, the northern hills · around 900 B.C.</p></div>
+  <div class="epbody">
+    <div class="player" data-scene="ep3"></div>
+    <h3>🎞️ Behind the scenes: the empire</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">When</div><div class="v">Arose about 100 years after Hammurabi's empire</div></div>
+      <div class="fact"><div class="k">Size</div><div class="v">Extended into 4 present-day countries: Turkey, Syria, Iran and Iraq</div></div>
+      <div class="fact"><div class="k">Why an army?</div><div class="v">To defend their hills and fertile valleys</div></div>
+      <div class="fact"><div class="k">Around 900 B.C.</div><div class="v">Their army began taking over Mesopotamia</div></div>
+      <div class="fact"><div class="k">East to west</div><div class="v">From the Persian Gulf (east) to the Nile River (west)</div></div>
+      <div class="fact"><div class="k">Capital</div><div class="v">Nineveh, on the Tigris River</div></div>
+    </div>
+    <h3>🎞️ Behind the scenes: the army</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">Training</div><div class="v">Well trained and disciplined</div></div>
+      <div class="fact"><div class="k">Size</div><div class="v">Around 50,000 soldiers in battle</div></div>
+      <div class="fact"><div class="k">Made up of</div><div class="v">Infantry (on foot), cavalry (on horses), charioteers (in chariots)</div></div>
+      <div class="fact"><div class="k">Weapons</div><div class="v">Slingshots, bows and arrows, swords, spears</div></div>
+      <div class="fact"><div class="k">Secret to success</div><div class="v">Iron weapons, introduced by the Hittite people of northern Mesopotamia</div></div>
+      <div class="fact"><div class="k">Conquered lands</div><div class="v">Looted and plundered: robbed people, set fire to crops, destroyed irrigation systems and dams</div></div>
+      <div class="fact"><div class="k">Tribute</div><div class="v">A payment made to a ruler or state as a sign of surrender; taken from conquered people</div></div>
+    </div>
+    <h3>🎞️ Behind the scenes: kings and government</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">Provinces</div><div class="v">Kings divided the empire into provinces (political districts)</div></div>
+      <div class="fact"><div class="k">Province</div><div class="v">A territory governed as a political district of a country or empire (like Canada's provinces)</div></div>
+      <div class="fact"><div class="k">Roads</div><div class="v">The government built roads connecting the provinces</div></div>
+      <div class="fact"><div class="k">Officials</div><div class="v">Chosen by the kings to govern, collect taxes and carry out the laws in each province</div></div>
+    </div>
+    <div class="world"><b>🏝️ In your world:</b> <b>50,000 soldiers</b> is about the whole population of St. Kitts and Nevis, all marching at once! And <b>provinces</b> are like our <b>parishes</b>: St. George Basseterre, St. Peter, Trinity Palmetto Point and the rest. Each area gets officials, and the main road around the island connects them all, just like Assyria's roads connected its provinces.</div>
+    <h3>🎮 Challenge: sort the war camp <span class="startag">earn ⭐</span></h3>
+    <div id="armyGame"></div>
+    <div class="tip"><b>🎬 Director's tip:</b> the Assyrian <b>4 countries</b>: “<b>T</b>wo <b>S</b>nakes <b>I</b>n <b>I</b>raq” (Turkey, Syria, Iran, Iraq). <b>Tribute</b> sounds like “try, but you lost.” You pay it because you surrendered. And the 3 kinds of soldiers go <b>Feet, Horses, Wheels</b> (infantry, cavalry, charioteers).</div>
+  </div>
+</section>
+
+<!-- EP4 -->
+<section class="ep" id="ep4">
+  <div class="ephead"><span class="eptag" style="background:#6B3A86">Episode 4</span><h2>The King Who Collected Stories</h2><p class="when">🎬 Nineveh, capital of Assyria · starring King Ashurbanipal</p></div>
+  <div class="epbody">
+    <div class="player" data-scene="ep4"></div>
+    <h3>🎞️ Behind the scenes: life in Assyria</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">Built on</div><div class="v">What they learned from other Mesopotamian people</div></div>
+      <div class="fact"><div class="k">Laws</div><div class="v">Harsh law codes</div></div>
+      <div class="fact"><div class="k">Writing</div><div class="v">Based on that of the Babylonians</div></div>
+      <div class="fact"><div class="k">Religion</div><div class="v">Worshiped many of the same gods</div></div>
+      <div class="fact"><div class="k">Temples</div><div class="v">Large temples decorated with wall carvings and statues</div></div>
+      <div class="fact"><div class="k">Stories</div><div class="v">They wrote and collected stories</div></div>
+      <div class="fact"><div class="k">Ashurbanipal's library</div><div class="v">One of the world's first libraries, in Nineveh: 25,000 tablets of stories and songs to the gods</div></div>
+      <div class="fact"><div class="k">Economy</div><div class="v">Farming and trade were both important</div></div>
+      <div class="fact"><div class="k">Imports</div><div class="v">Wood and metal from far away, for building and making tools and weapons</div></div>
+      <div class="fact"><div class="k">Caravan</div><div class="v">A group of merchants traveling together for safety, usually with many camels</div></div>
+    </div>
+    <div class="world"><b>🏝️ In your world:</b> Ashurbanipal's library is like a streaming app full of shows, except every “episode” is a clay tablet, and the king sent people across his empire to collect copies. And a <b>caravan</b> is like friends walking home from school in a group so nobody is alone on the road, but with camels and treasure.</div>
+    <h3>🎮 Challenge: shelve the tablets <span class="startag">earn ⭐</span></h3>
+    <p>Ashurbanipal's librarians need help. Drag each tablet onto the right shelf.</p>
+    <div id="shelfGame"></div>
+    <div class="tip"><b>🎬 Director's tip:</b> <b>Army 50,000, library 25,000.</b> The library had exactly half as many tablets as the army had soldiers. And <b>ASHUR</b>banipal = “<b>A</b>ssyrian <b>SHU</b>ffling <b>R</b>eading” king. He collected stories in <b>Nineveh</b>.</div>
+  </div>
+</section>
+
+<!-- EP5 -->
+<section class="ep" id="ep5">
+  <div class="ephead"><span class="eptag" style="background:#C2571A">Episode 5</span><h2>The Comeback</h2><p class="when">🎬 650–612 B.C. · starring the Chaldeans and King Nabopolassar</p></div>
+  <div class="epbody">
+    <div class="player" data-scene="ep5"></div>
+    <h3>🎞️ Behind the scenes</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">About 1000 B.C.</div><div class="v">The Chaldeans moved into southern Mesopotamia. Their kingdom was small and weak, and quickly conquered by the Assyrians</div></div>
+      <div class="fact"><div class="k">About 650 B.C.</div><div class="v">Fighting broke out over who would be the next Assyrian ruler, so the Assyrians were in turmoil</div></div>
+      <div class="fact"><div class="k">Nabopolassar</div><div class="v">The Chaldean king who decided to reclaim his kingdom</div></div>
+      <div class="fact"><div class="k">627 B.C.</div><div class="v">Led a revolt, forced the Assyrians out of Uruk, and was crowned king of Babylonia</div></div>
+      <div class="fact"><div class="k">612 B.C.</div><div class="v">Captured the Assyrian capital, Nineveh, and burned it to the ground</div></div>
+      <div class="fact"><div class="k">New empire</div><div class="v">Nabopolassar and his son Nebuchadnezzar created it, with Babylon as the capital</div></div>
+      <div class="fact"><div class="k">Nickname</div><div class="v">Because Babylon was the capital, the Chaldean Empire is also called the New Babylonian (Neo-Babylonian) Empire</div></div>
+    </div>
+    <div class="world"><b>🏝️ In your world:</b> two siblings are fighting over the TV remote, yelling, pulling, totally distracted… and the little cousin they always picked on quietly walks in and takes the whole couch. The Assyrian royals were the siblings. The Chaldeans were the cousin.</div>
+    <h3>🎮 Challenge: put the comeback in order <span class="startag">earn ⭐</span></h3>
+    <div id="comebackGame"></div>
+    <div class="tip"><b>🎬 Director's tip:</b> <b>Dad before son, A before E:</b> N<b>a</b>bopolassar (the dad) comes before N<b>e</b>buchadnezzar (the son), just like the alphabet. And the dates <b>627</b> (revolt), then <b>612</b> (Nineveh burns): 6-2-7 → 6-1-2, the countdown to Nineveh's end.</div>
+  </div>
+</section>
+
+<!-- EP6 -->
+<section class="ep" id="ep6">
+  <div class="ephead"><span class="eptag" style="background:#2D52B8">Episode 6 · Season finale</span><h2>A Mountain of Flowers</h2><p class="when">🎬 Babylon · starring King Nebuchadnezzar</p></div>
+  <div class="epbody">
+    <div class="player" data-scene="ep6"></div>
+    <h3>🎮 Challenge: explore Babylon <span class="startag">earn ⭐</span></h3>
+    <p>Tap all six glowing numbers to tour the greatest city in the world.</p>
+    <div class="babmap" id="babmap"></div>
+    <div class="panel" id="babInfo" aria-live="polite" style="margin-top:10px"><b>Tap a number to start the tour.</b></div>
+    <h3>🎞️ Behind the scenes</h3>
+    <div class="bts">
+      <div class="fact"><div class="k">Nebuchadnezzar</div><div class="v">Rebuilt Babylon into the largest and richest city in the world</div></div>
+      <div class="fact"><div class="k">Defense</div><div class="v">Huge brick walls; soldiers kept watch in towers built into the walls</div></div>
+      <div class="fact"><div class="k">Inside</div><div class="v">Grand palaces and temples, a 300-ft. ziggurat, and the Hanging Gardens</div></div>
+      <div class="fact"><div class="k">Hanging Gardens</div><div class="v">One of the Seven Wonders of the Ancient World; believed built by Nebuchadnezzar for his wife</div></div>
+      <div class="fact"><div class="k">Astronomer</div><div class="v">A person who studies planets and stars; Chaldean astronomers mapped the sky</div></div>
+      <div class="fact"><div class="k">The fall</div><div class="v">After Nebuchadnezzar died: a series of weak kings, poor harvests and slow trade</div></div>
+      <div class="fact"><div class="k">539 B.C.</div><div class="v">The Persians captured Babylon and made Mesopotamia part of their empire</div></div>
+    </div>
+    <div class="world"><b>🏝️ In your world:</b> a <b>300-foot</b> ziggurat is roughly as tall as a 30-storey building, far taller than anything in Basseterre! And imagine your mum is homesick for the green hills where she grew up, so someone builds her a whole mountain of flowers in the middle of a dusty city. That's the story of the Hanging Gardens.</div>
+    <div class="tip"><b>🎬 Director's tip:</b> why the Chaldean Empire fell: “<b>W</b>eak <b>H</b>arvests <b>S</b>low <b>P</b>eople” = <b>W</b>eak kings, poor <b>H</b>arvests, <b>S</b>low trade, then the <b>P</b>ersians (539 B.C.).</div>
+  </div>
+</section>
+
+<!-- MAP ROOM -->
+<section class="ep" id="maproom">
+  <div class="ephead"><span class="eptag" style="background:#0F0B1A">Bonus feature</span><h2>The Map Room</h2><p class="when">Watch each empire spread across the land. Tap an empire, or play them all.</p></div>
+  <div class="epbody">
+    <div class="warbtns" id="warBtns"></div>
+    <div class="warmap" id="warmap"></div>
+    <div class="panel" id="warInfo" aria-live="polite" style="margin-top:10px"><b>Pick an empire.</b></div>
+    <div class="tip"><b>🎬 Director's tip, the order of the empires:</b> “<b>S</b>illy <b>H</b>ippos <b>A</b>te <b>C</b>hocolate <b>P</b>udding.” <b>S</b>argon (Akkadian), <b>H</b>ammurabi (Babylonian), <b>A</b>ssyrian, <b>C</b>haldean (New Babylonian), then the <b>P</b>ersians take over.</div>
+  </div>
+</section>
+
+<!-- CREDITS TIMELINE -->
+<section class="ep" id="credits">
+  <div class="ephead"><span class="eptag" style="background:#0F0B1A">The end credits</span><h2>The Film Strip</h2><p class="when">Swipe through every date in order. Remember: B.C. counts down, so smaller numbers are closer to today.</p></div>
+  <div class="epbody"><div class="strip" id="strip"></div></div>
+</section>
+
+<!-- HOMEWORK -->
+<section class="ep" id="homework">
+  <div class="ephead"><span class="eptag" style="background:#3D8A3D">Homework &amp; discussion</span><h2>Test-style questions</h2><p class="when">Every discussion and “Do Now” question from the slides, plus review questions in the style of your textbook. Say or write your answer in complete sentences, then open the model answer and tick what you remembered.</p></div>
+  <div class="epbody"><div id="pqList"></div></div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section class="ep" id="cheat">
+  <div class="ephead"><span class="eptag" style="background:#B7861A">The night before</span><h2>Cheat sheet</h2><p class="when">Everything on one screen. Read it out loud once.</p></div>
+  <div class="epbody">
+    <div class="cheat">
+      <div style="border-color:#4B5563"><b class="t">Key terms</b><ul><li><b>Empire</b>: a large territory or many territories under one ruler</li><li><b>Province</b>: a territory governed as a political district</li><li><b>Tribute</b>: a payment to a ruler as a sign of surrender</li><li><b>Caravan</b>: merchants traveling together for safety, usually with camels</li><li><b>Astronomer</b>: a person who studies planets and stars</li><li><b>Stele</b>: a tall carved stone slab</li></ul></div>
+      <div style="border-color:#127C7A"><b class="t" style="color:var(--teal)">Sargon · Akkadian</b><ul><li>2400 B.C.: Sumer weakened by conflict</li><li>Akkad in northern Mesopotamia; the Akkadians</li><li>~2340 B.C.: conquered Sumer's city-states one by one</li><li>King of Sumer and Akkad: the world's first empire</li><li>All of Mesopotamia; lasted 200+ years until invaders came</li></ul></div>
+      <div style="border-color:#B7861A"><b class="t" style="color:var(--gold)">Hammurabi · Babylonian</b><ul><li>Amorites (west) conquered Mesopotamia in the 1800s B.C.</li><li>Babylon: eastern bank of the Euphrates, Iraq</li><li>~1792 B.C.: conquered cities to the north and south</li><li>Empire: Persian Gulf to Mediterranean</li><li>Just leader; public law code (~1754 B.C., on a stele)</li><li>Crimes, farming, business, marriage, family</li><li>Eye for an eye = punishment matches crime</li><li>Influenced Greece and Rome; pictured at the U.S. Supreme Court and Capitol</li></ul></div>
+      <div style="border-color:#B4302B"><b class="t" style="color:var(--crimson)">Assyrians</b><ul><li>~100 years after Hammurabi</li><li>Turkey, Syria, Iran, Iraq</li><li>~900 B.C.: took over Mesopotamia</li><li>50,000 soldiers; infantry, cavalry, charioteers</li><li>Slingshots, bows, swords, spears; iron from the Hittites</li><li>Looted: robbed, burned crops, wrecked irrigation and dams</li><li>Took tribute</li><li>Persian Gulf to the Nile; capital Nineveh on the Tigris</li><li>Provinces, roads, officials (govern, taxes, laws)</li></ul></div>
+      <div style="border-color:#6B3A86"><b class="t" style="color:var(--plum)">Life in Assyria</b><ul><li>Learned from other Mesopotamians</li><li>Harsh laws; Babylonian-based writing; same gods</li><li>Large temples, carvings and statues; collected stories</li><li>Ashurbanipal's library, Nineveh: 25,000 tablets</li><li>Farming and trade; wood and metal from far away</li></ul></div>
+      <div style="border-color:#C2571A"><b class="t" style="color:#C2571A">Chaldeans · New Babylonian</b><ul><li>~1000 B.C.: moved south; small and weak; conquered by Assyria</li><li>~650 B.C.: Assyrians fight over the throne</li><li>627 B.C.: Nabopolassar's revolt; Uruk; crowned king of Babylonia</li><li>612 B.C.: Nineveh burned</li><li>Son Nebuchadnezzar; capital Babylon</li></ul></div>
+      <div style="border-color:#2D52B8"><b class="t" style="color:var(--lapis)">Babylon's glory &amp; fall</b><ul><li>Largest, richest city in the world</li><li>Brick walls with towers; palaces, temples</li><li>300-ft ziggurat</li><li>Hanging Gardens: one of the 7 Wonders, built for his wife</li><li>Weak kings, poor harvests, slow trade</li><li>539 B.C.: Persians capture Babylon</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="ep" id="quiz">
+  <div class="ephead"><span class="eptag" style="background:#B4302B">The big test</span><h2>Grow the Hanging Gardens</h2><p class="when">Nebuchadnezzar's gardeners need you. Every correct answer makes a flower bloom. Get about 80% right to finish the gardens and turn on the waterfall.</p></div>
+  <div class="epbody">
+    <div class="garden">
+      <svg viewBox="0 0 260 220" aria-hidden="true" id="gardenSvg">
+        <rect width="260" height="220" fill="#BFE3F2" rx="18"/>
+        <circle cx="215" cy="38" r="18" fill="#F7D35C"/>
+        <rect x="20" y="170" width="220" height="40" fill="#B98A55"/>
+        <rect x="45" y="128" width="170" height="42" fill="#C69663"/>
+        <rect x="70" y="88" width="120" height="40" fill="#D2A26F"/>
+        <rect x="95" y="52" width="70" height="36" fill="#DDB07D"/>
+        <g fill="#3D8A3D"><rect x="20" y="166" width="220" height="6" rx="3"/><rect x="45" y="124" width="170" height="6" rx="3"/><rect x="70" y="84" width="120" height="6" rx="3"/><rect x="95" y="48" width="70" height="6" rx="3"/></g>
+        <g id="falls"><rect x="122" y="54" width="16" height="156" fill="#5FB7E8" opacity=".85"/><rect x="126" y="54" width="4" height="156" fill="#fff" opacity=".6"/></g>
+        <g id="flowers"></g>
+      </svg>
+      <div>
+        <p><b>The story so far:</b> Nebuchadnezzar promised his homesick wife a mountain of flowers. The terraces are built, but nothing is growing yet. Only someone who truly knows Mesopotamia's empires can make the gardens bloom.</p>
+      </div>
+    </div>
+    <div class="scorebar"><span>🌺</span><div class="meter"><i id="meter"></i></div><span id="scoreTxt"></span></div>
+    <div id="quizRoot"></div>
+    <div class="results" id="results" aria-live="polite"></div>
+  </div>
+</section>
+
+</main>
+<footer>Made for Adiaha &amp; friends · SKI Academy</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= SCENE ART ================= */
+const ART={
+ep0:`<svg viewBox="0 0 640 300" role="img" aria-label="Two walled Sumerian cities facing each other at dusk">
+ <defs><linearGradient id="s0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A5C"/><stop offset=".6" stop-color="#C2571A"/><stop offset="1" stop-color="#F2A35B"/></linearGradient></defs>
+ <rect width="640" height="300" fill="url(#s0)"/><circle cx="320" cy="200" r="60" fill="#F7C873" opacity=".8"/>
+ <rect y="215" width="640" height="85" fill="#7A4A26"/>
+ <g fill="#3A2214"><rect x="40" y="150" width="170" height="70"/><rect x="60" y="120" width="40" height="30"/><rect x="140" y="110" width="50" height="40"/><path d="M90 150 l20-40 l20 40z"/>
+ <rect x="430" y="150" width="170" height="70"/><rect x="450" y="115" width="50" height="35"/><rect x="540" y="125" width="40" height="25"/><path d="M500 150 l22-45 l22 45z"/></g>
+ <g stroke="#2A170C" stroke-width="3"><line x1="230" y1="215" x2="250" y2="170"/><line x1="260" y1="215" x2="276" y2="168"/><line x1="410" y1="215" x2="390" y2="170"/><line x1="380" y1="215" x2="366" y2="168"/></g>
+ <text x="125" y="245" fill="#F7E2C2" font-family="Cinzel" font-size="15" text-anchor="middle">UMMA</text><text x="515" y="245" fill="#F7E2C2" font-family="Cinzel" font-size="15" text-anchor="middle">LAGASH</text>
+ <text x="320" y="120" fill="#fff" font-family="Cinzel" font-size="40" text-anchor="middle" class="flick">⚔️</text></svg>`,
+ep1:`<svg viewBox="0 0 640 300" role="img" aria-label="A reed basket floating down a river at dawn">
+ <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B267"/><stop offset=".55" stop-color="#F7D9A0"/><stop offset="1" stop-color="#9FD3EA"/></linearGradient></defs>
+ <rect width="640" height="300" fill="url(#s1)"/><circle cx="500" cy="120" r="44" fill="#FFE29A"/>
+ <path d="M0 175 Q160 150 320 172 T640 168 V300 H0Z" fill="#2E8FB8"/>
+ <g stroke="#BFE6FF" stroke-width="2" opacity=".7" class="drift"><path d="M40 200 h40"/><path d="M160 230 h60"/><path d="M420 210 h50"/><path d="M530 250 h40"/></g>
+ <g fill="#2E5D2A"><path d="M60 175 q4-60 0-70 q-30 10-40 25 q30-15 40-25 q20 5 40 25 q-25-15-40-25"/><rect x="58" y="105" width="5" height="72"/><rect x="568" y="100" width="5" height="76"/><path d="M570 100 q-30 10-40 25 q30-15 40-25 q20 5 40 25 q-25-15-40-25"/></g>
+ <g fill="#4E7A3A"><rect x="10" y="150" width="4" height="40"/><rect x="20" y="145" width="4" height="45"/><rect x="600" y="150" width="4" height="40"/><rect x="612" y="140" width="4" height="50"/></g>
+ <g class="bob"><ellipse cx="300" cy="205" rx="48" ry="16" fill="#C9933F"/><path d="M252 200 q48 22 96 0" stroke="#8A5A1F" stroke-width="3" fill="none"/><ellipse cx="300" cy="196" rx="38" ry="9" fill="#F3E0B8"/><circle cx="300" cy="192" r="9" fill="#C98A5E"/></g></svg>`,
+ep2:`<svg viewBox="0 0 640 300" role="img" aria-label="A tall black stone stele glowing in golden sunlight">
+ <defs><radialGradient id="s2" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#FFE7A3"/><stop offset=".5" stop-color="#E3A33E"/><stop offset="1" stop-color="#6B3A1A"/></radialGradient></defs>
+ <rect width="640" height="300" fill="url(#s2)"/>
+ <g stroke="#FFF2C6" stroke-width="3" opacity=".5"><line x1="320" y1="20" x2="120" y2="300"/><line x1="320" y1="20" x2="220" y2="300"/><line x1="320" y1="20" x2="420" y2="300"/><line x1="320" y1="20" x2="520" y2="300"/></g>
+ <rect y="250" width="640" height="50" fill="#5A3519"/>
+ <path d="M280 255 V80 Q320 50 360 80 V255Z" fill="#1C1A22"/>
+ <path d="M288 140 V90 Q320 66 352 90 V140Z" fill="#2E2B37"/>
+ <circle cx="336" cy="106" r="9" fill="#3D3946"/><rect x="300" y="100" width="12" height="36" fill="#3D3946"/>
+ <g stroke="#55505E" stroke-width="2">${Array.from({length:11},(_,i)=>`<line x1="292" y1="${152+i*9}" x2="348" y2="${152+i*9}"/>`).join('')}</g>
+ <g fill="#3A2214"><circle cx="200" cy="230" r="10"/><rect x="192" y="240" width="16" height="16"/><circle cx="440" cy="230" r="10"/><rect x="432" y="240" width="16" height="16"/><circle cx="470" cy="236" r="8"/><rect x="464" y="244" width="12" height="12"/></g></svg>`,
+ep3:`<svg viewBox="0 0 640 300" role="img" aria-label="A line of Assyrian soldiers and a chariot under a red sky">
+ <defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0E14"/><stop offset=".6" stop-color="#B4302B"/><stop offset="1" stop-color="#F08A4B"/></linearGradient></defs>
+ <rect width="640" height="300" fill="url(#s3)"/><path d="M0 180 Q120 130 240 170 T480 150 T640 165 V300 H0Z" fill="#4A2318"/>
+ <rect y="230" width="640" height="70" fill="#2A140D"/>
+ <g fill="#12080A">${Array.from({length:14},(_,i)=>`<g transform="translate(${30+i*30},0)"><circle cx="0" cy="196" r="7"/><rect x="-6" y="203" width="12" height="28"/><line x1="8" y1="160" x2="8" y2="232" stroke="#12080A" stroke-width="2.5"/><path d="M8 152 l3 10 h-6z"/><ellipse cx="-7" cy="214" rx="6" ry="11"/></g>`).join('')}</g>
+ <g fill="#12080A"><path d="M500 232 l20-26 h40 l12 26z"/><circle cx="530" cy="236" r="15" fill="none" stroke="#12080A" stroke-width="4"/><path d="M570 210 q30-30 52-6 l-6 28 h-10 l2-14 q-18 0-26 6z"/><circle cx="526" cy="188" r="7"/><line x1="540" y1="180" x2="560" y2="150" stroke="#12080A" stroke-width="2.5"/></g>
+ <text x="560" y="70" font-size="22" fill="#FFD9A8" font-family="Cinzel" text-anchor="middle">IRON</text></svg>`,
+ep4:`<svg viewBox="0 0 640 300" role="img" aria-label="Lamp-lit library shelves full of clay tablets">
+ <rect width="640" height="300" fill="#2B1A12"/><circle cx="320" cy="90" r="160" fill="#F0A64B" opacity=".18"/>
+ <g fill="#5B3A22">${[60,150,240].map(y=>`<rect x="40" y="${y}" width="560" height="10"/>`).join('')}</g>
+ <g>${[0,1,2].map(r=>Array.from({length:18},(_,i)=>`<rect x="${50+i*31}" y="${r*90+18}" width="${20+(i*7%6)}" height="${38+(i*5%10)}" rx="4" fill="${['#C8794A','#B5683E','#D48A57','#A85E36'][(i+r)%4]}"/>`).join('')).join('')}</g>
+ <g class="flick"><rect x="306" y="256" width="28" height="12" rx="6" fill="#C98A3F"/><path d="M320 256 q-8-14 0-26 q8 12 0 26z" fill="#FFD36B"/></g>
+ <text x="320" y="292" fill="#FFE2B0" font-family="Cinzel" font-size="13" text-anchor="middle">25,000 TABLETS · NINEVEH</text></svg>`,
+ep5:`<svg viewBox="0 0 640 300" role="img" aria-label="The skyline of Nineveh glowing orange at night as a new king rises">
+ <defs><linearGradient id="s5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140B2A"/><stop offset=".7" stop-color="#5A1E2A"/><stop offset="1" stop-color="#E8622A"/></linearGradient></defs>
+ <rect width="640" height="300" fill="url(#s5)"/>
+ <g fill="#fff"><circle class="twinkle" cx="60" cy="40" r="1.6"/><circle class="twinkle" style="animation-delay:.7s" cx="180" cy="26" r="1.3"/><circle class="twinkle" style="animation-delay:1.4s" cx="520" cy="44" r="1.5"/><circle class="twinkle" style="animation-delay:.4s" cx="600" cy="20" r="1.2"/></g>
+ <g fill="#F28A3A" opacity=".55" class="flick"><ellipse cx="200" cy="210" rx="80" ry="40"/><ellipse cx="430" cy="215" rx="90" ry="45"/></g>
+ <g fill="#140B12"><rect x="80" y="180" width="480" height="80"/><rect x="120" y="150" width="60" height="30"/><rect x="250" y="130" width="80" height="50"/><rect x="400" y="145" width="70" height="35"/><path d="M290 130 l0-20 h10 v20z"/></g>
+ <rect y="255" width="640" height="45" fill="#1E0E0A"/>
+ <text x="320" y="85" fill="#F0C14B" font-size="46" text-anchor="middle">👑</text>
+ <text x="320" y="118" fill="#FFE2B0" font-family="Cinzel" font-size="14" text-anchor="middle">612 B.C.</text></svg>`,
+ep6:`<svg viewBox="0 0 640 300" role="img" aria-label="The blue Ishtar Gate and the green terraces of the Hanging Gardens of Babylon">
+ <defs><linearGradient id="s6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EC1EA"/><stop offset="1" stop-color="#FCE7B8"/></linearGradient></defs>
+ <rect width="640" height="300" fill="url(#s6)"/>
+ <g fill="#D7B07A"><rect x="470" y="70" width="110" height="160"/><rect x="485" y="40" width="80" height="30"/><rect x="500" y="20" width="50" height="20"/></g>
+ <g><rect x="300" y="190" width="200" height="40" fill="#C9955E"/><rect x="320" y="150" width="160" height="40" fill="#D4A26B"/><rect x="340" y="110" width="120" height="40" fill="#DEB07A"/>
+ <g fill="#3D8A3D"><rect x="296" y="182" width="208" height="12" rx="6"/><rect x="316" y="142" width="168" height="12" rx="6"/><rect x="336" y="102" width="128" height="12" rx="6"/></g>
+ <g fill="#F26B8A">${Array.from({length:16},(_,i)=>`<circle cx="${300+i*13}" cy="${184+(i%2)*4}" r="3"/>`).join('')}${Array.from({length:12},(_,i)=>`<circle cx="${322+i*13}" cy="${144+(i%2)*4}" r="3" fill="#F7C64B"/>`).join('')}${Array.from({length:9},(_,i)=>`<circle cx="${342+i*14}" cy="${104+(i%2)*4}" r="3" fill="#B65CE0"/>`).join('')}</g>
+ <rect x="392" y="114" width="12" height="116" fill="#7FCBF0" opacity=".8"/></g>
+ <g><rect x="40" y="90" width="210" height="160" fill="#1F4FB4"/><rect x="40" y="70" width="50" height="40" fill="#1F4FB4"/><rect x="200" y="70" width="50" height="40" fill="#1F4FB4"/>
+ <path d="M115 250 V160 Q145 125 175 160 V250Z" fill="#0E2462"/>
+ <g fill="#F0C14B"><rect x="52" y="120" width="26" height="10" rx="3"/><rect x="212" y="120" width="26" height="10" rx="3"/><rect x="52" y="200" width="26" height="10" rx="3"/><rect x="212" y="200" width="26" height="10" rx="3"/></g>
+ <g fill="#F7E2A8">${Array.from({length:8},(_,i)=>`<rect x="${44+i*26}" y="96" width="14" height="6"/>`).join('')}</g></g>
+ <rect y="250" width="640" height="50" fill="#E0C089"/></svg>`
+};
+
+/* ================= SCRIPTS ================= */
+const SCRIPTS={
+ep0:[
+ ['ZARA','Hey! I\'m Zara, from Basseterre, and this is my history documentary. Last time on Mesopotamia: <b>Sumer</b>. A bunch of city-states, each with its own king and its own walls.'],
+ ['ZARA','The problem? They would NOT stop fighting each other. Over water, over land, over borders. Like two villages arguing for 300 years about who owns the best mango tree.'],
+ ['NARRATOR','By <b>2400 B.C.</b>, Sumer\'s city-states were <b>weakened by conflict</b>.'],
+ ['ZARA','And when everybody is tired from fighting, someone new walks in. Powerful kingdoms rose up in the <b>NORTH</b> and the <b>WEST</b> of Mesopotamia.'],
+ ['NARRATOR','Their rulers were <b>seeking new lands</b>. So they built something the world had never seen before: an <b>empire</b>.'],
+ ['ZARA','An <b>empire</b> is a large territory, or a <b>group of many different lands, governed by ONE ruler</b>.'],
+ ['NARRATOR','Through <b>conquest and trade</b>, these empires spread their cultures over a wide region.'],
+ ['ZARA','Conquest means winning wars. Trade means swapping goods. Either way, their language, gods and ideas traveled everywhere. Okay. Roll the film! 🎬']
+],
+ep1:[
+ ['NARRATOR','Northern Mesopotamia. A kingdom called <b>Akkad</b>. Its people: the <b>Akkadians</b>.'],
+ ['ZARA','Legend says the story of their greatest leader starts like a movie. A baby, tucked into a basket woven from reeds and sealed with tar… floating down the Euphrates River.'],
+ ['NARRATOR','A gardener pulls the basket from the water and raises the boy as his own. The boy\'s name: <b>Sargon</b>.'],
+ ['ZARA','He grows up and becomes cupbearer to the king of Kish: the person who serves the king his drinks. Basically, the king\'s waiter.'],
+ ['SARGON','One day, I will not serve kings. I will BE one.'],
+ ['ZARA','And he did. Sargon became the <b>leader of the Akkadians</b>. (The basket part is a legend. Everything after this is history!)'],
+ ['NARRATOR','About <b>2340 B.C.</b>, Sargon moved his <b>well-trained armies south</b>…'],
+ ['ZARA','…and conquered the Sumerian city-states <b>one by one</b>. They were too busy fighting each other to team up, so he knocked them over like dominoes.'],
+ ['SARGON','From this day, I am <b>king of Sumer AND Akkad</b>!'],
+ ['NARRATOR','By uniting the conquered lands with Akkad, Sargon formed the <b>world\'s first empire</b>.'],
+ ['ZARA','Then he kept going until his empire included <b>all the people of Mesopotamia</b>. It lasted <b>more than 200 years</b>, until invaders conquered it.'],
+ ['ZARA','Bonus fact I love: Sargon\'s daughter, <b>Enheduanna</b>, was a high priestess who wrote hymns. She\'s the first author in history whose name we know. A girl writer, over 4,000 years ago!']
+],
+ep2:[
+ ['NARRATOR','Hundreds of years later. A people called the <b>Amorites</b> lived in the area <b>west of Mesopotamia</b>.'],
+ ['ZARA','In the <b>1800s B.C.</b>, the Amorites conquered Mesopotamia and built their own cities. The grandest one of all? <b>Babylon</b>, on the <b>eastern bank of the Euphrates River</b>, in what is now Iraq.'],
+ ['NARRATOR','Around <b>1792 B.C.</b>, the Babylonian king, <b>Hammurabi</b>, began conquering the cities the Amorites controlled, to the <b>north and south</b>.'],
+ ['HAMMURABI','Every city I add makes Babylon stronger.'],
+ ['ZARA','Adding all those lands created the <b>Babylonian Empire</b>. It stretched north from the <b>Persian Gulf</b>, through the Tigris-Euphrates valley, and west to the <b>Mediterranean Sea</b>.'],
+ ['ZARA','But Hammurabi\'s REAL fame isn\'t battles. It\'s <b>rules</b>.'],
+ ['NARRATOR','People thought of Hammurabi as a <b>just</b> leader, a fair one.'],
+ ['HAMMURABI','A kingdom with secret rules is not fair. Carve the laws into stone. Put them where <b>everyone can read them</b>.'],
+ ['ZARA','That\'s the <b>Code of Hammurabi</b>: about 282 laws, carved around <b>1754 B.C.</b> onto a tall black stone called a <b>stele</b> (say STEE-lee).'],
+ ['NARRATOR','The code dealt with <b>crimes, farming, business, marriage and the family</b>, and listed a <b>punishment for each crime</b>.'],
+ ['ZARA','Its most famous idea: “<b>An eye for an eye, a tooth for a tooth.</b>” It means the <b>punishment should match the seriousness of the crime</b>.'],
+ ['ZARA','Harsh? Very. But writing laws down for everyone <b>influenced later law codes, like those of Greece and Rome</b>. Today Hammurabi even appears in artwork at the <b>U.S. Supreme Court</b> and the <b>U.S. Capitol</b>!']
+],
+ep3:[
+ ['NARRATOR','About <b>100 years after Hammurabi\'s empire</b>, a new power rises in the hills of the north: <b>Assyria</b>.'],
+ ['ZARA','The Assyrians built a large, powerful army to <b>defend their hills and fertile valleys</b>. Then, around <b>900 B.C.</b>, that army began taking over Mesopotamia.'],
+ ['ZARA','This army was SERIOUS. <b>Well trained. Disciplined.</b> Around <b>50,000 soldiers</b> in a battle. That\'s about everyone in St. Kitts and Nevis, marching at once!'],
+ ['GENERAL','Infantry, forward! Cavalry, ride! Charioteers, roll!'],
+ ['ZARA','<b>Infantry</b> = soldiers on foot. <b>Cavalry</b> = soldiers on horseback. <b>Charioteers</b> = soldiers fighting from horse-drawn chariots.'],
+ ['NARRATOR','They fought with <b>slingshots, bows and arrows, swords and spears</b>.'],
+ ['ZARA','And their secret weapon was <b>IRON</b>. The <b>Hittite</b> people introduced them to iron weapons, which were harder and stronger than the bronze ones their enemies used.'],
+ ['NARRATOR','When they conquered a land, they <b>looted and plundered</b> it: <b>robbing people, setting fire to crops, destroying irrigation systems and dams</b>.'],
+ ['ZARA','Remember Lesson 1? Canals and dams were how farmers survived. Destroying them was the cruelest move possible.'],
+ ['NARRATOR','Conquered people had to pay <b>tribute</b>: a payment made to a ruler or state <b>as a sign of surrender</b>.'],
+ ['ZARA','Like a bully who makes you hand over your lunch money every week, just to prove he won. Except the “lunch money” was gold, silver, animals and grain.'],
+ ['NARRATOR','Assyria grew into an empire reaching into <b>four present-day countries: Turkey, Syria, Iran and Iraq</b>. It stretched from the <b>Persian Gulf</b> in the east to the <b>Nile River</b> in the west.'],
+ ['KING','An empire this big needs order. Divide it into <b>provinces</b>. Build <b>roads</b> to connect them.'],
+ ['ZARA','A <b>province</b> is a territory governed as a political district of a country or empire. Canada has provinces. St. Kitts has parishes. Same idea!'],
+ ['NARRATOR','The kings chose <b>officials</b> to <b>govern, collect taxes, and carry out the laws</b> in each province. And the capital of it all: <b>Nineveh</b>, on the <b>Tigris River</b>.']
+],
+ep4:[
+ ['ZARA','The Assyrians weren\'t only fighters. Their lives were built on <b>what they learned from other Mesopotamian people</b>.'],
+ ['NARRATOR','They had <b>harsh law codes</b>, a <b>system of writing based on that of the Babylonians</b>, and they <b>worshiped many of the same gods</b>.'],
+ ['ZARA','They built <b>large temples</b>, decorated with <b>wall carvings and statues</b>. And they <b>wrote and collected stories</b>.'],
+ ['NARRATOR','In the capital, <b>Nineveh</b>, King <b>Ashurbanipal</b> built <b>one of the world\'s first libraries</b>.'],
+ ['ASHURBANIPAL','Find every tablet in my empire. Copy it. Bring it to Nineveh!'],
+ ['ZARA','His library held <b>25,000 tablets</b> of <b>stories and songs to the gods</b>. It\'s like a streaming app where every episode is made of clay!'],
+ ['ZARA','And guess what archaeologists found in that library thousands of years later? Tablets of the <b>Epic of Gilgamesh</b>. Hi again, Humbaba. 👋'],
+ ['NARRATOR','<b>Farming and trade</b> were both important to the Assyrians. They brought in <b>wood and metal from far away</b>, for building and for making tools and weapons.'],
+ ['ZARA','Merchants crossing the desert traveled in a <b>caravan</b>: a group of merchants <b>traveling together for safety</b>, usually with lots of camels. Strength in numbers!']
+],
+ep5:[
+ ['NARRATOR','About <b>650 B.C.</b> Trouble inside the Assyrian palace.'],
+ ['ZARA','<b>Fighting broke out over who would be the next Assyrian ruler.</b> A royal family feud!'],
+ ['ZARA','Picture siblings fighting over the TV remote… while someone quietly walks in and takes the whole couch.'],
+ ['NARRATOR','That someone: the <b>Chaldeans</b>.'],
+ ['ZARA','Flashback! The Chaldeans had moved into <b>southern Mesopotamia around 1000 B.C.</b> Back then their kingdom was <b>small and weak</b>, and the <b>Assyrians quickly conquered it</b>.'],
+ ['NABOPOLASSAR','For years we bowed to Assyria. Now they fight each other. Now is our moment.'],
+ ['NARRATOR','<b>627 B.C.</b> The Chaldean king <b>Nabopolassar</b> led a <b>revolt</b>, forced the Assyrians <b>out of Uruk</b>, and was <b>crowned king of Babylonia</b>.'],
+ ['NARRATOR','<b>612 B.C.</b> The Chaldeans captured <b>Nineveh</b>, the Assyrian capital, and <b>burned it to the ground</b>.'],
+ ['ZARA','The underdog WON! Then <b>Nabopolassar and his son Nebuchadnezzar</b> created a new empire, with <b>Babylon</b> as its capital.'],
+ ['ZARA','Because the capital was Babylon, the Chaldean Empire is also called the <b>New Babylonian Empire</b>. (Sometimes “Neo-Babylonian.” “Neo” means new, like in Neolithic!)']
+],
+ep6:[
+ ['NARRATOR','King <b>Nebuchadnezzar</b> rebuilt Babylon…'],
+ ['ZARA','…into the <b>largest and richest city in the world</b>. Not the region. The WORLD.'],
+ ['NARRATOR','<b>Huge brick walls</b> surrounded the city, and soldiers kept watch from <b>towers built into the walls</b>.'],
+ ['ZARA','Inside: <b>grand palaces and temples</b>, and a <b>ziggurat 300 feet tall</b>, about as tall as a 30-storey building! And the main gate, the <b>Ishtar Gate</b>, was covered in shiny blue bricks with golden lions and dragons. 💙'],
+ ['ZARA','Now the love story. Legend says the king\'s wife grew up among green mountains, and in flat, dusty Babylon, she was homesick.'],
+ ['NEBUCHADNEZZAR','Then I will build you a mountain. A mountain made of gardens.'],
+ ['NARRATOR','The <b>Hanging Gardens of Babylon</b>: terrace after terrace of trees and flowers, rising like a green mountain. One of the <b>Seven Wonders of the Ancient World</b>. It is believed Nebuchadnezzar <b>built it for his wife</b>.'],
+ ['ZARA','Imagine missing home so much that someone builds you a whole mountain of flowers. Major goals.'],
+ ['ZARA','Babylon also had <b>astronomers</b>: people who <b>study planets and stars</b>. Chaldean star-watchers tracked the moon and planets and mapped the night sky.'],
+ ['NARRATOR','But after Nebuchadnezzar died, a <b>series of weak kings</b> ruled. <b>Poor harvests and slow trade</b> weakened the empire even more.'],
+ ['NARRATOR','In <b>539 B.C.</b>, the <b>Persians captured Babylon</b> and made Mesopotamia part of their empire.'],
+ ['ZARA','And that\'s a wrap on Mesopotamia\'s empires! 🎬 Thanks for watching. Now go grow those gardens in the test!']
+]};
+
+/* ================= PLAYER ================= */
+document.querySelectorAll('.player').forEach(pl=>{
+  const id=pl.dataset.scene,lines=SCRIPTS[id];let i=0,typing=null;
+  pl.innerHTML=`<div class="screen bars">${ART[id]}</div><div class="subs" aria-live="polite"><div class="who"></div><div class="txt"></div></div>
+   <div class="pctl"><button class="back" aria-label="Previous line">◀</button><button class="play">▶ Play</button><div class="prog"><i></i></div><span class="num"></span><button class="script">Read full script</button></div>
+   <div class="fullscript">${lines.map(([w,t])=>`<p><b class="w">${w}</b>${t}</p>`).join('')}</div>`;
+  const who=pl.querySelector('.who'),txt=pl.querySelector('.txt'),play=pl.querySelector('.play'),back=pl.querySelector('.back'),bar=pl.querySelector('.prog i'),num=pl.querySelector('.num');
+  const show=(k,animate)=>{clearInterval(typing);const [w,t]=lines[k];who.textContent=w;who.className='who'+(w==='ZARA'?' zara':'');
+    bar.style.width=((k+1)/lines.length*100)+'%';num.textContent=`${k+1}/${lines.length}`;
+    play.textContent=k>=lines.length-1?'↺ Replay':'Next ▶';
+    if(!animate||RM){txt.innerHTML=t;return}
+    const plain=t.replace(/<[^>]+>/g,'');let c=0;txt.textContent='';
+    typing=setInterval(()=>{c+=2;if(c>=plain.length){clearInterval(typing);txt.innerHTML=t}else txt.textContent=plain.slice(0,c)},16);};
+  who.textContent='🎬';txt.innerHTML='<span style="color:#C9B98F">Press ▶ Play to start the episode.</span>';num.textContent=`0/${lines.length}`;
+  let started=false;
+  play.addEventListener('click',()=>{if(!started){started=true;i=0;show(0,true);return}if(i>=lines.length-1){i=0}else i++;show(i,true)});
+  back.addEventListener('click',()=>{if(!started)return;i=Math.max(0,i-1);show(i,false)});
+  txt.addEventListener('click',()=>{if(started){clearInterval(typing);txt.innerHTML=lines[i][1]}});
+  pl.querySelector('.script').addEventListener('click',e=>{const f=pl.querySelector('.fullscript');f.classList.toggle('show');e.target.textContent=f.classList.contains('show')?'Hide script':'Read full script'});
+});
+
+/* ================= STARS ================= */
+const EPS=['ep0','ep1','ep2','ep3','ep4','ep5','ep6'];const NEED=['ep0','ep1','ep2','ep3','ep4','ep5','ep6'];
+let stars=[];try{stars=JSON.parse(localStorage.getItem('empires-stars')||'[]')}catch(e){}
+const STARNAME={ep0:'Empire Spotter',ep1:'Conqueror of Sumer',ep2:'Junior Judge',ep3:'War Camp Commander',ep4:'Royal Librarian',ep5:'Comeback Kid',ep6:'Babylon Tour Guide'};
+function drawStars(){$('starCount').textContent=`${stars.length}/${NEED.length}`}
+function award(k){if(stars.includes(k))return;stars.push(k);try{localStorage.setItem('empires-stars',JSON.stringify(stars))}catch(e){}drawStars();
+  const t=$('toast');t.innerHTML=`⭐ Star earned: <b>${STARNAME[k]}</b> (${stars.length}/${NEED.length})${stars.length===NEED.length?'<br>All stars! Time for the big test.':''}`;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+drawStars();$('starCount').parentElement.innerHTML='⭐ <span id="starCount"></span>';drawStars();
+
+/* ================= ADVENTURE ENGINE ================= */
+function adventure(el,steps,finale,key){
+  let i=0;const render=()=>{
+    if(i>=steps.length){el.innerHTML=`<div class="progress">${steps.map(()=>'<i class="done"></i>').join('')}</div>${finale}<p><button class="btn ag">Play again</button></p>`;el.querySelector('.ag').onclick=()=>{i=0;render()};award(key);return}
+    const st=steps[i];
+    el.innerHTML=`<div class="progress">${steps.map((_,k)=>`<i class="${k<i?'done':''}"></i>`).join('')}</div><div class="emo" aria-hidden="true">${st.emo}</div><p>${st.s}</p><div class="choices"></div><div class="res"></div>`;
+    const ch=el.querySelector('.choices'),res=el.querySelector('.res');
+    shuffle(st.c).forEach(([t,ok,r])=>{const b=document.createElement('button');b.innerHTML=t;b.addEventListener('click',()=>{
+      if(ok){ch.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('right');res.innerHTML=`<p>✅ ${r}</p><button class="btn">Continue ▸</button>`;res.querySelector('.btn').onclick=()=>{i++;render()}}
+      else{b.classList.add('wrong');b.disabled=true;res.innerHTML=`<p>❌ ${r}</p>`}});ch.appendChild(b)});
+  };render();
+}
+adventure($('adv0'),[
+ {emo:'🏙️',s:'Uruk has its own king, its own walls and its own farmland, and rules only itself. What is it?',c:[['A city-state',1,'Right! One city governing itself and its surrounding land.'],['An empire',0,'An empire is MANY lands under one ruler. Uruk is just one city.']]},
+ {emo:'👑🗺️',s:'One king rules Akkad, Ur, Uruk, Lagash and every other city in Mesopotamia. What is that?',c:[['An empire',1,'Yes! A group of many different lands under one ruler.'],['A city-state',0,'Too many cities for one city-state! This is many lands under one ruler.']]},
+ {emo:'⚔️🛒',s:'How did the first empires spread their cultures over such a wide region?',c:[['Through conquest and trade',1,'Exactly: winning wars and swapping goods.'],['By sending letters on paper',0,'No paper yet! It was conquest and trade.'],['By staying inside their own walls',0,'Then they\'d never spread anywhere!']]},
+ {emo:'😩⚔️',s:'Why were Sumer\'s city-states so weak by 2400 B.C.?',c:[['They were weakened by conflict: fighting each other',1,'Yes. Constant fighting wore them down, and new kingdoms in the north and west took advantage.'],['A giant flood washed them away',0,'Not this time. It was fighting between the city-states.'],['They ran out of clay',0,'Ha! Clay was everywhere. It was the fighting.']]}
+],'<div class="emo">⭐</div><p><b>Empire Spotter!</b> City-state = one city. Empire = many lands under one ruler.</p>','ep0');
+
+adventure($('judge'),[
+ {emo:'🌊🌾',s:'<b>Case 1:</b> A lazy farmer doesn\'t repair his dike (a wall that holds water back). It breaks, and water floods his neighbour\'s field and ruins the grain.',c:[['He must pay his neighbour back for the ruined grain',1,'That\'s the law! The punishment matches the damage: a farming law.'],['Nothing happens; it was an accident',0,'Hammurabi made farmers responsible for their dikes.'],['He becomes king',0,'Ha! Definitely not.']]},
+ {emo:'🦷',s:'<b>Case 2:</b> A man knocks out the tooth of another man of the same rank.',c:[['His own tooth is knocked out',1,'“A tooth for a tooth!” The punishment matches the crime exactly.'],['He pays one barley grain',0,'Too small. The code says the punishment matches the crime.'],['He is sent to Egypt',0,'Not in the code.']]},
+ {emo:'🐑🌱',s:'<b>Case 3:</b> A shepherd lets his sheep eat a farmer\'s field without permission.',c:[['He pays the farmer grain to make up for it',1,'Right: a business and farming law. Damage you cause, you pay back.'],['The sheep go to jail',0,'Sheep jail! No.'],['The farmer must give the shepherd more land',0,'Backwards! The shepherd pays.']]},
+ {emo:'🗣️⚖️',s:'<b>Case 4:</b> A man accuses his neighbour of a serious crime, but he <b>can\'t prove it</b>.',c:[['The accuser is punished, because he couldn\'t prove his case',1,'Yes! You must prove what you say. That idea still matters in courts today.'],['The neighbour is punished anyway',0,'Not without proof!'],['Both get a reward',0,'Nope.']]},
+ {emo:'🏚️',s:'<b>Case 5:</b> A builder builds a house carelessly. It collapses and kills the owner.',c:[['The builder is put to death',1,'Very harsh, but that\'s what the stele says. Builders had to build safely!'],['The builder gets a warning',0,'Hammurabi\'s Code was much harsher than that.'],['The owner\'s family must rebuild it',0,'The builder was responsible.']]}
+],'<div class="emo">⚖️⭐</div><p><b>Junior Judge!</b> Notice how every punishment tried to match the crime? That\'s “an eye for an eye.” Harsh, but written down and the same for everyone.</p>','ep2');
+
+/* ================= SARGON CONQUEST ================= */
+(function(){
+  const C=[['Kish',250,70,'A powerful city near Akkad. Sargon once served its king as cupbearer!'],['Nippur',300,110,'Sumer\'s holy city. Conquering it made Sargon look approved by the gods.'],['Umma',360,145,'Long-time rival of Lagash. Their feud weakened them both.'],['Lagash',420,160,'Busy fighting Umma, it couldn\'t stop Sargon.'],['Uruk',360,190,'Gilgamesh\'s old city falls.'],['Ur',420,215,'Rich port city near the Gulf. Sargon later made his daughter Enheduanna high priestess here.'],['Eridu',350,240,'The oldest city, the last to fall. Sumer is now part of Sargon\'s empire!']];
+  let won=0;
+  let s=`<svg viewBox="0 0 560 270" role="img" aria-label="Map of Akkad and the Sumerian city-states"><rect width="560" height="270" fill="#EBD7A6"/>
+  <path d="M0 0 H560 V30 Q400 50 280 25 Q120 5 0 40Z" fill="#B29467"/>
+  <path d="M470 270 Q500 230 560 215 V270Z" fill="#3C8FD0"/><text x="505" y="258" font-size="12" fill="#fff" font-family="Lexend" font-weight="700">Persian Gulf</text>
+  <path d="M120 20 C150 80 230 130 300 170 S 420 230 470 262" fill="none" stroke="#2F8FD0" stroke-width="6" stroke-linecap="round"/>
+  <path d="M260 20 C280 60 300 90 340 120 S 440 210 470 262" fill="none" stroke="#2F8FD0" stroke-width="6" stroke-linecap="round"/>
+  <text x="150" y="70" font-size="11" fill="#1d5f93" font-family="Lexend" font-weight="700">Euphrates</text><text x="300" y="70" font-size="11" fill="#1d5f93" font-family="Lexend" font-weight="700">Tigris</text>
+  <g><rect x="178" y="30" width="58" height="26" rx="8" fill="#127C7A"/><text x="207" y="48" font-size="13" fill="#fff" font-family="Cinzel" font-weight="800" text-anchor="middle">AKKAD</text></g>
+  <path id="march" pointer-events="none" d="M207 56 Q230 70 250 70" fill="none" stroke="#B4302B" stroke-width="3" stroke-dasharray="6 5"/>`;
+  C.forEach(([n,x,y],i)=>{s+=`<g class="cs" data-i="${i}" tabindex="0" role="button" aria-label="Conquer ${n}"><circle cx="${x}" cy="${y}" r="11" fill="#8A5A2B" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y-16}" font-size="12" font-weight="700" fill="#2a1f10" font-family="Lexend" text-anchor="middle">${n}</text></g>`});
+  s+=`<text id="crown" x="110" y="150" font-size="44" text-anchor="middle" opacity="0" pointer-events="none">👑</text></svg>`;
+  $('conq').innerHTML=s;
+  const pts=[[207,56]];
+  $('conq').querySelectorAll('.cs').forEach(g=>{const go=()=>{
+    if(g.classList.contains('won'))return;const [n,x,y,t]=C[+g.dataset.i];g.classList.add('won');won++;pts.push([x,y]);
+    $('march').setAttribute('d','M'+pts.map(p=>p.join(' ')).join(' L'));
+    $('conqLog').innerHTML=won<C.length?`⚔️ <b>${n}</b> conquered! ${t} <br>${won} of ${C.length} city-states conquered.`:`👑 <b>${n}</b> conquered! ${t}<br><b>Sargon is now King of Sumer and Akkad, ruler of the world's first empire!</b>`;
+    if(won===C.length){$('crown').setAttribute('opacity',1);award('ep1')}};
+    g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+})();
+
+/* ================= BABYLON TOUR ================= */
+(function(){
+  const H=[[150,60,'🧱 The great walls','<b>Huge brick walls</b> surrounded the whole city. Soldiers kept watch from <b>towers built into the walls</b>.'],
+   [120,190,'💙 The Ishtar Gate','The main gate, covered in shiny <b>blue glazed bricks</b> with golden lions, bulls and dragons. (Bonus fact: you can see it rebuilt in a museum in Berlin today!)'],
+   [300,150,'🏛️ Palaces & temples','<b>Grand palaces and temples</b> filled the city. Nebuchadnezzar made Babylon the <b>largest and richest city in the world</b>.'],
+   [520,70,'🛕 The 300-foot ziggurat','A <b>300-ft. ziggurat</b> towered over Babylon, about as tall as a 30-storey building.'],
+   [420,120,'🌺 The Hanging Gardens','Terraces of trees and flowers: one of the <b>Seven Wonders of the Ancient World</b>, believed built by <b>Nebuchadnezzar for his wife</b>.'],
+   [560,200,'🔭 The astronomers','<b>Astronomers</b> study planets and stars. Babylon\'s Chaldean star-watchers tracked the moon and planets and mapped the sky.']];
+  let seen=new Set();
+  let s=`<svg viewBox="0 0 640 300" role="img" aria-label="Babylon with six numbered places to explore">${ART.ep6.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}<circle cx="590" cy="40" r="2" fill="#fff"/>`;
+  H.forEach(([x,y],i)=>{s+=`<g class="hs" data-i="${i}" tabindex="0" role="button" aria-label="Tour stop ${i+1}"><circle cx="${x}" cy="${y}" r="13" fill="#B4302B" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+5}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Lexend">${i+1}</text></g>`});
+  $('babmap').innerHTML=s+'</svg>';
+  $('babmap').querySelectorAll('.hs').forEach(g=>{const go=()=>{const [x,y,t,d]=H[+g.dataset.i];g.classList.add('seen');seen.add(+g.dataset.i);
+    $('babInfo').innerHTML=`<b style="font-size:1.1rem">${t}</b><p>${d}</p><small>${seen.size} of 6 explored</small>`;if(seen.size===6)award('ep6')};
+    g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+})();
+
+/* ================= EMPIRE MAP ================= */
+const EMP=[
+ {k:'akk',n:'Akkadian (Sargon)',c:'#127C7A',d:'<b>Akkadian Empire</b>, about 2340 B.C. Sargon united Akkad and Sumer, then all of Mesopotamia. The <b>world\'s first empire</b>; it lasted 200+ years.',p:'300,60 420,60 525,285 500,335 425,325 335,220 285,110'},
+ {k:'bab',n:'Babylonian (Hammurabi)',c:'#B7861A',d:'<b>Babylonian Empire</b>, from about 1792 B.C. Hammurabi\'s empire stretched <b>north from the Persian Gulf through the Tigris-Euphrates valley and west to the Mediterranean Sea</b>.',p:'150,165 300,85 425,90 512,292 470,340 380,292 250,232 150,232'},
+ {k:'ass',n:'Assyrian',c:'#B4302B',d:'<b>Assyrian Empire</b>, from about 900 B.C. From the <b>Persian Gulf in the east to the Nile River in the west</b>, into present-day Turkey, Syria, Iran and Iraq. Capital: <b>Nineveh</b>.',p:'100,345 112,190 200,85 330,38 475,58 545,160 565,335 470,345 330,262 200,262 155,355'},
+ {k:'cha',n:'Chaldean / New Babylonian',c:'#2D52B8',d:'<b>Chaldean (New Babylonian) Empire</b>, from 627–612 B.C. Nabopolassar and Nebuchadnezzar ruled from <b>Babylon</b>, until the Persians captured it in 539 B.C.',p:'135,245 165,150 300,100 412,120 522,300 480,348 380,302 250,262 160,275'}
+];
+function empMap(opts){const quiz=opts&&opts.quiz;let s=`<svg viewBox="0 0 600 380" role="img" aria-label="Map of the Fertile Crescent"><rect width="600" height="380" fill="#EBD7A6"/>
+  <g id="empLayer">${quiz?'':EMP.map(e=>`<polygon class="emp" id="emp-${e.k}" points="${e.p}" fill="${e.c}" opacity="0"/>`).join('')}</g>
+  <g class="hit" data-f="med"><path class="vis" d="M0 70 Q70 60 130 90 Q150 140 140 200 Q120 260 60 270 Q20 270 0 260Z" fill="#3C8FD0"/>${quiz?'':'<text x="20" y="170" font-size="13" fill="#fff" font-family="Lexend" font-weight="700">Mediterranean</text><text x="40" y="186" font-size="13" fill="#fff" font-family="Lexend" font-weight="700">Sea</text>'}</g>
+  <g class="hit" data-f="gulf"><path class="vis" d="M480 330 Q530 300 600 290 V380 H460Z" fill="#3C8FD0"/>${quiz?'':'<text x="500" y="360" font-size="13" fill="#fff" font-family="Lexend" font-weight="700">Persian Gulf</text>'}</g>
+  <g class="hit" data-f="nile"><path d="M130 380 C135 330 145 290 140 255" fill="none" stroke="transparent" stroke-width="22"/><path class="vis" d="M130 380 C135 330 145 290 140 255" fill="none" stroke="#2F8FD0" stroke-width="6" stroke-linecap="round"/>${quiz?'':'<text x="148" y="340" font-size="12" fill="#1d5f93" font-family="Lexend" font-weight="700">Nile</text>'}</g>
+  <g class="hit" data-f="euph"><path d="M290 30 C280 90 320 160 370 220 S 450 300 490 330" fill="none" stroke="transparent" stroke-width="22"/><path class="vis" d="M290 30 C280 90 320 160 370 220 S 450 300 490 330" fill="none" stroke="#2F8FD0" stroke-width="6" stroke-linecap="round"/>${quiz?'':'<text x="282" y="120" font-size="12" fill="#1d5f93" font-family="Lexend" font-weight="700" transform="rotate(60 282 120)">Euphrates</text>'}</g>
+  <g class="hit" data-f="tig"><path d="M380 30 C400 80 395 130 420 180 S 470 280 490 330" fill="none" stroke="transparent" stroke-width="22"/><path class="vis" d="M380 30 C400 80 395 130 420 180 S 470 280 490 330" fill="none" stroke="#2F8FD0" stroke-width="6" stroke-linecap="round"/>${quiz?'':'<text x="420" y="130" font-size="12" fill="#1d5f93" font-family="Lexend" font-weight="700" transform="rotate(62 420 130)">Tigris</text>'}</g>`;
+  [['nineveh','Nineveh',398,92],['akkad','Akkad',368,200],['babylon','Babylon',384,226],['ur','Ur',462,300],['jerusalem','Jerusalem',165,232]].forEach(([id,n,x,y])=>{s+=`<g class="hit" data-f="${id}"><circle class="vis" cx="${x}" cy="${y}" r="7" fill="${quiz?'#3a2a14':'#1E1830'}" stroke="#fff" stroke-width="2.5"/>${quiz?'':`<text x="${x+10}" y="${y+4}" font-size="12" font-weight="700" fill="#1E1830" font-family="Lexend">${n}</text>`}</g>`});
+  if(!quiz)s+=`<text x="500" y="110" font-size="12" font-weight="700" fill="#6B6276" font-family="Lexend">MEDIA</text><text x="170" y="40" font-size="12" font-weight="700" fill="#6B6276" font-family="Lexend">ASIA MINOR (Turkey)</text><text x="100" y="300" font-size="12" font-weight="700" fill="#6B6276" font-family="Lexend">EGYPT</text>`;
+  return s+'</svg>';}
+$('warmap').innerHTML=empMap();
+EMP.forEach(e=>{const b=document.createElement('button');b.textContent=e.n;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>showEmp(e.k));$('warBtns').appendChild(b)});
+const pb=document.createElement('button');pb.textContent='▶ Play all';pb.addEventListener('click',()=>{EMP.forEach((e,i)=>setTimeout(()=>showEmp(e.k),i*(RM?10:1800)))});$('warBtns').appendChild(pb);
+function showEmp(k){EMP.forEach(e=>{$('emp-'+e.k).setAttribute('opacity',e.k===k?.45:0)});
+  [...$('warBtns').children].forEach((b,i)=>{const on=EMP[i]&&EMP[i].k===k;b.setAttribute('aria-pressed',on);b.style.background=on?EMP[i].c:''});
+  $('warInfo').innerHTML=EMP.find(e=>e.k===k).d}
+
+/* ================= FILM STRIP ================= */
+const TL=[['2400 B.C.','⚔️','Sumer\'s city-states weakened by conflict'],['2340 B.C.','🧺','Sargon conquers Sumer: the first empire'],['1800s B.C.','🏹','Amorites conquer Mesopotamia; Babylon is their grandest city'],['1792 B.C.','⚖️','Hammurabi begins conquering cities north and south'],['~1754 B.C.','🪨','Code of Hammurabi carved on a stele'],['~1000 B.C.','🏕️','Chaldeans move into southern Mesopotamia (small and weak)'],['900 B.C.','🛡️','Assyrian army begins taking over Mesopotamia'],['~650 B.C.','👑','Assyrians fight over who will be the next ruler'],['627 B.C.','🔥','Nabopolassar\'s revolt: Assyrians out of Uruk; crowned king of Babylonia'],['612 B.C.','🏚️','Chaldeans capture and burn Nineveh'],['~600 B.C.','🌺','Nebuchadnezzar rebuilds Babylon; Hanging Gardens'],['539 B.C.','🏳️','Persians capture Babylon']];
+$('strip').innerHTML=TL.map(([y,e,t])=>`<div class="frame"><div class="e" aria-hidden="true">${e}</div><div class="y">${y}</div><p>${t}</p></div>`).join('');
+
+/* ================= DRAG ENGINE ================= */
+function chipEl(label,ans){const c=document.createElement('div');c.className='chip';c.draggable=true;c.dataset.ans=ans;c.innerHTML=`<span class="label">${label}</span>`;bindChip(c);return c}
+function targetEl(key,lbl,style){const t=document.createElement('div');t.className='target';t.dataset.key=key;t.innerHTML=`${lbl!==null?`<div class="lbl"${style||''}>${lbl}</div>`:''}<div class="items"></div>`;bindTarget(t);return t}
+function fb(el,ok,msg){el.className='fb show '+(ok?'good':'oops');el.innerHTML=(ok?'<b>Yes!</b> ':'<b>Not quite.</b> ')+msg}
+function renderDragQ(p,n,onDone){
+  const q=document.createElement('div');q.className='q';
+  q.innerHTML=`<div class="stem">${n?`<span class="num">${n}</span>`:''}${p.stem||(p.type==='bins'?'Sort every chip.':p.type==='match'?'Match every chip.':'Fill every slot.')}</div><div class="pool"></div><div class="area"></div><button class="checkbtn">Check my answers</button><span class="warn"></span><div class="fb"></div>`;
+  const pool=q.querySelector('.pool'),area=q.querySelector('.area');let chips=[];
+  if(p.type==='match'){const g=document.createElement('div');g.className='matchgrid';
+    shuffle(p.pairs.map((x,i)=>[x,i])).forEach(([[w,d],i])=>{const row=document.createElement('div');row.className='matchrow';const t=targetEl('m'+i,null);t.dataset.cap=1;t.dataset.name=w;row.appendChild(t);const def=document.createElement('div');def.className='def';def.textContent=d;row.appendChild(def);g.appendChild(row)});
+    area.appendChild(g);chips=p.pairs.map(([w],i)=>chipEl(w,'m'+i));}
+  else if(p.type==='bins'){const g=document.createElement('div');g.className='bins';if(p.cols)g.style.setProperty('--cols',p.cols);p.bins.forEach(([k,l,c])=>{const t=targetEl(k,l,` style="background:${c}"`);t.dataset.name=l;g.appendChild(t)});area.appendChild(g);chips=p.chips.map(([l,k])=>chipEl(l,k));}
+  else {const g=document.createElement('div');g.className='slots';p.slots.forEach(([l],i)=>{const t=targetEl('s'+i,l);t.dataset.cap=1;t.dataset.name=l;g.appendChild(t)});area.appendChild(g);chips=p.slots.map(([l,v],i)=>chipEl(v,'s'+i));}
+  shuffle(chips).forEach(c=>pool.appendChild(c));
+  const btn=q.querySelector('.checkbtn'),warn=q.querySelector('.warn'),f=q.querySelector('.fb');
+  btn.addEventListener('click',()=>{
+    if(pool.querySelector('.chip')){warn.textContent='Place every chip first.';return}
+    warn.textContent='';let g=0;const names={};q.querySelectorAll('.target').forEach(t=>names[t.dataset.key]=t.dataset.name);
+    q.querySelectorAll('.target').forEach(t=>t.querySelectorAll('.chip').forEach(c=>{c.querySelector('.x')?.remove();c.draggable=false;
+      if(c.dataset.ans===t.dataset.key){c.classList.add('ok');g++}else{c.classList.add('no');const s=document.createElement('span');s.className='fix';
+        s.textContent=p.type==='match'?`→ answer here: ${t.dataset.name}`:`→ ${names[c.dataset.ans]}`;c.appendChild(s)}}));
+    q.classList.add('locked');btn.disabled=true;const max=chips.length;
+    fb(f,g===max,g===max?`All ${max} correct. Brilliant!`:`You got ${g} of ${max}. Red chips show the right answer.`);
+    onDone&&onDone(g,max);
+  });
+  return q;
+}
+let dragChip=null,ghost=null,tChip=null,lastOver=null;
+function bindTarget(t){
+  t.addEventListener('dragover',e=>{if(!dragChip||dragChip.closest('.q')!==t.closest('.q'))return;e.preventDefault();t.classList.add('over')});
+  t.addEventListener('dragleave',()=>t.classList.remove('over'));
+  t.addEventListener('drop',e=>{e.preventDefault();t.classList.remove('over');if(dragChip&&dragChip.closest('.q')===t.closest('.q'))place(dragChip,t)});
+}
+function bindChip(c){
+  c.addEventListener('dragstart',e=>{if(c.closest('.locked')){e.preventDefault();return}dragChip=c;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','chip');setTimeout(()=>c.classList.add('dragging'),0)});
+  c.addEventListener('dragend',()=>{c.classList.remove('dragging');dragChip=null});
+  c.addEventListener('touchstart',touchStart,{passive:false});
+}
+function touchStart(e){
+  const c=e.currentTarget;if(c.closest('.locked'))return;if(e.target.closest('.x'))return;
+  e.preventDefault();tChip=c;ghost=c.cloneNode(true);ghost.classList.add('ghost');ghost.querySelector('.x')?.remove();document.body.appendChild(ghost);
+  moveGhost(e.touches[0]);c.classList.add('dragging');
+  document.addEventListener('touchmove',touchMove,{passive:false});document.addEventListener('touchend',touchEnd);document.addEventListener('touchcancel',touchEnd);
+}
+function moveGhost(t){ghost.style.left=t.clientX+'px';ghost.style.top=t.clientY+'px'}
+function touchMove(e){e.preventDefault();const t=e.touches[0];moveGhost(t);
+  const el=document.elementFromPoint(t.clientX,t.clientY);const tg=el&&el.closest('.target');
+  if(lastOver&&lastOver!==tg)lastOver.classList.remove('over');
+  if(tg&&tg.closest('.q')===tChip.closest('.q')){tg.classList.add('over');lastOver=tg}else lastOver=null;}
+function touchEnd(){
+  if(lastOver){place(tChip,lastOver);lastOver.classList.remove('over')}
+  ghost&&ghost.remove();ghost=null;tChip&&tChip.classList.remove('dragging');tChip=null;lastOver=null;
+  document.removeEventListener('touchmove',touchMove);document.removeEventListener('touchend',touchEnd);document.removeEventListener('touchcancel',touchEnd);
+}
+function place(chip,target){
+  const q=target.closest('.q');if(q.classList.contains('locked'))return;
+  const items=target.querySelector('.items');
+  if(target.dataset.cap==='1'){const ex=items.querySelector('.chip');if(ex&&ex!==chip)returnToPool(ex)}
+  items.appendChild(chip);
+  if(!chip.querySelector('.x')){const x=document.createElement('button');x.type='button';x.className='x';x.setAttribute('aria-label','Send back to the word pool');x.textContent='✕';
+    x.addEventListener('click',ev=>{ev.stopPropagation();returnToPool(chip)});x.addEventListener('touchstart',ev=>ev.stopPropagation(),{passive:true});chip.appendChild(x)}
+  q.querySelector('.warn').textContent='';
+}
+function returnToPool(chip){const q=chip.closest('.q');if(q.classList.contains('locked'))return;chip.querySelector('.x')?.remove();q.querySelector('.pool').appendChild(chip)}
+
+/* episode practice games */
+$('armyGame').appendChild(renderDragQ({type:'bins',stem:'Drag each chip into the right part of the Assyrian war camp.',bins:[['who','Who fought','#4B5563'],['wpn','Weapons','#B4302B'],['conq','What they did to conquered lands','#7A4E24']],
+ chips:[['Infantry','who'],['Cavalry','who'],['Charioteers','who'],['Slingshots','wpn'],['Bows and arrows','wpn'],['Swords and spears','wpn'],['Iron weapons (from the Hittites)','wpn'],['Robbed people','conq'],['Set fire to crops','conq'],['Destroyed irrigation systems and dams','conq'],['Demanded tribute','conq']]},0,()=>award('ep3')));
+$('shelfGame').appendChild(renderDragQ({type:'bins',stem:'Which shelf does each tablet belong on?',bins:[['borrow','Learned from others','#6B3A86'],['made','What they built & made','#2D52B8'],['trade','Farming & trade','#3D8A3D']],
+ chips:[['Writing based on the Babylonians\'','borrow'],['Worshiped many of the same gods','borrow'],['Harsh law codes','borrow'],['Large temples with wall carvings and statues','made'],['Ashurbanipal\'s library of 25,000 tablets','made'],['Wrote and collected stories','made'],['Wood from far away','trade'],['Metal for tools and weapons','trade'],['Merchants traveling in caravans','trade']]},0,()=>award('ep4')));
+$('comebackGame').appendChild(renderDragQ({type:'slots',stem:'Drag the scenes into the right order.',slots:[['Scene 1','Chaldeans move into southern Mesopotamia'],['Scene 2','Assyrians quickly conquer the small Chaldean kingdom'],['Scene 3','Assyrians fight over who will be the next ruler'],['Scene 4','Nabopolassar\'s revolt forces the Assyrians out of Uruk'],['Scene 5','Nabopolassar is crowned king of Babylonia'],['Scene 6','Nineveh is captured and burned'],['Scene 7','Nebuchadnezzar rebuilds Babylon']]},0,()=>award('ep5')));
+
+/* ================= HOMEWORK ================= */
+const PQ=[
+ {tag:'Video discussion · TED-Ed',c:'#127C7A',q:'List and explain factors that contributed to the rise of the first empires in Mesopotamia.',think:'Why was Sumer weak, and why were the new kingdoms strong?',model:'<b>1. Sumer was weak:</b> by 2400 B.C. its city-states were weakened by constant conflict with each other, so they could be conquered one by one. <b>2. Ambitious rulers:</b> leaders of powerful kingdoms in the north and west wanted new lands. <b>3. Strong armies:</b> Sargon had well-trained armies (and later, the Assyrians had a huge, disciplined army with iron weapons). <b>4. Wealth from farming and trade:</b> fertile river land and trade paid for armies and spread their culture. <b>5. Organization:</b> uniting lands under one ruler, with officials and laws, held the empire together.',keys:['Sumer\'s city-states weakened by conflict','Rulers seeking new lands','Well-trained armies','Wealth from farming and trade','Organized government holding lands together']},
+ {tag:'Video discussion · TED-Ed',c:'#127C7A',q:'List the names of empires that emerged in Mesopotamia. What types of relationships did these empires develop with the people whose lands they conquered?',think:'Silly Hippos Ate Chocolate… then think conquest, tribute, trade, rule.',model:'<b>Empires:</b> the <b>Akkadian</b> (Sargon), the <b>Babylonian</b> (Hammurabi), the <b>Assyrian</b>, and the <b>Chaldean / New Babylonian</b> (Nabopolassar and Nebuchadnezzar). <b>Relationships:</b> conquered people were <b>ruled</b> by the empire\'s king and his officials; they had to <b>pay tribute and taxes</b> as a sign of surrender; empires <b>traded</b> with them and <b>spread their culture</b> (language, religion, laws); some, like the Assyrians, were <b>harsh</b>, looting cities, burning crops and destroying irrigation; some, like Hammurabi, gave them <b>written laws</b>. These harsh relationships also led to <b>revolts</b>, like Nabopolassar\'s.',keys:['Named Akkadian, Babylonian, Assyrian, Chaldean','Ruled by officials / provinces','Tribute and taxes','Trade and spreading culture','Harsh treatment (looting) and revolts']},
+ {tag:'Do Now · Hammurabi video',c:'#B7861A',q:'1. When was the Code of Hammurabi written?',think:'Hammurabi began conquering in 1792 B.C.…',model:'The Code of Hammurabi was written around <b>1754 B.C.</b>, near the end of Hammurabi\'s rule over Babylon.',keys:['Around 1754 B.C.','Complete sentence']},
+ {tag:'Do Now · Hammurabi video',c:'#B7861A',q:'2. What is a “stele”?',think:'What were the laws carved on?',model:'A <b>stele</b> is a tall, upright <b>stone slab or pillar</b> carved with writing or pictures. Hammurabi\'s laws were carved on a black stone stele more than 7 feet tall, with a picture at the top of Hammurabi before the sun god of justice.',keys:['Tall upright stone slab','Carved with writing/pictures','Hammurabi\'s laws were on one']},
+ {tag:'Do Now · Hammurabi video',c:'#B7861A',q:'3. What basic principle of law is established in the code?',think:'An eye for an…',model:'The code established that <b>the punishment should fit (match) the crime</b>: “an eye for an eye, a tooth for a tooth.” It also showed that laws should be <b>written down and public</b>, so everyone knows the rules, and that an accuser must <b>prove</b> his case.',keys:['Punishment matches the crime','“An eye for an eye”','Written, public laws (bonus)']},
+ {tag:'Do Now · Hammurabi video',c:'#B7861A',q:'4. What two important U.S. government buildings feature images of Hammurabi? (2 points)',think:'One is for judges, one is for lawmakers.',model:'Hammurabi appears in the <b>U.S. Supreme Court building</b> (in a carved frieze of great lawgivers) and in the <b>U.S. Capitol</b> (a marble portrait in the House of Representatives chamber).',keys:['U.S. Supreme Court','U.S. Capitol']},
+ {tag:'Do Now · Hammurabi video',c:'#B7861A',q:'5. Despite being harsh, why do you believe Hammurabi\'s Code has made such an important impact on law today? (2 points)',think:'Give your opinion plus two reasons.',model:'I believe Hammurabi\'s Code is important because it was one of the first times laws were <b>written down and posted for everyone to read</b>, so people knew the rules and judges couldn\'t make them up. It also introduced the idea that <b>punishments should match the crime</b> and that accusers need <b>proof</b>. These ideas <b>influenced later law codes like those of Greece and Rome</b>, and they are still part of our laws today.',keys:['Laws written and public for everyone','Punishment fits the crime / need proof','Influenced Greece, Rome and modern laws','Stated your opinion clearly']},
+ {tag:'Review',c:'#2D52B8',q:'What is an empire, and how is it different from a city-state?',think:'One city vs. many lands.',model:'An <b>empire</b> is a large territory or a group of many different lands governed by <b>one ruler</b>. A <b>city-state</b> is just <b>one city</b> that governs itself and its surrounding land. Sumer had many separate city-states; Sargon joined them into one empire.',keys:['Empire: many lands, one ruler','City-state: one city and its land','Example (Sumer → Sargon)']},
+ {tag:'Review',c:'#2D52B8',q:'How did Sargon create the world\'s first empire?',think:'Where from, when, how, title.',model:'Sargon, leader of the <b>Akkadians</b> of northern Mesopotamia, moved his <b>well-trained armies south around 2340 B.C.</b> and <b>conquered the Sumerian city-states one by one</b>. He <b>united the conquered lands with Akkad</b> and became <b>king of Sumer and Akkad</b>, forming the first empire. He later extended it to all of Mesopotamia, and it lasted more than 200 years.',keys:['Akkadians / northern Mesopotamia','~2340 B.C., armies south','Conquered city-states one by one','United with Akkad: king of Sumer and Akkad']},
+ {tag:'Review',c:'#2D52B8',q:'How did Hammurabi build the Babylonian Empire, and what was his code?',think:'Amorites, Babylon, 1792, laws.',model:'The <b>Amorites</b> conquered Mesopotamia in the 1800s B.C., and <b>Babylon</b> was their grandest city. Around <b>1792 B.C.</b>, King <b>Hammurabi</b> conquered the cities to the north and south, creating an empire from the <b>Persian Gulf to the Mediterranean</b>. He is best known for his <b>code of laws</b>, posted for all to read, covering <b>crimes, farming, business, marriage and the family</b>, with a punishment for each crime: “an eye for an eye.”',keys:['Amorites and Babylon','1792 B.C., conquered north and south','Persian Gulf to Mediterranean','Public law code; topics; eye for an eye']},
+ {tag:'Review',c:'#2D52B8',q:'Why was the Assyrian army so successful?',think:'Training, size, units, weapons.',model:'The Assyrian army was <b>well trained and disciplined</b>, with about <b>50,000 soldiers</b> made up of <b>infantry, cavalry and charioteers</b>. They fought with slingshots, bows and arrows, swords and spears, and most importantly with <b>iron weapons</b>, introduced by the <b>Hittites</b>. They also frightened enemies by looting conquered lands and demanding tribute.',keys:['Well trained and disciplined','~50,000 soldiers; infantry, cavalry, charioteers','Iron weapons from the Hittites','Fear: looting and tribute']},
+ {tag:'Review',c:'#2D52B8',q:'How did Assyrian kings control such a large empire?',think:'Divide it, connect it, staff it.',model:'Assyrian kings <b>divided the empire into provinces</b> (political districts), <b>built roads</b> to connect them, and <b>chose officials</b> to govern each province, <b>collect taxes</b> and <b>carry out the laws</b>. They ruled from the capital, <b>Nineveh</b>, on the Tigris River, over an empire stretching from the Persian Gulf to the Nile.',keys:['Provinces','Roads connecting them','Officials: govern, taxes, laws','Capital Nineveh']},
+ {tag:'Review',c:'#2D52B8',q:'Describe life in Assyria. Why is Ashurbanipal remembered?',think:'Borrowed, built, traded.',model:'Assyrian life was <b>built on what they learned from other Mesopotamians</b>: they had <b>harsh laws</b>, <b>writing based on the Babylonians\'</b> and worshiped <b>many of the same gods</b>. They built <b>large temples</b> with wall carvings and statues and <b>collected stories</b>. <b>Farming and trade</b> were important; they imported <b>wood and metal</b>. <b>Ashurbanipal</b> is remembered for building <b>one of the world\'s first libraries in Nineveh, with 25,000 tablets</b>.',keys:['Borrowed laws, writing, gods','Temples, carvings, stories','Farming, trade, wood and metal','Ashurbanipal: library, Nineveh, 25,000 tablets']},
+ {tag:'Review',c:'#2D52B8',q:'How did the Chaldeans rise to power?',think:'Small and weak → Assyrian feud → revolt.',model:'The Chaldeans moved into southern Mesopotamia around <b>1000 B.C.</b>, but their kingdom was <b>small and weak</b> and was <b>conquered by the Assyrians</b>. Around <b>650 B.C.</b>, the Assyrians began <b>fighting over who would be the next ruler</b>. In <b>627 B.C.</b>, the Chaldean king <b>Nabopolassar led a revolt</b>, forced the Assyrians out of Uruk and was crowned <b>king of Babylonia</b>. In <b>612 B.C.</b> they <b>captured and burned Nineveh</b>. With his son <b>Nebuchadnezzar</b> he built the <b>New Babylonian Empire</b>, with Babylon as its capital.',keys:['Small and weak, conquered (~1000 B.C.)','Assyrian fight over the throne (~650 B.C.)','Nabopolassar\'s revolt 627 B.C.','Nineveh burned 612 B.C.','New Babylonian Empire, capital Babylon']},
+ {tag:'Review',c:'#2D52B8',q:'Describe Babylon under Nebuchadnezzar, and explain why the Chaldean Empire fell.',think:'Walls, ziggurat, gardens… then the fall.',model:'Nebuchadnezzar made Babylon the <b>largest and richest city in the world</b>, with <b>huge brick walls and towers</b>, <b>grand palaces and temples</b>, a <b>300-foot ziggurat</b> and the <b>Hanging Gardens</b>, one of the <b>Seven Wonders of the Ancient World</b>, believed built for his wife. After he died, <b>weak kings</b>, <b>poor harvests</b> and <b>slow trade</b> weakened the empire, and in <b>539 B.C. the Persians captured Babylon</b>.',keys:['Largest and richest city','Walls, towers, palaces, 300-ft ziggurat','Hanging Gardens: 7 Wonders, for his wife','Weak kings, poor harvests, slow trade','Persians, 539 B.C.']}
+];
+$('pqList').innerHTML='';PQ.forEach(x=>{const d=document.createElement('div');d.className='pq';
+  d.innerHTML=`<span class="tag2" style="background:${x.c}">${x.tag}</span><div class="qq">${x.q}</div><div class="think">💭 Hint: ${x.think}</div><button class="btn">Show model answer</button><div class="ans"><div class="model">${x.model}</div><b>Tick what you remembered:</b><ul class="keys">${x.keys.map(k=>`<li><label><input type="checkbox"><span>${k}</span></label></li>`).join('')}</ul><div class="got"></div></div>`;
+  const b=d.querySelector('.btn');b.addEventListener('click',()=>{d.classList.toggle('open');b.textContent=d.classList.contains('open')?'Hide model answer':'Show model answer'});
+  const upd=()=>{const t=d.querySelectorAll('.keys input').length,c=d.querySelectorAll('.keys input:checked').length;d.querySelector('.got').textContent=c===t?'⭐ Full marks! Every key point.':`${c} of ${t} key points`};
+  d.querySelectorAll('.keys input').forEach(i=>i.addEventListener('change',upd));upd();$('pqList').appendChild(d)});
+
+/* ================= QUIZ ================= */
+const QUIZ=[
+ {part:'Round 1: Multiple choice',how:'Your first tap counts!',type:'mc',items:[
+  {q:'What is an empire?',o:['One city that rules itself','A group of many different lands under one ruler','A group of merchants traveling together','A payment made to a ruler'],a:1,t:'Key terms',e:'Many lands, one ruler.'},
+  {q:'Why were Sumer\'s city-states weak by 2400 B.C.?',o:['A flood destroyed them','They were weakened by conflict with each other','The Persians conquered them','They ran out of farmland'],a:1,t:'First empires',e:'Constant fighting wore them down.'},
+  {q:'As Sumer faded, where did powerful new kingdoms arise?',o:['Southern and eastern Mesopotamia','Northern and western Mesopotamia','Egypt and Greece','On islands in the Persian Gulf'],a:1,t:'First empires',e:'North and west.'},
+  {q:'Sargon was the leader of which people?',o:['The Amorites','The Assyrians','The Akkadians','The Chaldeans'],a:2,t:'Sargon',e:'The Akkadians of Akkad, in northern Mesopotamia.'},
+  {q:'How did Sargon conquer Sumer?',o:['He married a Sumerian princess','He moved well-trained armies south and conquered the city-states one by one','He paid them tribute','He built a wall around them'],a:1,t:'Sargon',e:'One by one, around 2340 B.C.'},
+  {q:'What title did Sargon take?',o:['King of Babylon','King of Sumer and Akkad','King of Nineveh','King of the Four Countries'],a:1,t:'Sargon',e:'He united the conquered lands with Akkad.'},
+  {q:'How long did Sargon\'s empire last?',o:['About 20 years','More than 200 years','About 2,000 years','Only until Sargon died'],a:1,t:'Sargon',e:'More than 200 years, until invaders conquered it.'},
+  {q:'Where did the Amorites live before conquering Mesopotamia?',o:['West of Mesopotamia','In Egypt','On the Persian Gulf','In the city of Nineveh'],a:0,t:'Hammurabi',e:'In the area west of Mesopotamia.'},
+  {q:'Where was Babylon located?',o:['On the western bank of the Tigris','On the eastern bank of the Euphrates, in present-day Iraq','On the Nile River','On the Mediterranean coast'],a:1,t:'Hammurabi',e:'Eastern bank of the Euphrates.'},
+  {q:'Hammurabi\'s empire stretched…',o:['From the Nile to India','North from the Persian Gulf through the Tigris-Euphrates valley and west to the Mediterranean Sea','Only around the city of Babylon','From Turkey to Iran only'],a:1,t:'Hammurabi',e:'Persian Gulf to the Mediterranean.'},
+  {q:'What does “an eye for an eye, a tooth for a tooth” mean?',o:['Everyone must have their eyes checked','The punishment should match the seriousness of the crime','Only kings can make laws','Crimes should be forgiven'],a:1,t:'Hammurabi\'s Code',e:'The punishment fits the crime.'},
+  {q:'Hammurabi\'s Code influenced later law codes such as those of…',o:['Greece and Rome','China and Japan','The Maya and Aztecs','Persia only'],a:0,t:'Hammurabi\'s Code',e:'Greece and Rome.'},
+  {q:'What is a stele?',o:['A kind of sword','A tall carved stone slab','A group of camels','A royal crown'],a:1,t:'Hammurabi\'s Code',e:'Hammurabi\'s laws were carved on one.'},
+  {q:'Which two U.S. buildings feature images of Hammurabi?',o:['The White House and the Pentagon','The U.S. Supreme Court and the U.S. Capitol','The Statue of Liberty and Mount Rushmore','The Lincoln Memorial and the Library of Congress'],a:1,t:'Hammurabi\'s Code',e:'The Supreme Court and the Capitol.'},
+  {q:'What was the main reason the Assyrian army was so successful?',o:['Iron weapons','They had elephants','They never fought','They used bronze shields only'],a:0,t:'Assyrian army',e:'Iron weapons, introduced by the Hittites.'},
+  {q:'Who introduced iron weapons to the Assyrians?',o:['The Persians','The Hittites','The Chaldeans','The Egyptians'],a:1,t:'Assyrian army',e:'The Hittite people.'},
+  {q:'What was the capital of the Assyrian Empire?',o:['Babylon, on the Euphrates','Nineveh, on the Tigris','Ur, on the Gulf','Akkad'],a:1,t:'Assyrian government',e:'Nineveh, along the Tigris River.'},
+  {q:'What gave the Chaldeans their chance to take power?',o:['The Assyrians were fighting over who would be the next ruler','The Persians helped them','A flood destroyed Nineveh','Hammurabi gave them land'],a:0,t:'Chaldeans',e:'About 650 B.C., the Assyrians were in turmoil.'},
+  {q:'Why is the Chaldean Empire also called the New Babylonian Empire?',o:['It was founded by Hammurabi','Its capital was Babylon','It was built on top of Nineveh','Babylonians invented it in 1000 B.C.'],a:1,t:'Chaldeans',e:'Babylon served as its capital.'},
+  {q:'The Hanging Gardens of Babylon were…',o:['A farm for the army','One of the Seven Wonders of the Ancient World, believed built for Nebuchadnezzar\'s wife','A library of plants','Built by Sargon'],a:1,t:'Babylon',e:'A wonder, built (it is believed) for his wife.'},
+  {q:'Which did NOT help weaken the Chaldean Empire after Nebuchadnezzar died?',o:['Weak kings','Poor harvests','Slow trade','Hanging Gardens'],a:3,t:'Babylon',e:'Weak kings, poor harvests and slow trade weakened it.'},
+  {q:'Who captured Babylon in 539 B.C.?',o:['The Assyrians','The Greeks','The Persians','The Akkadians'],a:2,t:'Babylon',e:'The Persians made Mesopotamia part of their empire.'}
+ ]},
+ {part:'Round 2: True or false',how:'Watch out for sneaky words.',type:'tf',items:[
+  {q:'Sargon formed the world\'s first empire.',a:true,t:'Sargon',e:'King of Sumer and Akkad.'},
+  {q:'Hammurabi kept his laws secret so only judges knew them.',a:false,t:'Hammurabi\'s Code',e:'He posted them for all to read.'},
+  {q:'Hammurabi\'s Code dealt with crimes, farming, business, marriage and the family.',a:true,t:'Hammurabi\'s Code',e:'And listed a punishment for each crime.'},
+  {q:'The Assyrian Empire arose about 1,000 years after Hammurabi\'s empire.',a:false,t:'Assyrian Empire',e:'About 100 years after.'},
+  {q:'The Assyrian army had around 50,000 soldiers in battle.',a:true,t:'Assyrian army',e:'Well trained and disciplined.'},
+  {q:'The Assyrians protected the irrigation systems of the lands they conquered.',a:false,t:'Assyrian army',e:'They destroyed irrigation systems and dams.'},
+  {q:'Tribute is a payment made to a ruler as a sign of surrender.',a:true,t:'Key terms',e:'Assyrians took tribute from conquered people.'},
+  {q:'Assyria stretched from the Persian Gulf in the east to the Nile River in the west.',a:true,t:'Assyrian government',e:'A huge empire.'},
+  {q:'Assyrian kings let each province rule itself with no officials.',a:false,t:'Assyrian government',e:'Kings chose officials to govern, collect taxes and carry out laws.'},
+  {q:'The Assyrians invented a writing system completely different from the Babylonians\'.',a:false,t:'Life in Assyria',e:'Their writing was based on the Babylonians\'.'},
+  {q:'Ashurbanipal\'s library held 25,000 tablets of stories and songs to the gods.',a:true,t:'Life in Assyria',e:'In Nineveh.'},
+  {q:'Farming and trade were both important to the Assyrians.',a:true,t:'Life in Assyria',e:'They imported wood and metal from far away.'},
+  {q:'When the Chaldeans first moved into southern Mesopotamia, their kingdom was strong and powerful.',a:false,t:'Chaldeans',e:'It was small and weak, and quickly conquered by the Assyrians.'},
+  {q:'Nabopolassar was Nebuchadnezzar\'s son.',a:false,t:'Chaldeans',e:'Nabopolassar was the father; Nebuchadnezzar was the son.'},
+  {q:'Nebuchadnezzar made Babylon the largest and richest city in the world.',a:true,t:'Babylon',e:'With huge walls, palaces, temples and gardens.'},
+  {q:'Babylon had a 300-foot ziggurat.',a:true,t:'Babylon',e:'About as tall as a 30-storey building.'},
+  {q:'An astronomer is a person who studies rocks and fossils.',a:false,t:'Key terms',e:'An astronomer studies planets and stars.'}
+ ]},
+ {part:'Round 3: Key words',how:'Drag each word onto its meaning. Tap ✕ to send it back.',type:'match',id:'m1',t:'Key terms',pairs:[
+  ['Empire','A large territory or group of many territories governed by one ruler'],['Province','A territory governed as a political district of a country or empire'],['Tribute','A payment made to a ruler or state as a sign of surrender'],['Caravan','A group of merchants traveling together for safety, usually with camels'],['Astronomer','A person who studies planets and stars'],['Stele','A tall, upright carved stone slab'],['Infantry','Soldiers who fight on foot'],['Cavalry','Soldiers who fight on horseback'],['Charioteers','Soldiers who fight from horse-drawn chariots'],['Plunder','To rob and destroy the property of conquered people']]},
+ {part:'Round 4: Who did it?',how:'Drag each fact to the ruler or people it belongs to.',type:'bins',id:'b1',t:'Who did what',cols:2,
+  bins:[['sar','Sargon (Akkadians)','#127C7A'],['ham','Hammurabi (Babylonians)','#B7861A'],['ass','Assyrians','#B4302B'],['cha','Chaldeans','#2D52B8']],
+  chips:[['Conquered Sumer\'s city-states one by one','sar'],['King of Sumer and Akkad','sar'],['Formed the world\'s first empire','sar'],['Empire lasted more than 200 years','sar'],['Posted laws for all to read','ham'],['“An eye for an eye”','ham'],['Conquered Amorite cities north and south','ham'],['Thought to be a just leader','ham'],['Used iron weapons','ass'],['Divided the empire into provinces','ass'],['Capital at Nineveh','ass'],['Library of 25,000 tablets','ass'],['Revolt led by Nabopolassar','cha'],['Burned Nineveh in 612 B.C.','cha'],['Built the Hanging Gardens','cha'],['Also called the New Babylonian Empire','cha']]},
+ {part:'Round 5: Numbers that matter',how:'Drag each number to what it describes.',type:'match',id:'m2',t:'Numbers',pairs:[
+  ['50,000','Soldiers in the Assyrian army in battle'],['25,000','Tablets in Ashurbanipal\'s library'],['300 feet','Height of Babylon\'s ziggurat'],['200+ years','How long Sargon\'s empire lasted'],['100 years','How long after Hammurabi\'s empire Assyria arose'],['4','Present-day countries the Assyrian Empire reached'],['7','Wonders of the Ancient World']]},
+ {part:'Round 6: The Assyrian war camp',how:'Drag each chip into the right group.',type:'bins',id:'b2',t:'Assyrian army',
+  bins:[['who','Who fought','#4B5563'],['wpn','Weapons','#B4302B'],['conq','Treatment of conquered people','#7A4E24']],
+  chips:[['Infantry','who'],['Cavalry','who'],['Charioteers','who'],['Slingshots','wpn'],['Bows and arrows','wpn'],['Swords','wpn'],['Spears','wpn'],['Iron weapons','wpn'],['Robbing people','conq'],['Setting fire to crops','conq'],['Destroying irrigation and dams','conq'],['Taking tribute','conq']]},
+ {part:'Round 7: The film strip scramble',how:'Put these in order from oldest (top) to newest (bottom). No dates to help you!',type:'slots',id:'s1',t:'Timeline',
+  slots:[['1st (oldest)','Sumer\'s city-states weakened by conflict'],['2nd','Sargon conquers the Sumerian city-states'],['3rd','Hammurabi begins conquering cities'],['4th','Assyrian army begins taking over Mesopotamia'],['5th','Assyrians fight over who will be the next ruler'],['6th','Nabopolassar leads a revolt and is crowned'],['7th','Nineveh is captured and burned'],['8th (newest)','The Persians capture Babylon']]},
+ {part:'Round 8: Map room',how:'The labels are gone! Tap the right spot.',type:'map',id:'map1',t:'Map skills',
+  prompts:[['tig','the Tigris River'],['euph','the Euphrates River'],['gulf','the Persian Gulf'],['med','the Mediterranean Sea'],['nile','the Nile River'],['nineveh','Nineveh, the Assyrian capital'],['babylon','Babylon'],['akkad','Akkad, Sargon\'s kingdom']]},
+ {part:'Round 9: Odd one out',how:'Tap the one that doesn\'t belong.',type:'odd',items:[
+  {q:'Which was NOT part of the Assyrian army?',o:['Infantry','Cavalry','Charioteers','Astronomers'],a:3,t:'Assyrian army',e:'Astronomers studied stars, not battles.'},
+  {q:'Which is NOT one of the four present-day countries Assyria extended into?',o:['Turkey','Syria','Iran','Greece'],a:3,t:'Assyrian Empire',e:'Turkey, Syria, Iran and Iraq.'},
+  {q:'Which ruler did NOT rule from Babylon?',o:['Hammurabi','Nebuchadnezzar','Nabopolassar','Sargon'],a:3,t:'Who did what',e:'Sargon ruled from Akkad.'},
+  {q:'Which topic was NOT in Hammurabi\'s Code?',o:['Crimes','Farming','Marriage','Astronomy'],a:3,t:'Hammurabi\'s Code',e:'Crimes, farming, business, marriage and family.'},
+  {q:'Which did the Assyrians bring in from far away?',o:['Mud','Wood','Barley','River water'],a:1,t:'Life in Assyria',e:'Wood and metal, for building, tools and weapons.'}
+ ]},
+ {part:'Round 10: Spot the mistake',how:'Each sentence has ONE wrong word. Tap it.',type:'spot',items:[
+  {s:'Sargon was the leader of the Amorites, who lived in Akkad.',w:'Amorites',fix:'Akkadians',t:'Sargon'},
+  {s:'Babylon was on the western bank of the Euphrates River.',w:'western',fix:'eastern',t:'Hammurabi'},
+  {s:'The Assyrians learned to use bronze weapons from the Hittites.',w:'bronze',fix:'iron',t:'Assyrian army'},
+  {s:'Nineveh, the Assyrian capital, was on the Euphrates River.',w:'Euphrates',fix:'Tigris',t:'Assyrian government'},
+  {s:'Ashurbanipal built one of the world\'s first libraries in Babylon.',w:'Babylon',fix:'Nineveh',t:'Life in Assyria'},
+  {s:'In 612 B.C., the Chaldeans captured Nineveh and rebuilt it.',w:'rebuilt',fix:'burned it to the ground',t:'Chaldeans'},
+  {s:'In 539 B.C., the Greeks captured Babylon.',w:'Greeks',fix:'Persians',t:'Babylon'},
+  {s:'Assyrian kings chose officials to govern, collect taxes, and build pyramids in each province.',w:'pyramids',fix:'carry out the laws',t:'Assyrian government'}
+ ]}
+];
+let SCORES={};
+function totalMax(){let m=0;QUIZ.forEach(p=>{if(['mc','tf','spot','odd'].includes(p.type))m+=p.items.length;else if(p.type==='match')m+=p.pairs.length;else if(p.type==='bins')m+=p.chips.length;else if(p.type==='slots')m+=p.slots.length;else if(p.type==='map')m+=p.prompts.length});return m}
+const MAX=totalMax(),GOAL=Math.ceil(MAX*0.8);
+/* garden flowers */
+const FL=[];(function(){const rows=[[170,20,240,12],[128,45,215,10],[88,70,190,8],[48,95,165,5]];const cols=['#F26B8A','#F7C64B','#B65CE0','#FF8A3D','#FFFFFF','#E84A5F'];let k=0;
+  rows.forEach(([y,x0,x1,n])=>{for(let i=0;i<n;i++){const x=x0+8+(x1-x0-16)*i/(n-1);if(Math.abs(x-130)<10)continue;FL.push(`<g class="flower" id="fl${k}"><line x1="${x}" y1="${y}" x2="${x}" y2="${y-9}" stroke="#2E6B2E" stroke-width="2"/><circle cx="${x}" cy="${y-11}" r="4.5" fill="${cols[k%cols.length]}"/><circle cx="${x}" cy="${y-11}" r="1.6" fill="#F7D35C"/></g>`);k++}});
+  $('flowers').innerHTML=FL.join('')})();
+function record(key,got,max,topic){SCORES[key]={got,max,topic};updateBar()}
+function updateBar(){const v=Object.values(SCORES);const got=v.reduce((a,b)=>a+b.got,0),done=v.reduce((a,b)=>a+b.max,0);
+  const frac=Math.min(1,got/GOAL),n=Math.round(frac*FL.length);for(let i=0;i<FL.length;i++){const f=$('fl'+i);if(f)f.classList.toggle('on',i<n)}
+  $('falls').style.opacity=got>=GOAL?1:0;$('meter').style.width=(frac*100)+'%';
+  $('scoreTxt').textContent=got>=GOAL?`🌺 BLOOMED · ${got}/${MAX}`:`${got}/${MAX} · ${done} answered`;
+  if(done===MAX)showResults(got)}
+const clean=s=>s.replace(/[^\p{L}\p{N}]/gu,'');
+function renderQuiz(){
+  SCORES={};const root=$('quizRoot');root.innerHTML='';$('results').className='results';let n=0;
+  QUIZ.forEach((p,pi)=>{
+    root.insertAdjacentHTML('beforeend',`<div class="qpart"><h3>${p.part}</h3><p class="how">${p.how}</p></div>`);
+    if(['mc','tf','odd'].includes(p.type)){
+      p.items.forEach((it,ii)=>{n++;const key=`${pi}-${ii}`;const q=document.createElement('div');q.className='q';
+        q.innerHTML=`<div class="stem"><span class="num">${n}</span>${it.q}</div><div class="opts ${p.type==='mc'?'':p.type}"></div><div class="fb"></div>`;
+        const o=q.querySelector('.opts'),f=q.querySelector('.fb');
+        const opts=p.type==='tf'?[['True',it.a===true],['False',it.a===false]]:shuffle(it.o.map((t,i)=>[t,i===it.a]));
+        opts.forEach(([t,right])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.dataset.r=right?1:0;
+          b.addEventListener('click',()=>{o.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.r==='1')x.classList.add('right')});if(!right)b.classList.add('wrong');fb(f,right,it.e);record(key,right?1:0,1,it.t)});o.appendChild(b)});
+        root.appendChild(q)});
+    } else if(p.type==='spot'){
+      p.items.forEach((it,ii)=>{n++;const key=`${pi}-${ii}`;const q=document.createElement('div');q.className='q';
+        q.innerHTML=`<div class="stem"><span class="num">${n}</span>Tap the wrong word:</div><div class="sentence"></div><div class="fb"></div>`;
+        const s=q.querySelector('.sentence'),f=q.querySelector('.fb');
+        it.s.split(' ').forEach(tok=>{const b=document.createElement('button');b.className='word';b.textContent=tok;
+          b.addEventListener('click',()=>{const right=clean(tok)===it.w;s.querySelectorAll('.word').forEach(x=>{x.disabled=true;if(clean(x.textContent)===it.w)x.classList.add(right?'right':'reveal')});if(!right)b.classList.add('wrong');
+            fb(f,right,`“${it.w}” should be “${it.fix}.”`);record(key,right?1:0,1,it.t)});s.appendChild(b)});
+        root.appendChild(q)});
+    } else if(p.type==='map'){n++;root.appendChild(renderMapQ(p,n))}
+    else {n++;root.appendChild(renderDragQ(p,n,(g,m)=>record(p.id,g,m,p.t)))}
+  });
+  updateBar();
+}
+function renderMapQ(p,n){
+  const q=document.createElement('div');q.className='q';
+  q.innerHTML=`<div class="stem"><span class="num">${n}</span>Find each place in turn.</div><div class="mapq"><div>${empMap({quiz:true})}</div><div><div>Tap:</div><div class="prompt"></div><ul class="maplog"></ul></div></div>`;
+  let i=0,g=0;const pr=q.querySelector('.prompt'),log=q.querySelector('.maplog');
+  const NAMES={tig:'the Tigris',euph:'the Euphrates',gulf:'the Persian Gulf',med:'the Mediterranean',nile:'the Nile',nineveh:'Nineveh',babylon:'Babylon',akkad:'Akkad',ur:'Ur',jerusalem:'Jerusalem'};
+  const setP=()=>{pr.textContent=i<p.prompts.length?p.prompts[i][1]:'Done!'};setP();
+  q.querySelectorAll('.hit').forEach(h=>h.addEventListener('click',e=>{
+    e.stopPropagation();if(i>=p.prompts.length)return;
+    const [want,label]=p.prompts[i];const right=h.dataset.f===want;if(right)g++;
+    log.insertAdjacentHTML('beforeend',`<li>${right?'✅':'❌'} ${label}${right?'':`: you tapped ${NAMES[h.dataset.f]}`}</li>`);
+    const tg=q.querySelector(`.hit[data-f="${want}"] .vis`);if(tg){if(tg.getAttribute('fill')==='none')tg.setAttribute('stroke',right?'#23944A':'#F0C14B');else tg.setAttribute('fill',right?'#23944A':'#F0C14B')}
+    i++;setP();if(i===p.prompts.length)record(p.id,g,p.prompts.length,p.t)}));
+  return q;
+}
+function showResults(got){
+  const pct=Math.round(got/MAX*100);const topics={};
+  Object.values(SCORES).forEach(s=>{if(s.got<s.max)topics[s.topic]=(topics[s.topic]||0)+(s.max-s.got)});
+  const win=got>=GOAL;
+  const msg=win?(pct>=95?'Legendary! Nebuchadnezzar would name a terrace after you.':'The Hanging Gardens are in full bloom! You\'re ready for the test.'):pct>=60?'The gardens are half-grown. Review the topics below, rewatch those episodes, and try again.':'The terraces are still bare. Rewatch the episodes, read the cheat sheet, and come back to grow them.';
+  const list=Object.keys(topics).length?`<p><b>Review these:</b></p><ul>${Object.entries(topics).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li>${k} (${v} missed)</li>`).join('')}</ul>`:'<p>Nothing to review. Perfect score!</p>';
+  const r=$('results');r.innerHTML=`<div style="font-size:2.6rem">${win?'🌺🏆':'🌱'}</div><div class="big">${got} / ${MAX}</div><p style="font-size:1.2rem;font-weight:700">${pct}%</p><p>${msg}</p>${list}<button class="again" id="again">Shuffle and try again</button>`;r.className='results show';
+  $('again').addEventListener('click',()=>{renderQuiz();$('quiz').scrollIntoView()});
+}
+renderQuiz();
+</script>
+</body>
+</html>
