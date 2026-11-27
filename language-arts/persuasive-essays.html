@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Win the Case: Persuasive Essays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheerful coach for 10–11 year olds — short sentences, big friendly type, lots of praise
+   IDEA: a yellow legal pad and a courtroom with an owl judge — you argue your case and win
+   PICTURE: Judge Hoot the owl beside the six-block "case file" of the essay
+   COLOUR and TYPE: bright and light only — sunny yellow, white paper, cobalt, pink, orange; Fredoka + Nunito
+   LAYOUT: light sticky menu, alternating sunny and white bands, a game right after every short lesson */
+:root{color-scheme:light;
+--bg:#fffefa;--ink:#23242b;--soft:#62646f;--pad:#ffe45c;--padline:#a9cdf0;--margin:#ff6b6e;
+--card:#ffffff;--line:#ebe5cf;--band2:#fff7cf;
+--blue:#2f5bea;--intro:#ff4f8b;--body:#2f6bff;--counter:#f04848;--concl:#8a4dff;
+--hook:#ff4f8b;--thesis:#2f5bea;--ev:#ff8a1f;--ex:#12a6a6;--link:#8a4dff;--cc:#f04848;--rb:#22a447;
+--ok:#1f9d4a;--bad:#e0344a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:23px;margin-top:1.2em}
+p{margin:.5em 0 .9em;max-width:68ch}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}
+.band:nth-of-type(even){background:var(--band2)}
+.wrap{max-width:1120px;margin:0 auto}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+.step{display:inline-block;font:700 15px Fredoka;background:var(--blue);color:#fff;border-radius:999px;padding:4px 14px;margin-bottom:10px}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--pad);display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:8px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--pad)}
+.meter{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
+.meter .bar{width:100px;height:12px;border-radius:9px;background:#eee8d2;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb400,#ff4f8b);transition:width .5s}
+@media(max-width:600px){.meter .bar{width:44px}.meter>span:first-child{display:none}}
+/* hero */
+.hero{background:var(--pad);background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--padline) 33px 34px);position:relative;padding:clamp(34px,5vw,64px) max(5vw,16px)}
+.hero:before{content:"";position:absolute;top:0;bottom:0;left:max(3.4vw,10px);border-left:2px solid var(--margin);opacity:.7}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:20px;font-weight:700}
+.who{margin-top:18px;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 #e8c936}
+.who b{display:block;margin-bottom:6px}
+.names{display:flex;flex-wrap:wrap;gap:6px}
+.names button{font:800 15px Nunito,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer}
+.names button[aria-pressed=true]{background:var(--intro);border-color:var(--intro);color:#fff}
+.hello{font-weight:800;color:var(--blue);min-height:1.6em;margin:.4em 0 0}
+/* judge hoot */
+.judge{display:flex;gap:12px;align-items:flex-end;margin-bottom:14px}
+.owl{width:110px;flex:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bubble{position:relative;background:#fff;border-radius:18px;padding:12px 16px;font-weight:700;font-size:17px;box-shadow:0 4px 0 #e8c936;flex:1;min-height:80px}
+.bubble:after{content:"";position:absolute;left:-12px;bottom:18px;border:8px solid transparent;border-right:12px solid #fff;border-left:0}
+.file{display:grid;gap:8px}
+.blk{display:flex;align-items:center;gap:12px;border:0;border-radius:16px;padding:12px 16px;color:#fff;font:600 18px Fredoka,sans-serif;text-align:left;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .15s}
+.blk:hover,.blk:focus-visible{transform:translateX(6px) rotate(-.5deg)}
+.blk small{display:block;font:700 14px Nunito,sans-serif;opacity:.95}
+.blk .tag{flex:none;background:rgba(255,255,255,.28);border-radius:10px;padding:3px 10px;font-size:15px}
+.blk[aria-expanded=true]{outline:4px solid #fff;outline-offset:2px}
+.b-intro{background:var(--intro)}.b-body{background:var(--body)}.b-counter{background:var(--counter)}.b-concl{background:var(--concl)}
+/* lesson bits */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px}
+.card h3{margin-top:0}
+.tip{background:#fff;border:3px dashed var(--intro);border-radius:18px;padding:12px 16px;margin:14px 0;font-weight:700}
+.ex{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;font-size:19px}
+.qt{background:#ffe2c4;border-radius:5px;padding:0 3px}
+.ct{background:#d9e3ff;border-radius:5px;padding:0 3px;font-weight:800}
+.big{font-size:26px;color:var(--bad);font-weight:800}
+.recipe{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.recipe div{flex:1 1 180px;border-radius:18px;padding:14px 16px;color:#fff;font-weight:700}
+.recipe b{display:block;font:600 22px Fredoka}
+.rules{display:grid;gap:10px;margin:14px 0;counter-reset:r;padding:0;list-style:none}
+.rules li{counter-increment:r;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 16px 12px 62px;position:relative;font-weight:700}
+.rules li:before{content:counter(r);position:absolute;left:14px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--ev);color:#fff;display:grid;place-items:center;font:700 19px Fredoka}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.words span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:16px}
+/* sandwich */
+.sand{display:grid;gap:6px;max-width:520px;margin:18px 0}
+.sand div{border-radius:16px;padding:12px 18px;font-weight:800;color:#4a2a00;opacity:0;transform:translateY(-24px);transition:all .5s cubic-bezier(.3,1.5,.5,1)}
+.sand.on div{opacity:1;transform:none}
+.sand div:nth-child(2){transition-delay:.3s}.sand div:nth-child(3){transition-delay:.6s}
+.sand .bun{background:#f5bd63;border-radius:50px 50px 12px 12px}
+.sand .fill{background:#ff8a1f;color:#fff;border-radius:8px}
+.sand .bot{background:#f5bd63;border-radius:12px 12px 34px 34px}
+.sand small{display:block;font-weight:600;font-size:16px}
+/* games */
+.act{background:#fff;border:3px solid var(--line);border-radius:22px;padding:18px 20px;margin:22px 0;box-shadow:0 5px 0 var(--line)}
+.act>h3{margin-top:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.act>h3 .kind{font:800 13px Nunito;background:var(--ev);color:#fff;border-radius:999px;padding:3px 11px}
+.act.won{border-color:#9be0b2;box-shadow:0 5px 0 #9be0b2}
+.act.won>h3:after{content:"★ Solved";font:800 14px Nunito;color:var(--ok);background:#e2f7e9;border-radius:999px;padding:3px 11px}
+.gp{font-weight:800}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:10px;border-radius:16px;background:#f6f2e3;margin:10px 0}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.bins.slots{grid-template-columns:minmax(0,1fr)}
+.bin{border:3px dashed #d9d2b8;border-radius:16px;padding:8px;min-height:86px;transition:background .15s,border-color .15s,transform .15s}
+.slots .bin{min-height:60px;display:flex;align-items:center;gap:10px}
+.bin.over{border-color:var(--blue);background:#e8eeff;border-style:solid;transform:scale(1.01)}
+.bl{font:800 15px Nunito;color:var(--soft);margin-bottom:6px}
+.slots .bl{margin:0;flex:none;max-width:40%}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-right:6px}
+.bz{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;font-size:16px;line-height:1.35;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 #c9c2a8;max-width:100%}
+.chip:hover{transform:rotate(-1deg)}
+.chip:active{cursor:grabbing}
+.chip.dragging{opacity:.35}
+.chip.ghost{position:fixed;left:0;top:0;z-index:999;pointer-events:none;opacity:.95;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+.chip .x{display:none;border:0;background:#ffe1e5;color:var(--bad);border-radius:50%;width:26px;height:26px;flex:none;cursor:pointer;font-size:13px;font-weight:900;line-height:1}
+.chip.placed .x{display:inline-grid;place-items:center}
+.locked .chip .x{display:none}
+.chip.ok{border-color:var(--ok);background:#e6f8ec}
+.chip.bad{border-color:var(--bad);background:#ffe8eb;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fix{font-size:13px;color:var(--bad);font-style:normal;display:block}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.btn{font:800 16px Nunito;border:0;border-radius:14px;padding:10px 20px;min-height:46px;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 4px 0 #1c3cb0}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.fb{font-weight:800;font-size:17px}
+.why{margin-top:12px;padding:12px 14px;border-radius:14px;background:#eef3ff;font-size:17px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts.tf{grid-template-columns:1fr 1fr;max-width:420px}
+.opt{font:700 17px Nunito;text-align:left;border:2.5px solid var(--line);border-radius:14px;padding:11px 14px;min-height:46px;background:#fff;color:var(--ink);cursor:pointer;transition:transform .12s}
+.opt:hover{border-color:var(--blue);transform:translateX(3px)}
+.opt.ok,.seg.ok,.sen.ok{border-color:var(--ok)!important;background:#e6f8ec!important}
+.opt.bad,.seg.bad,.sen.bad{border-color:var(--bad)!important;background:#ffe8eb!important;animation:shake .4s}
+.qq{font-weight:800;margin-top:0;font-size:19px}
+.sent{line-height:2.5}
+.seg{font:700 17px Nunito;border:2.5px dashed #b9b4a3;background:#fff;color:var(--ink);border-radius:12px;padding:4px 10px;cursor:pointer}
+.seg:hover{border-style:solid;border-color:var(--blue)}
+.who-says{color:var(--intro)}
+/* articles */
+.art{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:10px 0}
+.ah b{font:600 21px Fredoka;display:block}
+.ah span{font-size:15px;color:var(--soft);font-weight:700}
+.art p{margin:.7em 0;max-width:none}
+.pn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:800;margin-right:6px;vertical-align:1px}
+button.sen{font:inherit;color:inherit;background:transparent;border:2px solid transparent;border-radius:8px;padding:0 3px;text-align:left;cursor:pointer;display:inline}
+button.sen:hover{background:#fff1a6}
+.artnote{font-size:15px;color:var(--soft);font-weight:700}
+/* thesis builder */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick button{font:700 16px Nunito;border:2.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;min-height:44px;cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--blue);background:#e8eeff}
+.preview{font:600 21px Fredoka;background:#f1f5ff;border-radius:16px;padding:14px 16px;min-height:64px;border:3px solid var(--thesis)}
+/* model essay */
+.mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 14px}
+.essay{background:#fff;border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,32px);font-size:18px;line-height:1.9}
+.essay h4{font:800 14px Nunito;color:var(--soft);margin:18px 0 2px}
+.essay h4:first-child{margin-top:0}
+.essay p{max-width:none;margin:0 0 6px;text-indent:2em}
+.ms{border-radius:6px;padding:1px 2px;cursor:pointer}
+.ms:hover{outline:2px solid var(--blue)}
+.colors .t-hook{background:#ffd6e5}.colors .t-bg{background:#ffecf3}.colors .t-thesis{background:#d6e0ff}
+.colors .t-topic{background:#e3ecff;box-shadow:inset 0 -2px 0 var(--body)}.colors .t-ev{background:#ffe2c4}
+.colors .t-ex{background:#cff2f2}.colors .t-link{background:#eadfff}.colors .t-cc{background:#ffd9d9}.colors .t-rb{background:#d5f2dd}
+.colors .t-rs,.colors .t-sum,.colors .t-end{background:#eadfff}
+.key{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:800}
+.key span{padding:3px 10px;border-radius:999px;color:#fff}
+.mnote{position:sticky;bottom:10px;margin-top:12px;background:var(--pad);color:var(--ink);border-radius:16px;padding:12px 16px;font-weight:700;min-height:52px;box-shadow:0 4px 0 #e8c936}
+/* lab */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tabs button{font:800 16px Nunito;border:2.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 15px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.prompt{font:600 clamp(21px,3vw,28px) Fredoka;background:var(--pad);border-radius:18px;padding:16px 20px;margin:10px 0}
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+@media(max-width:860px){.labgrid{grid-template-columns:minmax(0,1fr)}}
+.labarts{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+@media(max-width:860px){.labarts{position:static;max-height:none}}
+.plan fieldset{border:2px solid var(--line);border-radius:18px;padding:10px 14px 14px;margin:0 0 12px;background:#fff}
+.plan legend{font:600 19px Fredoka;padding:0 6px}
+.plan label{display:block;font-weight:800;font-size:15px;margin:10px 0 3px}
+.plan label small{font-weight:600;color:var(--soft)}
+.plan textarea{width:100%;font:16px/1.45 Nunito;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:48px;resize:vertical}
+.plan textarea:focus{outline:none;border-color:var(--blue)}
+.plan textarea.q{border-color:#ffc38a;background:#fff8f0}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:8px}
+.steps li{counter-increment:s;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px 10px 58px;position:relative;font-weight:600}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:9px;width:34px;height:34px;border-radius:50%;background:var(--intro);color:#fff;display:grid;place-items:center;font:700 18px Fredoka}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-weight:700}
+.checks input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.timer{font:600 32px Fredoka;font-variant-numeric:tabular-nums}
+/* quiz */
+.qcard{position:relative}
+.qn{position:absolute;right:16px;top:14px;font:800 14px Nunito;color:var(--soft)}
+.score{font:700 clamp(44px,8vw,76px) Fredoka;color:var(--blue)}
+.stars{font-size:44px;color:#ffb400;letter-spacing:6px}
+.result{text-align:center}
+/* toast + confetti */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:#fff;color:var(--ink);font:600 19px Fredoka;padding:8px 20px 8px 8px;border-radius:999px;z-index:1000;transition:transform .35s cubic-bezier(.3,1.6,.5,1);display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);border:3px solid var(--pad)}
+.toast svg{width:46px;height:46px}
+.toast.show{transform:translate(-50%,0)}
+.conf{position:fixed;top:-12px;width:10px;height:14px;z-index:998;pointer-events:none;border-radius:2px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
+footer{padding:30px max(5vw,16px);font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.conf{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="owl" viewBox="0 0 120 130">
+    <ellipse cx="60" cy="122" rx="34" ry="6" fill="#000" opacity=".12"/>
+    <path d="M20 70c0-30 18-50 40-50s40 20 40 50c0 30-18 50-40 50S20 100 20 70z" fill="#8a5a3c"/>
+    <path d="M34 78c0-18 12-28 26-28s26 10 26 28-12 34-26 34-26-16-26-34z" fill="#f3d7b0"/>
+    <path d="M30 26l8 18M90 26l-8 18" stroke="#8a5a3c" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="44" cy="52" r="15" fill="#fff"/><circle cx="76" cy="52" r="15" fill="#fff"/>
+    <circle cx="46" cy="54" r="7" fill="#23242b"/><circle cx="74" cy="54" r="7" fill="#23242b"/>
+    <circle cx="48" cy="51" r="2.4" fill="#fff"/><circle cx="76" cy="51" r="2.4" fill="#fff"/>
+    <path d="M60 60l-6 8h12z" fill="#ffb400"/>
+    <path d="M30 20h60l-30-12z" fill="#23242b"/><rect x="36" y="18" width="48" height="7" rx="2" fill="#23242b"/>
+    <path d="M86 20v12" stroke="#ffb400" stroke-width="3"/><circle cx="86" cy="34" r="3.5" fill="#ffb400"/>
+    <path d="M22 82c-10 6-12 18-6 24M98 82c10 6 12 18 6 24" stroke="#6e4630" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </symbol>
+</svg>
+<nav class="toc" aria-label="Sections">
+  <div class="scroll">
+    <a href="#case">Start</a><a href="#intro">1 · Intro</a><a href="#evidence">2 · Quotes</a><a href="#body">3 · Body</a><a href="#counter">4 · Other side</a><a href="#conclusion">5 · Ending</a><a href="#transitions">Linking words</a><a href="#model">Example essay</a><a href="#lab">Practice</a><a href="#quiz">Final quiz</a>
+  </div>
+  <div class="meter" title="Games solved"><span>Stars</span><span class="bar"><i id="mbar"></i></span><span id="mtxt">0/0</span></div>
+</nav>
+
+<header class="hero" id="case">
+  <div class="wrap">
+    <div>
+      <h1>Win the Case! How to Write a Persuasive Essay</h1>
+      <p class="lede">A persuasive essay tries to get your reader to <b>agree with you</b>.</p>
+      <p>Think of it like a court case. <b>You</b> are the lawyer. Your <b>reader</b> is the jury. The <b>articles</b> are your witnesses. You win by showing <b>proof</b>!</p>
+      <div class="who">
+        <b>Who's playing today?</b>
+        <div class="names" id="names"></div>
+        <p class="hello" id="hello" aria-live="polite"></p>
+      </div>
+    </div>
+    <div>
+      <div class="judge"><svg class="owl" viewBox="0 0 120 130" role="img" aria-label="Judge Hoot the owl"><use href="#owl"/></svg><div class="bubble" id="filenote" aria-live="polite">Hoo-hoo! I'm <b>Judge Hoot</b>. Every essay has <b>6 parts</b>. Tap one to see what goes in it!</div></div>
+      <div class="file" id="file"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <span class="step">Warm-up</span>
+    <h2>Fact or opinion?</h2>
+    <p>You can only argue about an <b>opinion</b>. A <b>fact</b> is just true — nobody can argue with it. Your essay needs an opinion!</p>
+    <div class="act"><h3><span class="kind">Drag &amp; sort</span> Fact or opinion?</h3><div data-sort="factOp"></div></div>
+    <div class="act"><h3><span class="kind">Drag &amp; match</span> The courtroom code</h3><div data-sort="analogy"></div></div>
+    <div class="act"><h3><span class="kind">Drag &amp; sort</span> Which part does it go in?</h3><div data-sort="parts"></div></div>
+  </div>
+</section>
+
+<section class="band" id="intro">
+  <div class="wrap">
+    <span class="step">Part 1</span>
+    <h2>The introduction</h2>
+    <p>The introduction is your first chance to impress the jury. It has 3 jobs, in this order:</p>
+    <div class="recipe">
+      <div style="background:var(--hook)"><b>1. Hook</b>Grab their attention!</div>
+      <div style="background:#ff7aa6"><b>2. Set the scene</b>What is the topic about?</div>
+      <div style="background:var(--thesis)"><b>3. Thesis</b>Your opinion + 3 reasons.</div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Cool ways to hook</h3>
+        <p><b>Ask a question:</b> Have you ever tried to learn while your phone kept buzzing?</p>
+        <p><b>Say "Imagine…":</b> Imagine a beach with more bottles than seashells.</p>
+        <p><b>Use sound words:</b> Ding! Buzz! Ping!</p></div>
+      <div class="card"><h3>The thesis recipe</h3>
+        <p class="preview" style="font-size:19px">____ should ____ because <u>reason 1</u>, <u>reason 2</u>, and <u>reason 3</u>.</p>
+        <p>Your 3 reasons become your 3 body paragraphs. Pick reasons the <b>articles can prove</b>.</p></div>
+    </div>
+    <div class="tip">Don't write "I think…" or "In this essay I will…". Just say it like you mean it!</div>
+    <div class="act"><h3><span class="kind">Put in order</span> Fix Jessie's introduction</h3><div data-sort="introOrder"></div></div>
+    <div class="act"><h3><span class="kind">Tap to build</span> Build a thesis</h3><div id="thesis"></div></div>
+    <div class="act"><h3><span class="kind">Drag &amp; sort</span> Strong thesis or weak thesis?</h3><div data-sort="thesisSort"></div></div>
+  </div>
+</section>
+
+<section class="band" id="evidence">
+  <div class="wrap">
+    <span class="step">Part 2</span>
+    <h2>Using quotes: the Quote Sandwich</h2>
+    <p>A quote is when you copy a witness's <b>exact words</b> from an article. But you can't just drop a quote in. Serve it like a sandwich!</p>
+    <div class="sand" id="sand">
+      <div class="bun">Top bread: Introduce it<small>"According to…" or "One article says that…"</small></div>
+      <div class="fill">Filling: The quote<small>The EXACT words in "quotation marks" + (Last name)</small></div>
+      <div class="bot">Bottom bread: Explain it<small>"This shows that…" — in YOUR own words</small></div>
+    </div>
+    <p><b>Here's a whole sandwich:</b></p>
+    <div class="ex">According to one article, <span class="qt">"Every buzz and ping pulls a student's attention away from the lesson"</span> <span class="ct">(Thompson)</span>. This shows that even one quick message can break a student's focus.</div>
+
+    <h3>3 rules for quotes</h3>
+    <ol class="rules">
+      <li>Copy the words <b>exactly</b> and put "quotation marks" around them.</li>
+      <li>After the quote, put the author's <b>last name</b> in brackets: <span class="ct">(Thompson)</span></li>
+      <li>The full stop goes <b>after</b> the brackets: "…the lesson" (Thompson)<span class="big">.</span></li>
+    </ol>
+    <div class="tip">Not sure how your teacher wants it? Ask! Always do it the way your teacher says.</div>
+    <h3>Words to start a quote</h3>
+    <div class="words"><span>According to…</span><span>One article says that…</span><span>The author explains that…</span><span>Thompson points out that…</span></div>
+    <h3>Words to explain a quote</h3>
+    <div class="words"><span>This shows that…</span><span>This means…</span><span>In other words…</span><span>This proves…</span></div>
+
+    <h3>Read this article first</h3>
+    <p>The games below use this article. Read it once, like you will on test day.</p>
+    <div id="artA1"></div>
+
+    <div class="act"><h3><span class="kind">Spot the mistake</span> Quote doctor</h3><p>Each classmate made <b>one</b> mistake. Tap it!</p><div id="clinic"></div></div>
+    <div class="act"><h3><span class="kind">Put in order</span> Stack the sandwich</h3><div data-sort="sand1"></div></div>
+    <div class="act"><h3><span class="kind">Put in order</span> Stack another sandwich</h3><div data-sort="sand2"></div></div>
+    <div class="act"><h3><span class="kind">Pick one</span> Which one is a full sandwich?</h3><div data-mcq="plop"></div></div>
+    <div class="act"><h3><span class="kind">Treasure hunt</span> Find the proof</h3><p>Tap the sentence in the article that proves the reason best.</p><div id="hunts"></div></div>
+  </div>
+</section>
+
+<section class="band" id="body">
+  <div class="wrap">
+    <span class="step">Part 3</span>
+    <h2>Body paragraphs (you write 3!)</h2>
+    <p>Each body paragraph proves <b>one</b> of your reasons. Follow these 4 steps:</p>
+    <div class="recipe">
+      <div style="background:var(--body)"><b>Say it</b>Tell your reason.</div>
+      <div style="background:var(--ev)"><b>Prove it</b>Quote sandwich!</div>
+      <div style="background:var(--ex)"><b>Explain it</b>2 sentences in your words.</div>
+      <div style="background:var(--link)"><b>Wrap it</b>Connect back to your opinion.</div>
+    </div>
+    <div class="tip">Explaining is the most important part! A quote doesn't prove anything until YOU explain it.</div>
+    <div class="act"><h3><span class="kind">Put in order</span> Fix Zamari's paragraph</h3><div data-sort="teel"></div></div>
+    <div class="act"><h3><span class="kind">Pick one</span> Best explanation</h3><div data-mcq="explain"></div></div>
+    <div class="act"><h3><span class="kind">Drag &amp; sort</span> Explaining or not?</h3><div data-sort="exSort"></div></div>
+  </div>
+</section>
+
+<section class="band" id="counter">
+  <div class="wrap">
+    <span class="step">Part 4</span>
+    <h2>The other side (counterclaim)</h2>
+    <p>In court, the other lawyer gets a turn too. Smart lawyers say it <b>first</b>, then show why it's wrong. That's the counterclaim paragraph.</p>
+    <div class="recipe">
+      <div style="background:var(--cc)"><b>They say…</b>"Some people think…"</div>
+      <div style="background:var(--rb)"><b>But…</b>"However…" + your proof</div>
+      <div style="background:var(--link)"><b>So…</b>"That's why…"</div>
+    </div>
+    <div class="tip">Golden rule: YOU always get the last word!</div>
+    <div class="act"><h3><span class="kind">Drag &amp; sort</span> They say or I say?</h3><div data-sort="theyI"></div></div>
+    <div class="act"><h3><span class="kind">Put in order</span> Fix Kosisochukwu's paragraph</h3><div data-sort="ccOrder"></div></div>
+    <div class="act"><h3><span class="kind">Pick one</span> Best comeback</h3><div data-mcq="rebut"></div></div>
+  </div>
+</section>
+
+<section class="band" id="conclusion">
+  <div class="wrap">
+    <span class="step">Part 5</span>
+    <h2>The ending (conclusion)</h2>
+    <div class="recipe">
+      <div style="background:var(--concl)"><b>Say it again</b>Your opinion in NEW words.</div>
+      <div style="background:#a67bff"><b>Remind them</b>Your 3 reasons, quickly.</div>
+      <div style="background:#c09dff"><b>Strong last line</b>Tell them what to do!</div>
+    </div>
+    <p>No new reasons or quotes at the end — no surprise witnesses!</p>
+    <div class="act"><h3><span class="kind">Pick one</span> Say it again in new words</h3><div data-mcq="restate"></div></div>
+    <div class="act"><h3><span class="kind">Drag &amp; sort</span> Does it belong in the ending?</h3><div data-sort="conclSort"></div></div>
+  </div>
+</section>
+
+<section class="band" id="transitions">
+  <div class="wrap">
+    <span class="step">Bonus</span>
+    <h2>Linking words</h2>
+    <p>Linking words are like signs on a road. They tell your reader where you're going next.</p>
+    <div class="act"><h3><span class="kind">Drag &amp; sort</span> What does each linking word do?</h3><div data-sort="trans"></div></div>
+  </div>
+</section>
+
+<section class="band" id="model">
+  <div class="wrap">
+    <span class="step">See it all together</span>
+    <h2>An example essay</h2>
+    <p>Here's a whole essay about phones in school. <b>Tap any sentence</b> and Judge Hoot will tell you its job.</p>
+    <div class="mbar"><button class="btn" id="colorBtn" aria-pressed="true">Colours: on</button><div class="key" id="key"></div></div>
+    <div class="essay colors" id="essay"></div>
+    <div class="mnote" id="mnote" aria-live="polite">Tap a sentence to see its job!</div>
+  </div>
+</section>
+
+<section class="band" id="lab">
+  <div class="wrap">
+    <span class="step">Your turn</span>
+    <h2>Practise a real essay</h2>
+    <p>Pick a topic, read both articles and plan your essay. <b>Trick:</b> tap an orange quote box, then tap a sentence in the article — it jumps in with the brackets done for you!</p>
+    <h3>Test-day plan</h3>
+    <ol class="steps">
+      <li>Read the question.</li>
+      <li>Read all the articles. Write down each author's last name.</li>
+      <li>Pick your side — the one with the best proof.</li>
+      <li>Find 3 quotes for your side, plus 1 from the other side.</li>
+      <li>Fill in your plan.</li>
+      <li>Write your essay: Intro, Body 1, Body 2, Body 3, Other side, Ending.</li>
+      <li>Check every quote: "quotation marks", (Last name), full stop after, explained.</li>
+    </ol>
+    <div class="tabs" id="topicTabs" role="tablist"></div>
+    <div class="prompt" id="prompt"></div>
+    <p class="artnote">These practice articles were made up for this page.</p>
+    <div class="labgrid">
+      <div class="labarts"><div class="tabs" id="artTabs" role="tablist"></div><div id="labArt"></div></div>
+      <div>
+        <div class="ctl" style="margin-top:0"><span class="timer" id="timer">40:00</span><button class="btn" id="tGo">Start timer</button><button class="btn alt" id="tReset">Reset</button></div>
+        <form class="plan" id="plan" onsubmit="return false"></form>
+        <div class="card checks"><h3 style="margin-top:0">Check before you hand it in</h3><div id="checks"></div></div>
+        <div class="ctl"><button class="btn" id="copyPlan">Copy my plan</button><button class="btn alt" id="clearPlan">Clear this plan</button><span class="fb" id="planMsg" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="quiz">
+  <div class="wrap">
+    <span class="step">The big finish</span>
+    <h2>Final quiz: the verdict!</h2>
+    <p>22 questions. Your <b>first</b> answer counts, so take your time. Can you get all 5 stars?</p>
+    <div id="quizBox"></div>
+    <div id="quizResult"></div>
+  </div>
+</section>
+<footer>Win the Case · persuasive essay practice for Adiaha and classmates. The practice articles and their authors are made up.</footer>
+<div class="toast" id="toast" role="status"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#owl"/></svg><span id="toastTxt"></span></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- articles ---------- */
+const ARTS={
+A1:{title:"Phones Off, Brains On",author:"Maria Thompson",last:"Thompson",pub:"Island Student Times",side:"says: ban phones",p:[
+["Walk into almost any classroom and you will see it: a student sneaking a look at a phone under the desk.","Many teachers say phones have become the biggest distraction in school."],
+["Every buzz and ping pulls a student's attention away from the lesson.","It can take several minutes for a student to get their focus back after checking a single message.","Those minutes add up to lost learning every single day."],
+["Phones can also make school less safe for students' feelings.","Cruel messages and embarrassing photos can spread across a whole school in seconds.","When phones are put away, there are fewer chances for cyberbullying to happen during school hours."],
+["Phones are also changing how students spend their breaks.","Instead of playing, talking and laughing together, many students sit silently, staring at screens.","Schools that ban phones often say that lunchtime becomes louder and happier."],
+["Some parents worry about reaching their children in an emergency.","However, students can always use the school office phone, and parents can call the office directly."]]},
+A2:{title:"Phones Can Be Learning Tools",author:"David Charles",last:"Charles",pub:"Caribbean Education Today",side:"says: allow phones",p:[
+["Banning phones might seem like an easy fix, but it ignores how useful these devices can be."],
+["Phones give students instant access to dictionaries, calculators and educational videos.","A phone in the hands of a curious student is like a library in their pocket."],
+["Many parents also feel safer knowing they can contact their children quickly.","In an emergency, waiting for an office phone could waste precious time."],
+["Instead of banning phones, schools should teach students to use them responsibly.","Learning when to put a phone away is a life skill that students will need as adults."]]},
+B1:{title:"Our Beaches Can't Wait",author:"Keisha Liburd",last:"Liburd",pub:"Caribbean Kids Weekly",side:"says: ban plastics",p:[
+["Our islands are famous for their blue water and white-sand beaches.","But every year, more plastic bags, straws and bottles wash up on our shores."],
+["Sea turtles often mistake floating plastic bags for jellyfish, which is one of their favourite foods.","When a turtle swallows plastic, it can become sick or even die."],
+["Plastic pollution also hurts the people who live here.","Tourists visit our islands to enjoy clean beaches, and many local jobs depend on tourism.","A beach covered in trash is bad for business."],
+["A single plastic bottle can take hundreds of years to break down.","The plastic we throw away today could still be polluting the sea when our great-great-grandchildren are alive."],
+["Some shop owners say that paper and reusable options cost more.","However, reusable bags can be used again and again, and they save money over time."]]},
+B2:{title:"Not So Fast on Plastic Bans",author:"Ryan Morton",last:"Morton",pub:"The Island Business Review",side:"says: don't ban them all",p:[
+["Everyone wants clean beaches, but banning all single-use plastics overnight could cause new problems."],
+["Small shops and food vendors would have to buy paper or plant-based containers, which usually cost more.","Those extra costs are often passed on to customers."],
+["Instead of a total ban, the islands could invest in better recycling and more public bins.","If people have an easy place to throw rubbish away, less of it will end up on the beach."],
+["Education matters too.","When people learn how litter harms the environment, they are more likely to change their habits on their own."]]},
+C1:{title:"Free Weekends, Better Learning",author:"Grace Roberts",last:"Roberts",pub:"Parent & Child Magazine",side:"says: no weekend homework",p:[
+["After five days of lessons, many students spend their weekends stuck at the kitchen table finishing worksheets."],
+["Children need time to rest.","When students never get a real break, they can become tired, stressed and less excited about learning."],
+["Weekends are also important for family.","Without homework, families have more time to cook together, visit relatives, go to church or play outside."],
+["Free time helps children learn in different ways.","Playing sports, practising music, reading for fun and building things all teach skills that a worksheet cannot."]]},
+C2:{title:"Weekend Homework Keeps Skills Sharp",author:"Peter James",last:"James",pub:"The Teacher's Desk",side:"says: keep weekend homework",p:[
+["Some people want to get rid of weekend homework, but a small amount of practice can make a big difference."],
+["Skills like times tables and spelling need regular practice.","A short weekend review helps students remember what they learned during the week."],
+["Homework also teaches responsibility.","Students learn to manage their time and finish tasks without a teacher standing beside them."],
+["Finally, homework lets parents see what their children are learning.","A quick look at a weekend assignment can start a helpful conversation at home."]]}
+};
+const artHTML=(a,click)=>`<article class="art"><div class="ah"><b>${a.title}</b><span>by ${a.author} · ${a.side}</span></div>${a.p.map((p,pi)=>`<p><span class="pn">${pi+1}</span>${p.map((s,si)=>click?`<button type="button" class="sen" data-k="${pi}.${si}">${s}</button>`:`<span>${s}</span>`).join(' ')}</p>`).join('')}</article>`;
+
+/* ---------- progress, toast, confetti ---------- */
+const solved=new Set();let total=0;
+let tt;
+function toast(m){$('#toastTxt').textContent=m;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
+const cheers=["Hoo-ray! Case won!","Objection sustained!","The jury loves it!","Hoot hoot! Correct!","Brilliant lawyering!","You're on fire!"];
+const COLS=['#ff4f8b','#2f5bea','#ffb400','#22a447','#8a4dff','#ff8a1f'];
+function confetti(){for(let i=0;i<34;i++){const c=document.createElement('i');c.className='conf';c.style.left=(20+Math.random()*60)+'vw';c.style.background=COLS[i%COLS.length];c.style.setProperty('--dx',(Math.random()*240-120)+'px');c.style.setProperty('--r',(Math.random()*720)+'deg');c.style.animationDelay=(Math.random()*.25)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),1800)}}
+function meter(){$('#mbar').style.width=(total?solved.size/total*100:0)+'%';$('#mtxt').textContent=solved.size+'/'+total}
+function win(id,el){if(solved.has(id))return;solved.add(id);meter();const a=el&&el.closest('.act');if(a)a.classList.add('won');confetti();toast((me?me+': ':'')+cheers[solved.size%cheers.length])}
+
+/* ---------- drag and drop (mouse + touch) ---------- */
+let dragC=null;
+const sameGame=(b,c)=>b&&c&&b.closest('.game')===c.closest('.game');
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.chip');if(!c||!c.draggable)return;dragC=c;try{e.dataTransfer.setData('text/plain','chip');e.dataTransfer.effectAllowed='move'}catch(x){}setTimeout(()=>c.classList.add('dragging'),0)});
+document.addEventListener('dragend',()=>{if(dragC)dragC.classList.remove('dragging');dragC=null;$$('.bin.over').forEach(b=>b.classList.remove('over'))});
+document.addEventListener('dragover',e=>{const b=e.target.closest&&e.target.closest('.bin');if(b&&sameGame(b,dragC)){e.preventDefault();$$('.bin.over').forEach(x=>{if(x!==b)x.classList.remove('over')});b.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const b=e.target.closest&&e.target.closest('.bin');if(b&&!b.contains(e.relatedTarget))b.classList.remove('over')});
+document.addEventListener('drop',e=>{const b=e.target.closest&&e.target.closest('.bin');if(b&&sameGame(b,dragC)){e.preventDefault();b.classList.remove('over');b.closest('.game')._place(dragC,b)}});
+let td=null;
+document.addEventListener('touchstart',e=>{const c=e.target.closest&&e.target.closest('.chip');if(!c||!c.draggable||e.target.closest('.x'))return;const t=e.touches[0];td={c,x:t.clientX,y:t.clientY,g:null,over:null}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!td)return;const t=e.touches[0];
+  if(!td.g){if(Math.hypot(t.clientX-td.x,t.clientY-td.y)<5)return;const r=td.c.getBoundingClientRect();td.g=td.c.cloneNode(true);td.g.classList.add('ghost');td.g.style.width=r.width+'px';td.ox=td.x-r.left;td.oy=td.y-r.top;document.body.appendChild(td.g);td.c.classList.add('dragging')}
+  e.preventDefault();td.g.style.transform=`translate(${t.clientX-td.ox}px,${t.clientY-td.oy}px)`;
+  const el=document.elementFromPoint(t.clientX,t.clientY);const b=el&&el.closest('.bin');const ok=sameGame(b,td.c)?b:null;
+  if(td.over!==ok){if(td.over)td.over.classList.remove('over');if(ok)ok.classList.add('over');td.over=ok}},{passive:false});
+const tend=()=>{if(!td)return;if(td.g){td.g.remove();td.c.classList.remove('dragging');if(td.over){td.over.classList.remove('over');td.over.closest('.game')._place(td.c,td.over)}}td=null};
+document.addEventListener('touchend',tend);document.addEventListener('touchcancel',tend);
+
+/* ---------- sort / match / order game ---------- */
+function sortGame(el,g,o={}){
+  if(g.order){g={...g,slots:true,bins:g.order.map((_,i)=>({id:String(i),label:(g.labels&&g.labels[i])||''})),chips:g.order.map((t,i)=>({t,b:i}))}}
+  const bins=g.bins.map((b,i)=>typeof b==='string'?{id:String(i),label:b}:b);
+  const cap1=!!(g.slots||g.cap1);
+  el.classList.add('game');el.classList.remove('locked');
+  el.innerHTML=`${g.p?`<p class="gp">${g.p}</p>`:''}<div class="pool" aria-label="Cards to place"></div><div class="bins${g.slots?' slots':''}">${bins.map((b,i)=>`<div class="bin" data-b="${b.id}"><div class="bl">${g.slots?`<span class="num">${i+1}</span>`:''}${b.label}</div><div class="bz"></div></div>`).join('')}</div><div class="ctl"><button type="button" class="btn chk">Check</button>${o.quiz?'':'<button type="button" class="btn alt rst">Start over</button>'}<span class="fb" aria-live="polite"></span></div><div class="why" hidden></div>`;
+  const pool=$('.pool',el),fb=$('.fb',el);
+  const chips=g.chips.map(c=>{const d=document.createElement('div');d.className='chip';d.draggable=true;d.dataset.b=String(c.b);d.innerHTML=`<span>${c.t}</span><button class="x" type="button" aria-label="Send back to the pile">✕</button>`;return d});
+  shuf(chips).forEach(c=>pool.appendChild(c));
+  let locked=false;
+  const clr=()=>{chips.forEach(c=>c.classList.remove('ok','bad'));fb.textContent=''};
+  const back=c=>{pool.appendChild(c);c.classList.remove('placed');clr()};
+  el._place=(c,bin)=>{if(locked)return;const z=$('.bz',bin);if(cap1){const ex=$('.chip',z);if(ex&&ex!==c)back(ex)}z.appendChild(c);c.classList.add('placed');clr()};
+  chips.forEach(c=>$('.x',c).addEventListener('click',e=>{e.stopPropagation();if(!locked)back(c)}));
+  const r=$('.rst',el);if(r)r.onclick=()=>chips.forEach(back);
+  $('.chk',el).onclick=()=>{
+    if(locked)return;
+    if($('.chip',pool)){fb.textContent='Place every card first!';return}
+    let bad=0;chips.forEach(c=>{const ok=c.closest('.bin').dataset.b===c.dataset.b;c.classList.toggle('ok',ok);c.classList.toggle('bad',!ok);if(!ok)bad++});
+    const w=$('.why',el);
+    if(o.quiz){locked=true;el.classList.add('locked');chips.forEach(c=>{c.draggable=false;if(c.classList.contains('bad')){const i=bins.findIndex(b=>b.id===c.dataset.b);c.insertAdjacentHTML('beforeend',`<em class="fix">goes in: ${g.slots?'#'+(i+1):bins[i].label}</em>`)}})}
+    if(!bad){fb.textContent='All correct!';if(g.why){w.hidden=false;w.innerHTML=g.why}o.done&&o.done(true)}
+    else{fb.textContent=`${chips.length-bad} out of ${chips.length} right.`+(o.quiz?'':' Tap ✕ on the red ones and try again!');if(o.quiz){if(g.why){w.hidden=false;w.innerHTML=g.why}o.done&&o.done(false)}}
+  };
+}
+/* ---------- tap-to-pick ---------- */
+function pickUI(el,sel,good,why,o={}){
+  const bs=$$(sel,el);let done=false;const w=$('.why',el);
+  bs.forEach(b=>b.addEventListener('click',()=>{
+    if(done||b.classList.contains('bad'))return;
+    const ok=good.includes(b.dataset.k);b.classList.add(ok?'ok':'bad');w.hidden=false;
+    if(ok||o.quiz){done=true;bs.filter(x=>good.includes(x.dataset.k)).forEach(x=>x.classList.add('ok'));w.innerHTML=(ok?'<b>Yes!</b> ':'<b>Not this time.</b> ')+why;o.done&&o.done(ok)}
+    else w.innerHTML='<b>Not quite — try again!</b>'+(o.hint?' '+o.hint:'');
+  }));
+}
+function choice(el,q,o={}){
+  const opts=q.tf?['True','False']:q.o;const ans=q.tf?(q.a?0:1):q.a;
+  el.innerHTML=`<p class="qq">${q.q}</p><div class="opts${q.tf?' tf':''}">${opts.map((t,i)=>`<button class="opt" type="button" data-k="${i}">${t}</button>`).join('')}</div><div class="why" hidden></div>`;
+  pickUI(el,'.opt',[String(ans)],q.why,o);
+}
+function spot(el,q,o={}){
+  el.innerHTML=`<p class="qq">${q.who?`<span class="who-says">${q.who}</span> `:''}${q.q||'Tap the mistake.'}</p><p class="sent">${q.s.map((t,i)=>`<button class="seg" type="button" data-k="${i}">${t}</button>`).join(' ')}</p><div class="why" hidden></div>`;
+  pickUI(el,'.seg',[String(q.a)],q.why,o);
+}
+function hunt(el,q,o={}){
+  el.innerHTML=`<p class="qq">${q.q}</p>${artHTML(ARTS[q.art],true)}<div class="why" hidden></div>`;
+  pickUI(el,'.sen',q.good,q.why,o);
+}
+
+/* ---------- names ---------- */
+const KIDS=["Adiaha","Aeva","Amar'J","Andre","Anna","Coryn","Deacon","Jessie","Jordan","Kosisochukwu","Leila","Luke","Markisio","Miquea","Shiloh","Vihan","Zamari"];
+let me=store.get('pe-me')||'';
+function drawNames(){$('#names').innerHTML=KIDS.map(n=>`<button type="button" aria-pressed="${n===me}" data-n="${n}">${n}</button>`).join('');$('#hello').textContent=me?`Welcome, ${me}! Let's win some cases.`:'Tap your name to start!'}
+$('#names').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=b.dataset.n;store.set('pe-me',me);drawNames();loadPlan();toast(`Hoo-hoo, ${me}! Court is in session.`)});
+drawNames();
+
+/* ---------- case file ---------- */
+const FILE=[
+["b-intro","1","Introduction","Hook · Set the scene · Thesis","<b>Start strong!</b> Grab attention with a hook, tell what the topic is, then give your opinion and 3 reasons."],
+["b-body","2","Body paragraph 1","Your first reason","<b>Reason 1.</b> Say your reason, prove it with a quote, explain it, then wrap up."],
+["b-body","3","Body paragraph 2","Your second reason","<b>Reason 2.</b> Same steps again, with a new reason and a new quote."],
+["b-body","4","Body paragraph 3","Your third reason","<b>Reason 3.</b> Same steps one more time. Start with \"Finally,\""],
+["b-counter","5","The other side","They say · But · So","<b>Beat the other lawyer!</b> Say what the other side thinks, then show why you're still right."],
+["b-concl","6","Conclusion","Say it again · Remind · Last line","<b>Finish strong!</b> Say your opinion again in new words, remind them of your 3 reasons, and end with a strong last line."]];
+$('#file').innerHTML=FILE.map((f,i)=>`<button type="button" class="blk ${f[0]}" aria-expanded="false" data-i="${i}"><span class="tag">${f[1]}</span><span>${f[2]}<small>${f[3]}</small></span></button>`).join('');
+$('#file').addEventListener('click',e=>{const b=e.target.closest('.blk');if(!b)return;$$('.blk').forEach(x=>x.setAttribute('aria-expanded',x===b));$('#filenote').innerHTML=FILE[b.dataset.i][4]});
+
+/* ---------- practice data ---------- */
+const SORTS={
+factOp:{p:"Drag each sentence into the right box.",bins:["Fact (just true)","Opinion (you can argue it)"],chips:[{t:"St. Kitts is an island.",b:0},{t:"Sea turtles eat jellyfish.",b:0},{t:"School starts in the morning.",b:0},{t:"Schools should ban phones.",b:1},{t:"Homework on weekends is unfair.",b:1},{t:"Our island should ban plastic straws.",b:1}],why:"A persuasive essay is built on an <b>opinion</b>. Facts are what you use to <b>prove</b> it!"},
+analogy:{cap1:true,p:"Match the essay word to its courtroom buddy.",bins:["You, the writer","Your reader","The articles","A quote","(Last name)","The other side"],chips:[{t:"The lawyer",b:0},{t:"The jury you must convince",b:1},{t:"Your witnesses",b:2},{t:"A witness's exact words",b:3},{t:"Shows which witness said it",b:4},{t:"The other lawyer",b:5}]},
+parts:{p:"Drag each piece to the part of the essay where it belongs.",bins:["Introduction","Body paragraph","The other side","Conclusion"],chips:[{t:"Hook",b:0},{t:"Thesis: opinion + 3 reasons",b:0},{t:"One reason + a quote",b:1},{t:"Explaining the quote",b:1},{t:"Some people think…",b:2},{t:"However…",b:2},{t:"Opinion again in new words",b:3},{t:"Strong last line",b:3}]},
+introOrder:{p:"Jessie's introduction got mixed up! Drag the sentences into the right order.",order:["Imagine walking along the beach and finding more plastic bottles than seashells.","Plastic bags, straws and bottles are used once and then thrown away.","Much of this rubbish ends up in the sea around our islands.","Our island should ban single-use plastics because they harm sea animals, hurt tourism, and pollute the ocean for hundreds of years."],labels:["Hook","Set the scene","Set the scene","Thesis"],why:"Hook → Set the scene → Thesis. The thesis always comes <b>last</b> in the introduction."},
+thesisSort:{p:"A strong thesis picks ONE side and gives 3 reasons.",bins:["Strong thesis","Weak thesis"],chips:[{t:"Schools should stop giving weekend homework because students need rest, families need time together, and free time teaches new skills.",b:0},{t:"Our island should not ban all plastics because it would hurt small shops, recycling works better, and people can learn to change.",b:0},{t:"In this essay I will talk about phones.",b:1},{t:"Phones have good things and bad things.",b:1},{t:"Do you think homework is fair?",b:1},{t:"Lots of people use plastic bags.",b:1}],why:"The weak ones don't pick a side, ask a question, or just say a fact."},
+sand1:{p:"Leila's sandwich fell apart! Stack it in order.",order:["One article explains that when phones are put away,","\"there are fewer chances for cyberbullying to happen during school hours\" (Thompson).","This means students can learn without worrying about mean messages."],labels:["Top bread","Filling","Bottom bread"]},
+sand2:{p:"Now Deacon's sandwich. Watch where (Thompson) goes!",order:["One writer noticed that at break time,","\"many students sit silently, staring at screens\" (Thompson).","In other words, phones are taking the place of games and chats with friends."],labels:["Top bread","Filling","Bottom bread"]},
+teel:{p:"Zamari's paragraph is jumbled! Put it in order.",order:["First, single-use plastics should be banned because they harm sea animals.","According to one article, \"Sea turtles often mistake floating plastic bags for jellyfish, which is one of their favourite foods\" (Liburd).","This means a turtle cannot tell the difference between its dinner and our rubbish.","When turtles swallow plastic, they can get sick or die.","Banning plastics would protect the animals that make our seas special."],labels:["Say it","Prove it","Explain it","Explain it","Wrap it"]},
+exSort:{p:"Which sentences really explain a quote?",bins:["Really explains","Doesn't explain"],chips:[{t:"This shows that phones steal focus even when students don't mean to look.",b:0},{t:"In other words, a few minutes lost to messages adds up to hours of missed lessons.",b:0},{t:"This quote says every buzz and ping pulls attention away.",b:1},{t:"This is a good quote.",b:1},{t:"I got my first phone when I was nine.",b:1}],why:"Real explaining adds <b>your thinking</b>. Copying the quote, saying it's good, or telling a random story doesn't count."},
+theyI:{p:"Is it the other side talking, or you fighting back?",bins:["The other side says","I fight back"],chips:[{t:"Some people think phones help students learn.",b:0},{t:"Others say parents need to reach their children fast.",b:0},{t:"Some say a phone is \"like a library in their pocket\" (Charles).",b:0},{t:"However, students already have school computers and books.",b:1},{t:"But parents can always call the school office.",b:1},{t:"That's why phones cause more problems than they solve.",b:1}]},
+ccOrder:{p:"Kosisochukwu says schools should stop weekend homework. Put her paragraph in order.",order:["Some people believe that weekend homework keeps skills sharp.","One teacher says that \"a short weekend review helps students remember what they learned during the week\" (James).","However, students already practise these skills for five whole days at school.","Another article says that without a real break, students \"can become tired, stressed and less excited about learning\" (Roberts).","That's why a weekend break will help students learn better, not worse."],labels:["They say","Their proof","But","My proof","So"],why:"She gave the other side a turn, then got the <b>last word</b>."},
+conclSort:{p:"Which things belong in an ending?",bins:["Belongs in the ending","Does NOT belong"],chips:[{t:"In conclusion, weekends should be homework-free.",b:0},{t:"Rest, family time and play all help students grow.",b:0},{t:"It's time for schools to give students their weekends back!",b:0},{t:"A brand-new quote",b:1},{t:"A brand-new reason",b:1},{t:"In this essay I told you about homework.",b:1}]},
+trans:{p:"Drag each linking word to its job.",bins:["Adding a reason","Bringing in the other side","Fighting back","Explaining a quote","Ending"],chips:[{t:"First,",b:0},{t:"Also,",b:0},{t:"Finally,",b:0},{t:"Some people think",b:1},{t:"Others say",b:1},{t:"However,",b:2},{t:"But",b:2},{t:"This shows that",b:3},{t:"This means",b:3},{t:"In conclusion,",b:4},{t:"For these reasons,",b:4}]}
+};
+const MCQS={
+plop:{q:"Which one is a FULL quote sandwich?",o:["Phones are distracting. \"Every buzz and ping pulls a student's attention away from the lesson\" (Thompson).","According to one article, \"Every buzz and ping pulls a student's attention away from the lesson\" (Thompson). This shows how easily a phone breaks a student's focus.","\"Every buzz and ping pulls a student's attention away from the lesson.\"","Thompson says phones are bad."],a:1,why:"It has top bread (According to…), the filling (quote + name), and bottom bread (This shows…)."},
+explain:{q:"After the quote \"A single plastic bottle can take hundreds of years to break down\" (Liburd), which sentence explains it best?",o:["This quote is from Keisha Liburd.","A single plastic bottle can take hundreds of years to break down.","This means the plastic we throw away today will still be hurting our beaches long after we're grown up.","I like going to the beach."],a:2,why:"It says what the quote <b>means</b> and why it matters."},
+rebut:{q:"Markisio wrote: \"Some people think phones are needed in emergencies.\" Which comeback is best?",o:["However, that's just wrong.","However, emergencies are scary.","However, students can always use the school office phone, and parents can call the office directly (Thompson). So help is only seconds away.","Phones are bad anyway."],a:2,why:"It answers the worry with <b>proof</b> from an article. \"That's just wrong\" doesn't prove anything!"},
+restate:{q:"Thesis: \"Phones should be banned in school because they distract students, make bullying easier, and take time away from friends.\" Which one says it again in NEW words?",o:["Phones should be banned in school because they distract students, make bullying easier, and take time away from friends.","In conclusion, phones.","Clearly, keeping phones away would help students focus, stay safe from online bullies, and enjoy time with their friends.","Phones are useful in emergencies."],a:2,why:"Same idea, new words. Copying it word for word is too easy!"}
+};
+const CLINIC=[
+{who:"Vihan wrote:",s:["According to the article,","\"Every buzz and ping pulls a student's attention away from the lesson.\"","(Thompson)"],a:1,why:"The full stop is in the wrong place! It goes <b>after</b> the brackets: \"…the lesson\" (Thompson)<b>.</b>"},
+{who:"Aeva wrote:",s:["One article says that","\"cruel messages and embarrassing photos can spread across a whole school in seconds\"","(Maria Thompson)."],a:2,why:"Last name only: (Thompson)."},
+{who:"Jordan wrote:",s:["One article says that","\"phones are really annoying and bad\"","(Thompson)."],a:1,why:"Those words aren't in the article! Quotation marks are only for the <b>exact</b> words."},
+{who:"Coryn wrote:",s:["According to one article,","\"A phone in the hands of a curious student is like a library in their pocket\"","(Thompson)."],a:2,why:"Wrong author! That sentence comes from David Charles's article, so it should be (Charles)."},
+{who:"Miquea wrote:",s:["Phones should be banned.","\"Every buzz and ping pulls a student's attention away from the lesson\" (Thompson).","Students need to focus."],a:1,why:"That quote has no bread! Nothing introduces it, and nothing explains it."}];
+const HUNTS=[
+{art:"A1",q:"Amar'J's reason: <b>phones make bullying easier.</b> Tap the best proof.",good:["2.1"],why:"\"Cruel messages and embarrassing photos can spread across a whole school in seconds\" shows exactly how phones spread bullying."},
+{art:"A2",q:"Anna's other-side reason: <b>parents need to reach their children in an emergency.</b> Tap the best proof.",good:["2.0","2.1"],why:"Paragraph 3 is all about emergencies."},
+{art:"B1",q:"Shiloh's reason: <b>plastic hurts tourism.</b> Tap his best proof.",good:["2.1","2.2"],why:"\"Tourists visit our islands to enjoy clean beaches…\" talks right about tourism."}];
+
+/* ---------- mount practice ---------- */
+const mount=(el,id,fn)=>{total++;fn(el,{done:ok=>{if(ok)win(id,el)}})};
+$$('[data-sort]').forEach(el=>mount(el,'s-'+el.dataset.sort,(e,o)=>sortGame(e,SORTS[el.dataset.sort],o)));
+$$('[data-mcq]').forEach(el=>mount(el,'m-'+el.dataset.mcq,(e,o)=>choice(e,MCQS[el.dataset.mcq],o)));
+$('#artA1').innerHTML=artHTML(ARTS.A1,false);
+CLINIC.forEach((c,i)=>{const d=document.createElement('div');d.style.margin='18px 0';$('#clinic').appendChild(d);mount(d,'c'+i,(e,o)=>spot(e,c,o))});
+HUNTS.forEach((h,i)=>{const d=document.createElement('div');$('#hunts').appendChild(d);mount(d,'h'+i,(e,o)=>hunt(e,h,o))});
+const sand=$('#sand');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){sand.classList.add('on');io.disconnect()}}),{threshold:.4});io.observe(sand)}else sand.classList.add('on');
+
+/* ---------- thesis builder ---------- */
+const TB={sides:{for:"Cell phones should be banned in school",against:"Cell phones should be allowed in school"},
+reasons:[["they distract students","for"],["they make bullying easier","for"],["they take time away from friends","for"],["they can help students learn","against"],["parents can reach their children in emergencies","against"],["students need to learn to use them wisely","against"],["phones are bad","weak"],["I like my phone","weak"]]};
+total++;
+let tSide=null,tPicks=[];
+function drawThesis(){
+  const el=$('#thesis');
+  const rs=tPicks.map(i=>TB.reasons[i][0]);
+  const list=rs.length===3?`${rs[0]}, ${rs[1]}, and ${rs[2]}`:rs.length===2?`${rs[0]} and ${rs[1]}`:rs.join('');
+  const prev=tSide?`${TB.sides[tSide]} because ${list||'…'}.`:'Pick a side to start!';
+  el.innerHTML=`<p class="gp">Topic: Should phones be banned in school? First pick a side. Then pick 3 reasons.</p>
+  <div class="pick" data-g="side">${Object.keys(TB.sides).map(k=>`<button type="button" data-v="${k}" aria-pressed="${tSide===k}">${k==='for'?'Yes, ban them':'No, allow them'}</button>`).join('')}</div>
+  <div class="pick" data-g="r">${TB.reasons.map((r,i)=>`<button type="button" data-v="${i}" aria-pressed="${tPicks.includes(i)}">${r[0]}</button>`).join('')}</div>
+  <div class="preview">${prev}</div><div class="ctl"><button type="button" class="btn" id="tbChk">Check my thesis</button><span class="fb" id="tbFb"></span></div>`;
+  $$('[data-g=side] button',el).forEach(b=>b.onclick=()=>{tSide=b.dataset.v;drawThesis()});
+  $$('[data-g=r] button',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.v;tPicks=tPicks.includes(i)?tPicks.filter(x=>x!==i):(tPicks.length<3?[...tPicks,i]:tPicks);drawThesis()});
+  $('#tbChk').onclick=()=>{const fb=$('#tbFb');
+    if(!tSide){fb.textContent='Pick a side first!';return}
+    if(tPicks.length<3){fb.textContent='You need 3 reasons — one for each body paragraph.';return}
+    const ks=tPicks.map(i=>TB.reasons[i][1]);
+    if(ks.includes('weak')){fb.textContent='One reason is just a feeling. A reason needs proof from the articles!';return}
+    if(ks.some(k=>k!==tSide)){fb.textContent='Oops! One reason is for the OTHER side.';return}
+    fb.textContent='Strong thesis! One side, 3 reasons.';win('thesis',el)};
+}
+drawThesis();
+
+/* ---------- model essay ---------- */
+const TAG={hook:["Hook","var(--hook)","Grabs your attention with sound words!"],bg:["Set the scene","#ff7aa6","Tells what the topic is about."],thesis:["Thesis","var(--thesis)","The opinion + 3 reasons. Each reason gets its own body paragraph."],topic:["Say it","var(--body)","Tells ONE reason."],ev:["Prove it","var(--ev)","The quote sandwich: intro words + exact quote + (Last name)."],ex:["Explain it","var(--ex)","The writer's own words about what the quote means."],link:["Wrap it","var(--link)","Connects back to the opinion."],cc:["They say","var(--cc)","What the other side thinks."],rb:["But…","var(--rb)","Shows why the other side is wrong, with proof."],rs:["Say it again","var(--concl)","The opinion again, in new words."],sum:["Remind them","var(--concl)","The 3 reasons, quickly."],end:["Strong last line","var(--concl)","Tells the reader what to do."]};
+const MODEL=[
+["Introduction",[["hook",`<i>Ding! Buzz! Ping!</i> In classrooms everywhere, these tiny sounds are winning the battle for students' attention.`],["bg",`Today, many students carry cell phones, and schools are deciding whether phones should be allowed in school.`],["thesis",`Cell phones should be banned in school because they distract students, they make bullying easier, and they take time away from friends.`]]],
+["Body paragraph 1",[["topic",`First, cell phones should be banned because they distract students.`],["ev",`According to one article, <span class="qt">"Every buzz and ping pulls a student's attention away from the lesson"</span> <span class="ct">(Thompson)</span>.`],["ex",`This shows that even one quick message can break a student's focus.`],["ex",`If a student checks a phone a few times in one class, they could miss important instructions.`],["link",`Without phones, students can give their lessons their full attention.`]]],
+["Body paragraph 2",[["topic",`Second, banning phones would help protect students from bullying.`],["ev",`One article explains that <span class="qt">"cruel messages and embarrassing photos can spread across a whole school in seconds"</span> <span class="ct">(Thompson)</span>.`],["ex",`This means one mean post can reach hundreds of students before a teacher even knows about it.`],["ex",`A student who is bullied online may feel scared and unable to learn.`],["link",`Keeping phones away would make school a safer place for everyone.`]]],
+["Body paragraph 3",[["topic",`Finally, phones take time away from friends.`],["ev",`One writer noticed that instead of playing together, <span class="qt">"many students sit silently, staring at screens"</span> <span class="ct">(Thompson)</span>.`],["ex",`Break time is when students make friends and play games together.`],["ex",`When everyone is staring at a phone, nobody is talking or laughing together.`],["link",`A phone-free school would help students connect with real people again.`]]],
+["The other side",[["cc",`Some people think students need phones for learning and emergencies.`],["cc",`They say a phone is <span class="qt">"like a library in their pocket"</span> <span class="ct">(Charles)</span>.`],["rb",`However, students can already use school computers and books to look things up.`],["rb",`Also, in an emergency, <span class="qt">"parents can call the office directly"</span> <span class="ct">(Thompson)</span>.`],["link",`That's why the problems with phones are bigger than the benefits.`]]],
+["Conclusion",[["rs",`In conclusion, phones should stay out of school.`],["sum",`They pull students away from lessons, help bullies, and replace real chats with screen time.`],["end",`It's time for every school to hit the off button and let students' brains switch on!`]]]];
+$('#essay').innerHTML=MODEL.map(([h,ss])=>`<h4>${h}</h4><p>${ss.map(([t,html])=>`<span class="ms t-${t}" tabindex="0" data-t="${t}">${html}</span>`).join(' ')}</p>`).join('');
+$('#key').innerHTML=["hook","thesis","topic","ev","ex","link","cc","rb","rs"].map(k=>`<span style="background:${TAG[k][1]}">${TAG[k][0]}</span>`).join('');
+const showNote=s=>{const t=TAG[s.dataset.t];$('#mnote').innerHTML=`<b>${t[0]}:</b> ${t[2]}`};
+$('#essay').addEventListener('click',e=>{const s=e.target.closest('.ms');if(s)showNote(s)});
+$('#essay').addEventListener('keydown',e=>{const s=e.target.closest('.ms');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showNote(s)}});
+$('#colorBtn').onclick=e=>{const on=$('#essay').classList.toggle('colors');e.target.setAttribute('aria-pressed',on);e.target.textContent='Colours: '+(on?'on':'off')};
+
+/* ---------- practice lab ---------- */
+const TOPICS={A:{name:"Phones in school",prompt:"Should cell phones be banned in school?",arts:["A1","A2"]},B:{name:"Plastic",prompt:"Should our island ban single-use plastics like bags, straws and bottles?",arts:["B1","B2"]},C:{name:"Weekend homework",prompt:"Should schools stop giving homework on weekends?",arts:["C1","C2"]}};
+const FIELDS=[["Introduction",[["hook","Hook","a question, \"Imagine…\" or sound words"],["bg","Set the scene","what is the topic about?"],["thesis","Thesis","____ should ____ because ____, ____, and ____."]]],
+...[1,2,3].map(n=>[`Body paragraph ${n}`,[[`r${n}`,"Say it — your reason",n===1?"start with First,":n===2?"start with Second,":"start with Finally,"],[`s${n}`,"Top bread","According to… / One article says that…"],[`q${n}`,"Quote","tap here, then tap a sentence in the article",1],[`e${n}`,"Explain it — 2 sentences","This shows that…"],[`l${n}`,"Wrap it","connect back to your opinion"]]]),
+["The other side",[["cc","They say","Some people think…"],["ccq","Their quote","tap here, then tap a sentence from the OTHER article",1],["rb","But","However,…"],["rbq","My proof","tap here, then tap a sentence",1],["so","So","That's why…"]]],
+["Conclusion",[["rs","Say it again in NEW words",""],["sum","Remind them of your 3 reasons",""],["end","Strong last line",""]]]];
+const CHECKS=["My thesis picks ONE side and has 3 reasons","Each body paragraph starts with one reason","Every quote has top bread (According to…)","Every quote uses the EXACT words in quotation marks","Every quote has (Last name) after it, then the full stop","Every quote is explained with 2 sentences","I wrote about the other side, and I got the last word","My ending says my opinion in new words, with no new quotes"];
+let topic='A',art='A1',lastQ=null;
+const key=()=>`pe-plan-${me||'guest'}-${topic}`;
+$('#topicTabs').innerHTML=Object.entries(TOPICS).map(([k,t])=>`<button type="button" role="tab" data-k="${k}">${t.name}</button>`).join('');
+$('#plan').innerHTML=FIELDS.map(([lg,fs])=>`<fieldset><legend>${lg}</legend>${fs.map(([k,l,h,q])=>`<label for="f-${k}">${l} ${h?`<small>— ${h}</small>`:''}</label><textarea id="f-${k}" data-k="${k}" rows="${q||k.startsWith('e')?3:2}" class="${q?'q':''}"></textarea>`).join('')}</fieldset>`).join('');
+$('#checks').innerHTML=CHECKS.map((c,i)=>`<label><input type="checkbox" data-c="${i}"> ${c}</label>`).join('');
+function savePlan(){const d={};$$('#plan textarea').forEach(t=>d[t.dataset.k]=t.value);d._c=$$('#checks input').map(c=>c.checked);store.set(key(),d)}
+function loadPlan(){const d=store.get(key())||{};$$('#plan textarea').forEach(t=>t.value=d[t.dataset.k]||'');$$('#checks input').forEach((c,i)=>c.checked=!!(d._c&&d._c[i]))}
+function drawArt(){$$('#artTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.a===art));$('#labArt').innerHTML=artHTML(ARTS[art],true)}
+function setTopic(k){topic=k;art=TOPICS[k].arts[0];$$('#topicTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));$('#prompt').textContent=TOPICS[k].prompt;$('#artTabs').innerHTML=TOPICS[k].arts.map(a=>`<button type="button" role="tab" data-a="${a}">${ARTS[a].title}</button>`).join('');drawArt();loadPlan()}
+$('#topicTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTopic(b.dataset.k)});
+$('#artTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){art=b.dataset.a;drawArt()}});
+$('#plan').addEventListener('focusin',e=>{if(e.target.classList.contains('q'))lastQ=e.target});
+$('#plan').addEventListener('input',savePlan);$('#checks').addEventListener('change',e=>{savePlan();if($$('#checks input').every(c=>c.checked)){confetti();toast('All checked! Ready to hand in!')}});
+$('#labArt').addEventListener('click',e=>{const s=e.target.closest('.sen');if(!s)return;
+  if(!lastQ){$('#planMsg').textContent='First tap an orange quote box, then tap a sentence.';return}
+  const txt=s.textContent.trim().replace(/[.!?]$/,'');lastQ.value=`"${txt}" (${ARTS[art].last}).`;savePlan();
+  $('#planMsg').textContent=`Quote added with (${ARTS[art].last})! Now add your top bread and explain it.`;lastQ.focus()});
+$('#copyPlan').onclick=async()=>{const lines=[`${TOPICS[topic].prompt}${me?' — '+me:''}`];FIELDS.forEach(([lg,fs])=>{lines.push('',lg.toUpperCase());fs.forEach(([k,l])=>{const v=$('#f-'+k).value.trim();if(v)lines.push(`${l}: ${v}`)})});
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('#planMsg').textContent='Copied! Paste it somewhere to keep it.'}catch(x){$('#planMsg').textContent="Copying doesn't work here, but your plan is saved on this device."}};
+$('#clearPlan').onclick=()=>{$$('#plan textarea').forEach(t=>t.value='');$$('#checks input').forEach(c=>c.checked=false);savePlan();$('#planMsg').textContent='Plan cleared.'};
+setTopic('A');
+let left=2400,tick=null;const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+$('#tGo').onclick=e=>{if(tick){clearInterval(tick);tick=null;e.target.textContent='Keep going'}else{tick=setInterval(()=>{left=Math.max(0,left-1);$('#timer').textContent=fmt(left);if(!left){clearInterval(tick);tick=null;toast("Time's up! Pencils down.")}},1000);e.target.textContent='Pause'}};
+$('#tReset').onclick=()=>{clearInterval(tick);tick=null;left=2400;$('#timer').textContent=fmt(left);$('#tGo').textContent='Start timer'};
+
+/* ---------- final quiz ---------- */
+const QUIZ=[
+{t:'mcq',q:"What does the thesis do?",o:["Grabs attention with a fun fact","Gives your opinion and 3 reasons","Tells what the other side thinks","Lists the articles"],a:1,why:"The thesis is your opinion + 3 reasons. It's the last sentence of the introduction."},
+{t:'tf',q:"Writing about the other side makes your essay weaker.",a:false,why:"It makes it <b>stronger</b>! You show you're fair, then you prove you're still right."},
+{t:'sort',g:{cap1:true,p:"Match each word to what it means.",bins:["Hook","Thesis","Quote","(Last name)","Counterclaim"],chips:[{t:"The start that grabs attention",b:0},{t:"Your opinion + 3 reasons",b:1},{t:"A witness's exact words",b:2},{t:"Shows who wrote the words",b:3},{t:"What the other side thinks",b:4}]}},
+{t:'mcq',q:"Which quote is written correctly?",o:["\"…away from the lesson.\" (Thompson)","\"…away from the lesson\" (Thompson).","\"…away from the lesson\" (Maria Thompson).","(Thompson) \"…away from the lesson.\""],a:1,why:"Last name in brackets, then the full stop."},
+{t:'spot',q:{who:"Luke wrote:",s:["One article says that","\"those extra costs are often passed on to customers.\"","(Morton)"],a:1,why:"The full stop belongs <b>after</b> (Morton)."}},
+{t:'mcq',q:"Which words go inside quotation marks?",o:["Words you made up","The author's EXACT words","Your opinion","Just the article's title"],a:1,why:"Only the exact words from the article."},
+{t:'tf',q:"If you put an author's idea in your own words, you still need to say where it came from.",a:true,why:"The idea still belongs to the author, so you still add (Last name)."},
+{t:'sort',g:{p:"Put Jordan's paragraph in order.",order:["Second, weekend homework should stop because families need time together.","One article says that without homework, \"families have more time to cook together, visit relatives, go to church or play outside\" (Roberts).","This shows that homework can take away family fun.","A student doing worksheets on Saturday might miss lunch with grandma.","Homework-free weekends would help families stay close."]}},
+{t:'mcq',q:"Which sentence explains a quote best?",o:["This is a very good quote.","This quote says what the author said.","This means that a few minutes of distraction can make a student miss the most important part of a lesson.","My cousin has a phone."],a:2,why:"It tells what the quote means and why it matters."},
+{t:'sort',g:{p:"Drag each linking word to its job.",bins:["Adding a reason","Bringing in the other side","Fighting back"],chips:[{t:"Also,",b:0},{t:"Another reason is",b:0},{t:"Finally,",b:0},{t:"Some people think",b:1},{t:"Others say",b:1},{t:"However,",b:2},{t:"But",b:2}]}},
+{t:'mcq',q:"Leila wrote: \"Some people say plastic bans cost shops too much.\" Which comeback is best?",o:["However, that isn't true.","However, reusable bags \"save money over time\" (Liburd), so the cost evens out.","However, I don't like plastic.","Shops are important."],a:1,why:"It fights back with proof from an article."},
+{t:'spot',q:{who:"Coryn wrote:",s:["One article says that","\"reusable bags can be used again and again\"","(Keisha)."],a:2,why:"Use the author's <b>last</b> name: (Liburd)."}},
+{t:'tf',q:"The ending is a good place for a brand-new reason.",a:false,why:"No surprises at the end! Say it again, remind them, strong last line."},
+{t:'mcq',q:"Which sentence is a hook?",o:["Imagine a beach with more bottles than seashells.","Our island should ban plastics because they hurt animals, tourism and the sea.","In conclusion, plastic is bad.","According to Liburd, plastic is a problem."],a:0,why:"\"Imagine…\" pulls the reader right in."},
+{t:'hunt',q:{art:"B2",q:"Tap the sentence that best proves: <b>a plastic ban would hurt small shops.</b>",good:["1.0","1.1"],why:"Paragraph 2 is all about costs for small shops."}},
+{t:'mcq',q:"Where does the thesis go?",o:["First sentence of the introduction","Last sentence of the introduction","Middle of Body 1","Only at the end"],a:1,why:"Hook → Set the scene → Thesis."},
+{t:'sort',g:{p:"Which part of the essay does each sentence go in?",bins:["Introduction","The other side","Conclusion"],chips:[{t:"Have you ever seen a turtle stuck in a plastic bag?",b:0},{t:"Our island should ban plastics because…",b:0},{t:"Some people think bans cost too much.",b:1},{t:"However, reusable bags save money.",b:1},{t:"For these reasons, plastics must go.",b:2},{t:"It's time to say goodbye to plastic straws!",b:2}]}},
+{t:'mcq',q:"What's wrong with a quote that has no top bread and no bottom bread?",o:["Nothing, it's fine","It's just dropped in — nothing introduces it or explains it","It's too short","It's from the other side"],a:1,why:"Always serve a quote as a full sandwich!"},
+{t:'tf',q:"You only need to explain a quote if it's a long one.",a:false,why:"EVERY quote needs explaining, long or short."},
+{t:'mcq',q:"Thesis: \"Schools should stop weekend homework because students need rest, families need time together, and free time teaches new skills.\" Which says it again in NEW words?",o:["Schools should stop weekend homework because students need rest, families need time together, and free time teaches new skills.","Clearly, homework-free weekends give students rest, bring families closer, and leave time to learn new things.","Homework helps students practise.","In this essay I told you about homework."],a:1,why:"Same idea, new words."},
+{t:'mcq',q:"What goes inside the brackets after a quote?",o:["The author's first name","The author's last name","The title of the article","Your name"],a:1,why:"Just the author's last name, like (Liburd)."},
+{t:'sort',g:{p:"Put the 6 parts of the essay in order.",order:["Introduction","Body 1: first reason","Body 2: second reason","Body 3: third reason","The other side","Conclusion"]}}];
+function runQuiz(){
+  const box=$('#quizBox');box.innerHTML='';$('#quizResult').innerHTML='';
+  const res=new Array(QUIZ.length).fill(null);
+  QUIZ.forEach((q,i)=>{
+    const card=document.createElement('div');card.className='act qcard';card.innerHTML=`<span class="qn">${i+1} of ${QUIZ.length}</span><div></div>`;box.appendChild(card);
+    const el=card.lastElementChild;const o={quiz:true,done:ok=>{if(res[i]!==null)return;res[i]=ok;if(ok)card.classList.add('won');if(res.every(r=>r!==null))finish(res)}};
+    if(q.t==='mcq'||q.t==='tf')choice(el,{q:q.q,o:q.o,a:q.a,tf:q.t==='tf',why:q.why},o);
+    else if(q.t==='spot')spot(el,q.q,o);
+    else if(q.t==='hunt')hunt(el,q.q,o);
+    else sortGame(el,q.g,o);
+  });
+}
+function finish(res){
+  const n=res.filter(Boolean).length,pct=n/res.length;const st=Math.max(1,Math.round(pct*5));
+  const msg=pct>=.9?"Case won! You're ready for the real essay!":pct>=.7?"Great job! Look at the ones you missed, then try again.":pct>=.5?"Good effort! Go over the Quote Sandwich again, then retake.":"Let's practise a bit more. Play the games again, then try the quiz!";
+  $('#quizResult').innerHTML=`<div class="act result"><div class="stars" aria-label="${st} out of 5 stars">${'★'.repeat(st)}${'☆'.repeat(5-st)}</div><div class="score">${n} / ${res.length}</div><p style="margin:0 auto 12px"><b>${me?me+', ':''}${msg}</b></p><button type="button" class="btn" id="retake">Try the quiz again</button></div>`;
+  $('#retake').onclick=()=>{runQuiz();$('#quiz').scrollIntoView()};
+  $('#quizResult').scrollIntoView({block:'center'});
+  if(pct>=.7){confetti();setTimeout(confetti,500)}
+  toast(pct>=.9?"Verdict: YOU WIN!":"Verdict is in!");
+}
+runQuiz();
+meter();
+}
+</script>
+</body>
+</html>
