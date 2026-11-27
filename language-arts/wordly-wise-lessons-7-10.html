@@ -339,11 +339,11 @@ footer{color:var(--muted);text-align:center;font-size:.9rem;padding:20px 0 40px}
 
 <script>
 /* ============================ CLASS ============================ */
-const CLASS=["Adiaha","Anna","Shiloh","Andre","Coryn","Amar'J","Zamari","Leila","Aeva","Jordan","Deacon","Jessie","Vihan","Markisio","Kosisochukuw","Luke","Miquea"];
+const CLASS=["Adiaha","Anna","Shiloh","Andre","Coryn","Amar'J","Zamari","Leila","Aeva","Jordan","Deacon","Jessie","Vihan","Markisio","Kosi","Luke","Miquea"];
 const KC=["#E0357A","#F08A12","#0FA392","#1C7FE0","#8B3FD1","#D9480F","#2F9E44","#C2255C","#1098AD","#5F3DC4","#E67700","#0B7285","#9C36B5","#2B8A3E","#C92A2A","#364FC7","#A61E4D"];
 const kidColor=n=>KC[CLASS.indexOf(n)%KC.length];
 const initials=n=>n.replace("'","").slice(0,2);
-const NAME_RE=/\b(Adiaha|Anna|Shiloh|Andre|Coryn|Amar'J|Zamari|Leila|Aeva|Jordan|Deacon|Jessie|Vihan|Markisio|Kosisochukuw|Luke|Miquea)\b/g;
+const NAME_RE=/\b(Adiaha|Anna|Shiloh|Andre|Coryn|Amar'J|Zamari|Leila|Aeva|Jordan|Deacon|Jessie|Vihan|Markisio|Kosi|Luke|Miquea)\b/g;
 const nameSpan=s=>s.replace(NAME_RE,'<span class="who">$1</span>');
 
 /* ============================ WORDS ============================ */
@@ -365,7 +365,7 @@ const LESSONS=[
    {w:"realistic",e:"🎯",pos:"adjective",d:["Closely resembling real life.","Aware of things as they are; practical."],ex:"Jessie's drawing of a vervet monkey is so [realistic] it looks like a photo.",h:"Realistic = looks REAL, or is really possible.",m:"closely resembling real life; practical"},
    {w:"soothe",e:"🧴",pos:"verb",d:["To make calm and relaxed.","To relieve soreness; to make less painful."],ex:"Miquea sang a lullaby to [soothe] her crying baby cousin.",h:"Soothe = smooth things over: calm the person, calm the pain.",m:"to calm; to make less painful"},
    {w:"stampede",e:"🐃",pos:"noun / verb",d:["n. A sudden rush of animals or people, usually caused by fear.","v. To take part in a stampede."],ex:"When the lunch bell rang, there was a [stampede] to the canteen, and Amar'J was at the front.",h:"A stampede is a STAMPing, panicked rush.",m:"a sudden rush of frightened animals or people"},
-   {w:"veteran",e:"🎖️",pos:"noun / adjective",d:["n. A person who has served in the armed forces.","n. A person with much experience.","adj. Experienced."],ex:"Kosisochukuw is a [veteran] of the school choir; she has sung in it for five years.",h:"A veteran has been there and done that, for years.",m:"a person who served in the armed forces; a person with much experience"}
+   {w:"veteran",e:"🎖️",pos:"noun / adjective",d:["n. A person who has served in the armed forces.","n. A person with much experience.","adj. Experienced."],ex:"Kosi is a [veteran] of the school choir; she has sung in it for five years.",h:"A veteran has been there and done that, for years.",m:"a person who served in the armed forces; a person with much experience"}
   ],
   sort:[["Jordan excels at cricket and was named player of the match.",1],["Andre was ravenous after skipping lunch, so he ate two sandwiches.",1],["Anna's hardy cactus survived a whole month without water.",1],["Leila found the roller coaster so monotonous that she screamed with excitement the whole time.",0],["Vihan's mediocre score was the best perfect score in the whole school.",0],["The cows stampeded calmly, one slow step at a time.",0]]},
  {n:8,title:"Explorers & Treasures",color:"var(--c8)",blurb:"Words for expeditions, wide-open spaces, and things worth retrieving.",
@@ -378,7 +378,7 @@ const LESSONS=[
    {w:"expanse",e:"🌊",pos:"noun",d:["A wide, open area or surface; a stretch."],ex:"From Brimstone Hill, Miquea could see a huge [expanse] of blue sea.",h:"An expanse EXPANDS out wide: sea, sky, desert.",m:"a wide, open area"},
    {w:"expedition",e:"🧭",pos:"noun",d:["A long journey by a group to explore or do battle.","A group that makes such a journey."],ex:"Deacon led an [expedition] up the hill to find the biggest mango tree.",h:"An expedition is an exploring journey with a team.",m:"a long journey by a group to explore; the group itself"},
    {w:"inept",e:"🤦",pos:"adjective",d:["Clumsily or awkwardly expressed; not suitable for the occasion.","Lacking in skill or ability."],ex:"Coryn's toy robot was so [inept] that it tried to put the milk in the oven.",h:"Inept = NOT adept: clumsy, no skill.",m:"clumsy or awkward; lacking skill"},
-   {w:"interpret",e:"🗣️",pos:"verb",d:["To translate into another language.","To explain the meaning of.","To understand in one's own way."],ex:"Kosisochukuw [interpreted] the Spanish song for the class.",h:"Interpreters translate. To interpret is to figure out the meaning.",m:"to translate; to explain the meaning of"},
+   {w:"interpret",e:"🗣️",pos:"verb",d:["To translate into another language.","To explain the meaning of.","To understand in one's own way."],ex:"Kosi [interpreted] the Spanish song for the class.",h:"Interpreters translate. To interpret is to figure out the meaning.",m:"to translate; to explain the meaning of"},
    {w:"invaluable",e:"💎",pos:"adjective",d:["Too valuable to measure; priceless."],ex:"Vihan's help with the science project was [invaluable].",h:"Careful! IN-valuable means MORE than valuable: priceless.",m:"too valuable to measure; priceless"},
    {w:"linger",e:"🐌",pos:"verb",d:["To be slow in leaving or going away."],ex:"Shiloh [lingered] at the beach, not wanting the day to end.",h:"Linger like the smell of cake after it's all eaten: slow to leave.",m:"to be slow in leaving"},
    {w:"retrieve",e:"🐕",pos:"verb",d:["To get back; to recover.","To find and bring back."],ex:"Markisio's dog swam out to [retrieve] the ball.",h:"A golden retriever retrieves: it goes and brings it back.",m:"to get back; to find and bring back"},
@@ -420,7 +420,7 @@ const LESSONS=[
    {w:"factor",e:"🧩",pos:"noun",d:["Something that contributes to a result."],ex:"Daily practice was a big [factor] in Vihan's win at the science fair.",h:"A factor is one of the reasons something happened.",m:"something that contributes to a result"},
    {w:"fad",e:"🌀",pos:"noun",d:["Something that is very popular for a short time, then forgotten."],ex:"Fidget spinners were a [fad]; now Markisio's sits forgotten in a drawer.",h:"A fad fades fast.",m:"something popular for a short time, then forgotten"},
    {w:"gripe",e:"😤",pos:"verb / noun",d:["v. To complain.","v. To annoy or irritate.","n. A complaint."],ex:"Jordan's only [gripe] about the trip was the long bus ride.",h:"Gripe = grumble and complain.",m:"to complain; a complaint"},
-   {w:"knack",e:"🎨",pos:"noun",d:["A special talent or skill; ability to do something easily."],ex:"Kosisochukuw has a [knack] for drawing faces.",h:"A knack is a natural talent, like knowing the secret trick.",m:"a special talent or skill"},
+   {w:"knack",e:"🎨",pos:"noun",d:["A special talent or skill; ability to do something easily."],ex:"Kosi has a [knack] for drawing faces.",h:"A knack is a natural talent, like knowing the secret trick.",m:"a special talent or skill"},
    {w:"leisure",e:"🏖️",pos:"noun",d:["Free time not taken up with work."],f:"leisurely (adj.): slow; relaxed",ex:"In his [leisure] time, Amar'J likes to play chess with his grandpa.",h:"Leisure = free time, chill time.",m:"free time not taken up with work"},
    {w:"unique",e:"🦄",pos:"adjective",d:["The only one of its kind."],ex:"Anna's hand-painted bag is [unique]; there's no other bag like it.",h:"UNI = one. Unique = one of a kind, like a unicorn.",m:"the only one of its kind"}
   ],
@@ -804,7 +804,7 @@ const FIT=[
  ["After hiking all morning, Andre was ____ and ate two plates of rice and peas.",["ravenous","frugal","unique","brief"],"ravenous"],
  ["Shiloh's puppy splashed into the waves to ____ the stick.",["retrieve","linger","conserve","compete"],"retrieve"],
  ["\"Switch off the fan when you leave to ____ electricity,\" Coryn reminded us.",["conserve","contaminate","accumulate","aggravate"],"conserve"],
- ["Kosisochukuw has a ____ for languages; she already speaks three.",["knack","fad","budget","brawl"],"knack"],
+ ["Kosi has a ____ for languages; she already speaks three.",["knack","fad","budget","brawl"],"knack"],
  ["Deacon made a ____ so he could save up for new football boots.",["budget","peril","territory","stampede"],"budget"],
  ["The cliff path was slippery, so Jordan knew the climb was ____.",["perilous","convenient","casual","beneficial"],"peril"],
  ["Zamari ____ at singing; he has the best voice in the choir.",["excels","gripes","errs","lingers"],"excel"],
@@ -824,7 +824,7 @@ const MEAN=[
  ["Bursts of laughter <b>punctuated</b> Luke's funny speech.",["interrupted from time to time","added commas and periods","made it shorter","made it calm"],"punctuate"],
  ["The lonely puppy was <b>ravenous</b> for attention.",["eager for what it wanted","very hungry","afraid of","bored with"],"ravenous"],
  ["Saving coins in a jar is a <b>realistic</b> way to buy a new cricket bat.",["practical; makes sense","looks like real life","impossible","very expensive"],"realistic"],
- ["Kosisochukuw <b>interpreted</b> the French poem into English for the class.",["translated into another language","explained the meaning of","understood in her own way","read very fast"],"interpret"],
+ ["Kosi <b>interpreted</b> the French poem into English for the class.",["translated into another language","explained the meaning of","understood in her own way","read very fast"],"interpret"],
  ["Andre <b>interpreted</b> my silence as anger, but I was just tired.",["understood in his own way","translated into another language","wrote down","shouted"],"interpret"],
  ["The goalkeeper <b>sustained</b> a sprained ankle in the match.",["suffered; underwent","kept up; supported","escaped","healed"],"sustain"],
  ["Jordan's <b>vital</b> personality lights up the whole room.",["full of lively spirit","necessary for life","of the greatest importance","very quiet"],"vital"],
@@ -839,7 +839,7 @@ const SENT=[
  ["frugal",["Coryn is frugal, so she saves most of her allowance.","Coryn is frugal, so she spends all her money on candy.","Coryn frugaled her lunch."]],
  ["contaminate",["Oil leaking from the boat contaminated the bay.","Markisio contaminated the water by cleaning it with a filter.","The fresh spring water was contaminated and safe to drink."]],
  ["accompany",["Adiaha's dad accompanied her on trumpet at the concert.","Adiaha accompanied the cake into tiny slices.","Adiaha accompanied alone, with nobody else at all."]],
- ["unique",["Kosisochukuw's hand-painted shoes are unique; no one else has a pair like them.","All the unique cups in the box were exactly the same.","The shop sold a million unique copies of the same poster."]],
+ ["unique",["Kosi's hand-painted shoes are unique; no one else has a pair like them.","All the unique cups in the box were exactly the same.","The shop sold a million unique copies of the same poster."]],
  ["brief",["The rain was brief, so the cricket match restarted quickly.","The brief movie lasted five long hours.","Zamari briefed butter onto his sandwich."]],
  ["diminish",["The crowd diminished as people went home.","The crowd diminished as more and more people arrived.","Leila diminished her cake by adding another layer."]],
  ["convenient",["The shop next door is convenient for buying milk.","The shop is convenient because it's a two-hour drive away.","Vihan convenient his bike to school."]],
