@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Punctuation Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFF8EF; --card:#FFFFFF; --ink:#22192B; --muted:#6B6075; --line:#F0DFCB;
+  --red:#D7263D; --pine:#13704A; --gold:#E2A714; --ice:#2E8FD0; --berry:#A3214E; --mint:#1FA36B; --orange:#E8731C; --plum:#7B4FD6; --pink:#DB3F86;
+  --treeA:#13704A; --treeB:#1C8A5B; --trunk:#8B5A2B;
+  --ok:#159A5B; --okbg:#DFF6EA; --bad:#DB3A40; --badbg:#FDE6E7;
+  --stick:0 3px 0 rgba(34,25,43,.2);
+  --xmas:"Mountains of Christmas","Fredoka",cursive;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1730; --card:#1A2445; --ink:#F4F1FF; --muted:#AEB6D6; --line:#2D3A66;
+    --red:#FF5A6E; --pine:#3CC48A; --gold:#FFC93C; --ice:#5DB7F2; --berry:#F06292; --mint:#3DD68C; --orange:#FF9A4D; --plum:#A78BFA; --pink:#FF6FAE;
+    --treeA:#1E8A5C; --treeB:#27A56E; --trunk:#A36A35;
+    --ok:#3DD68C; --okbg:#123A29; --bad:#FF6B70; --badbg:#431C25;
+    --stick:0 3px 0 rgba(0,0,0,.5); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1730; --card:#1A2445; --ink:#F4F1FF; --muted:#AEB6D6; --line:#2D3A66;
+  --red:#FF5A6E; --pine:#3CC48A; --gold:#FFC93C; --ice:#5DB7F2; --berry:#F06292; --mint:#3DD68C; --orange:#FF9A4D; --plum:#A78BFA; --pink:#FF6FAE;
+  --treeA:#1E8A5C; --treeB:#27A56E; --trunk:#A36A35;
+  --ok:#3DD68C; --okbg:#123A29; --bad:#FF6B70; --badbg:#431C25;
+  --stick:0 3px 0 rgba(0,0,0,.5); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px;border-radius:8px}
+.mk{font-family:var(--display);font-weight:700;color:#fff;background:var(--red);border-radius:5px;padding:0 4px;margin:0 1px}
+
+/* SNOW */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-20px;color:color-mix(in srgb,var(--ice) 45%,#fff);font-style:normal;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main,header,nav,footer{position:relative;z-index:1}
+
+/* HERO */
+.hero{padding:26px 0 8px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;align-items:center}
+.hero h1{font-family:var(--xmas);font-size:clamp(2.8rem,9vw,5rem);line-height:1;color:var(--red)}
+.hero h1 span{color:var(--pine);display:block}
+.hero p{font-size:1.1rem;color:var(--muted);margin:12px 0 0;max-width:42ch}
+.hero svg{width:100%;max-width:360px;height:auto;margin:0 auto;display:block}
+.orn{cursor:pointer;transition:transform .2s}
+.orn:hover{transform:scale(1.12)}
+.orn text{font-family:var(--display);font-weight:700;pointer-events:none}
+.star{animation:twinkle 2.4s ease-in-out infinite;transform-origin:180px 34px}
+@keyframes twinkle{50%{transform:scale(1.12) rotate(8deg)}}
+.themebtn{position:absolute;top:14px;right:14px;z-index:5}
+@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:280px}}
+
+/* NAV */
+nav.tabs{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-family:var(--display);font-weight:600;font-size:.98rem;cursor:pointer;white-space:nowrap}
+.tab[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:var(--stick)}
+main{padding:24px 0 60px}
+
+/* GENERIC */
+.btn{border:0;cursor:pointer;background:var(--lc,var(--red));color:#fff;font-family:var(--display);font-weight:600;font-size:1.02rem;padding:11px 20px;border-radius:14px;box-shadow:var(--stick);transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.big{font-size:1.15rem;padding:14px 26px}
+.icon{border:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.05rem;display:inline-grid;place-items:center}
+.panel{background:var(--card);border-radius:22px;padding:18px;box-shadow:inset 0 0 0 2px var(--line),var(--stick)}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+p.hint{color:var(--muted);margin:0 0 12px}
+h3.sec{font-size:1.45rem;margin:32px 0 6px;display:flex;gap:10px;align-items:center}
+.lhead{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.bauble{flex:0 0 76px;height:76px;border-radius:50%;background:radial-gradient(circle at 32% 30%,color-mix(in srgb,#fff 45%,var(--tc)),var(--tc) 60%);color:#fff;font-family:var(--display);font-weight:700;font-size:2rem;display:grid;place-items:center;box-shadow:var(--stick);position:relative}
+.bauble::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:10px;margin-left:-8px;background:var(--gold);border-radius:3px}
+.lhead h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+.lhead p{margin:4px 0 0;color:var(--muted);max-width:64ch}
+
+/* CALENDAR */
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;perspective:1200px}
+@media (max-width:720px){.cal{grid-template-columns:repeat(3,1fr);gap:8px}}
+.door{position:relative;aspect-ratio:3/3.4;border:0;padding:0;cursor:pointer;background:transparent;border-radius:16px}
+.door .in{position:absolute;inset:0;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 3px var(--dc);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;gap:2px}
+.door .in .ic{font-size:2rem;line-height:1}
+.door .in b{font-family:var(--display);font-size:clamp(.78rem,2.6vw,1.02rem);line-height:1.15}
+.door .in small{color:var(--muted);font-size:.78rem}
+.door .flap{position:absolute;inset:0;border-radius:16px;background:var(--dc);transform-origin:left center;transition:transform .8s cubic-bezier(.4,1.4,.5,1);display:grid;place-items:center;box-shadow:var(--stick);backface-visibility:hidden;-webkit-backface-visibility:hidden;background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.25) 0 3px,transparent 4px),radial-gradient(circle at 75% 60%,rgba(255,255,255,.2) 0 2px,transparent 3px),radial-gradient(circle at 40% 85%,rgba(255,255,255,.2) 0 2px,transparent 3px)}
+.door .flap span{font-family:var(--xmas);font-size:clamp(2.2rem,8vw,3.4rem);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.door.open .flap{transform:rotateY(-105deg)}
+.door .stars{position:absolute;top:6px;right:8px;font-size:.8rem}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font-family:var(--display);font-weight:600}
+.prog .bar{flex:1;height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--pine));transition:width .6s}
+
+/* TOPIC */
+.tchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tchip{border:0;cursor:pointer;border-radius:999px;padding:5px 11px;font-family:var(--display);font-weight:600;font-size:.88rem;background:var(--card);box-shadow:inset 0 0 0 2px var(--tc)}
+.tchip[aria-current="true"]{background:var(--tc);color:#fff}
+.tchip.done::after{content:" ⭐"}
+.memo{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--tc) 10%,var(--card)) 0 14px,var(--card) 14px 28px);border-radius:18px;padding:14px 16px;box-shadow:inset 0 0 0 2px var(--tc);font-size:1.02rem}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px}
+.rule{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:inset 0 0 0 2px var(--line);border-top:6px solid var(--tc)}
+.rule h4{font-size:1.1rem;margin-bottom:4px}
+.rule p{margin:0 0 8px}
+.rule .ex{background:var(--paper);border-radius:10px;padding:8px 10px;margin:6px 0 0;font-size:.98rem}
+.rule .ex.bad{background:var(--badbg)}
+.rule .ex.bad::before{content:"❌ "}
+.rule .ex.good::before{content:"✅ "}
+.trick{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--gold) 22%,var(--card));border-radius:18px;padding:14px 16px;margin-top:14px}
+.trick .e{font-size:2rem;line-height:1}
+.trick b{font-family:var(--display)}
+
+/* ORNAMENT DROP */
+.dsent{font-size:1.25rem;line-height:2.4;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:inset 0 0 0 2px var(--line);text-align:left}
+.slot{display:inline-flex;min-width:44px;height:44px;vertical-align:middle;border-radius:50%;border:2px dashed var(--muted);margin:0 3px;align-items:center;justify-content:center;background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.slot.filled{border-color:transparent;background:transparent}
+.dnd{position:relative;user-select:none;-webkit-user-select:none}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--pine) 10%,var(--card));min-height:64px;border:2px dashed color-mix(in srgb,var(--pine) 50%,var(--line));margin-top:12px}
+.pool.sticky{position:sticky;top:calc(var(--navh,62px) + 6px);z-index:12;box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}
+.pool:empty::after{content:"All hung up! ✨";color:var(--muted);font-family:var(--display);padding:8px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:8px 12px;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:var(--stick);touch-action:none;max-width:100%;line-height:1.35;color:var(--ink)}
+.chip.orb{width:46px;height:46px;border-radius:50%;padding:0;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.45rem;border:0;color:#fff;background:radial-gradient(circle at 32% 30%,color-mix(in srgb,#fff 45%,var(--oc,var(--red))),var(--oc,var(--red)) 62%)}
+.chip.orb.wide{width:auto;min-width:46px;padding:0 10px;border-radius:23px;font-size:1.2rem}
+.slot .chip.orb{width:40px;height:40px;font-size:1.25rem}
+.slot .chip.orb.wide{width:auto;height:40px}
+.chip.lbl{font-family:var(--display);font-weight:600;border-radius:999px}
+.chip:active{cursor:grabbing}
+.chip.dragging{opacity:.35}
+.chip .x{display:none;border:0;background:var(--ink);color:var(--paper);width:20px;height:20px;border-radius:50%;font-size:.65rem;cursor:pointer;flex:0 0 20px;padding:0}
+.drop .chip .x{display:inline-grid;place-items:center}
+.drop .chip.orb .x{position:absolute;top:-8px;right:-8px}
+.locked .chip .x{display:none!important}
+.locked .chip{cursor:default}
+.chip.ghost{position:fixed;z-index:1000;pointer-events:none;opacity:.95;transform:rotate(-3deg) scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.chip.right{outline:3px solid var(--ok);outline-offset:2px}
+.chip.wrong{outline:3px solid var(--bad);outline-offset:2px}
+.chip.lbl.right,.chip.long.right{background:var(--okbg);outline:0;border-color:var(--ok)}
+.chip.lbl.wrong,.chip.long.wrong{background:var(--badbg);outline:0;border-color:var(--bad)}
+.pop{animation:pop .28s ease-out}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+.drop.hi{outline:3px solid var(--gold);outline-offset:2px;background:color-mix(in srgb,var(--gold) 30%,var(--card))!important}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.bin{border-radius:22px;padding:12px;min-height:180px;background:var(--card);box-shadow:inset 0 0 0 3px var(--bc,var(--line))}
+.binlabel{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:2px 4px 10px;color:var(--bc)}
+.binbody{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.fixlist{margin:12px 0 0;padding-left:20px}
+.fixlist li{margin-bottom:6px}
+.mrow{display:grid;grid-template-columns:minmax(140px,190px) 1fr;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:8px;box-shadow:inset 0 0 0 2px var(--line);margin-top:8px}
+.mrow .drop{min-height:48px;border-radius:999px;border:2px dashed var(--muted);display:flex;align-items:center;justify-content:center;padding:3px}
+.mrow .drop.filled{border-color:transparent}
+@media (max-width:600px){.mrow{grid-template-columns:1fr}}
+.fix{display:block;font-size:.88rem;color:var(--ok);font-weight:700;margin-top:4px}
+
+/* COMMA ELF */
+.gsent{font-size:1.25rem;line-height:2.3;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:inset 0 0 0 2px var(--line)}
+.gap{border:0;background:transparent;cursor:pointer;width:22px;height:34px;vertical-align:middle;border-radius:8px;padding:0;margin:0 1px;position:relative;font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--red);line-height:1}
+.gap::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:2px;margin-left:-1px;background:color-mix(in srgb,var(--muted) 45%,transparent);border-radius:2px}
+.gap:hover::before{background:var(--gold);width:4px;margin-left:-2px}
+.gap.on::before{display:none}
+.gap.ok{background:var(--okbg)}
+.gap.no{background:var(--badbg)}
+.gap.miss{background:var(--okbg);color:var(--ok)}
+
+/* MC */
+.q{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:14px;box-shadow:inset 0 0 0 2px var(--line)}
+.q .qt{font-weight:700;margin:0 0 10px;font-size:1.05rem}
+.q .qt .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--display);margin-right:8px;font-size:.9rem}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+.opts.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{text-align:left;border:0;cursor:pointer;background:var(--paper);border-radius:14px;padding:10px 14px;box-shadow:inset 0 0 0 2px var(--line);transition:transform .1s;line-height:1.5}
+.opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--red)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);box-shadow:inset 0 0 0 3px var(--ok)}
+.opt.wrong{background:var(--badbg);box-shadow:inset 0 0 0 3px var(--bad)}
+.opt.missed{box-shadow:inset 0 0 0 3px var(--ok)}
+.opt.big{font-family:var(--display);font-weight:700;font-size:1.4rem;text-align:center}
+.why{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:.95rem}
+.why.good{background:var(--okbg)}.why.bad{background:var(--badbg)}
+.pfoot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pfoot .msg{font-family:var(--display);font-weight:600;font-size:1.15rem}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.now{background:var(--ink)}
+
+/* BUGS + PROOF */
+.bugsent{font-size:1.15rem;line-height:2.1;margin:8px 0;background:var(--paper);border-radius:14px;padding:10px 14px}
+.seg,.tok{border:0;background:transparent;cursor:pointer;padding:2px 3px;border-radius:8px;font:inherit;color:inherit;display:inline}
+.seg:hover:not(:disabled),.tok:hover:not(:disabled){background:color-mix(in srgb,var(--gold) 35%,transparent)}
+.seg.caught{background:var(--badbg);color:var(--bad);text-decoration:line-through}
+.seg.nope{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.letter{background:var(--card);border-radius:6px 6px 22px 22px;padding:22px 22px 26px;box-shadow:inset 0 0 0 2px var(--line),var(--stick);font-size:1.12rem;line-height:2.1;border-top:10px solid var(--red);background-image:repeating-linear-gradient(transparent 0 37px,color-mix(in srgb,var(--ice) 18%,transparent) 37px 38px)}
+.tok.flag{background:var(--badbg);box-shadow:inset 0 -3px 0 var(--bad)}
+.tok.hit{background:var(--okbg);box-shadow:inset 0 -3px 0 var(--ok)}
+.tok.miss{background:color-mix(in srgb,var(--gold) 35%,transparent);box-shadow:inset 0 -3px 0 var(--gold)}
+.tok.false{text-decoration:line-through;opacity:.7}
+.tok sup{font-family:var(--display);font-weight:700;color:var(--ok);font-size:.75em;margin-left:2px}
+
+/* RACE */
+.race{max-width:660px;margin:0 auto;text-align:center}
+.sky{position:relative;height:70px;border-radius:16px;background:linear-gradient(#0E1A40,#24366e);overflow:hidden;margin-bottom:10px}
+.sky .sl{position:absolute;top:16px;left:0;font-size:2rem;transition:left .4s;transform:scaleX(-1)}
+.sky .home{position:absolute;right:10px;top:14px;font-size:2rem}
+.sky::before{content:"✦  ·  ✧   ·    ✦  ·   ✧  ·  ✦   ·  ✧";position:absolute;inset:4px 10px;color:#fff;opacity:.5;letter-spacing:6px;font-size:.8rem}
+.timer{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}
+.timer i{display:block;height:100%;background:var(--red);width:100%;transition:width .25s linear}
+.bstats{display:flex;justify-content:space-between;font-family:var(--display);font-weight:700;font-size:1.2rem}
+.bq{font-size:1.2rem;font-weight:700;margin:14px 0 12px;min-height:3em}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flash-ok{animation:fok .35s}.flash-no{animation:fno .35s}
+@keyframes fok{0%{box-shadow:inset 0 0 0 6px var(--ok)}}
+@keyframes fno{0%{box-shadow:inset 0 0 0 6px var(--bad)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* QUIZ */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.qtrack{display:flex;gap:6px;flex-wrap:wrap}
+.qtrack span{width:26px;height:10px;border-radius:9px;background:var(--line)}
+.qtrack span.now{background:var(--ink)}.qtrack span.good{background:var(--ok)}.qtrack span.meh{background:var(--gold)}.qtrack span.low{background:var(--bad)}
+.total{font-family:var(--display);font-weight:700;font-size:1.2rem}
+.phead{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--red),var(--berry));color:#fff;border-radius:22px;padding:16px 18px;margin-bottom:16px}
+.phead .pemo{font-size:2.4rem}.phead h3{font-size:1.35rem}.phead p{margin:2px 0 0;opacity:.9}
+.results{text-align:center;padding:10px 0}
+.results .pct{font-family:var(--xmas);font-size:clamp(4rem,15vw,7rem);line-height:1;color:var(--red)}
+.results .stars{font-size:2.4rem;margin:6px 0}
+.breakdown{display:grid;gap:6px;max-width:560px;margin:22px auto;text-align:left}
+.breakdown div{display:flex;justify-content:space-between;gap:10px;background:var(--card);padding:8px 14px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--line)}
+
+/* CHEAT */
+.cheat{width:100%;border-collapse:separate;border-spacing:0 8px}
+.cheat td{background:var(--card);padding:10px 12px;vertical-align:top;box-shadow:inset 0 2px 0 var(--line),inset 0 -2px 0 var(--line)}
+.cheat td:first-child{border-radius:14px 0 0 14px;font-family:var(--display);font-weight:700;font-size:1.6rem;text-align:center;color:#fff;background:var(--tc);box-shadow:none;width:70px}
+.cheat td:last-child{border-radius:0 14px 14px 0;box-shadow:inset -2px 0 0 var(--line),inset 0 2px 0 var(--line),inset 0 -2px 0 var(--line)}
+.cheat b{font-family:var(--display)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
+footer{color:var(--muted);text-align:center;font-size:.9rem;padding:20px 0 40px}
+@media print{.snow,.hero,nav,footer,.noprint{display:none!important}body{background:#fff;color:#000;font-size:12px}main{padding:0}.cheat td{padding:5px 8px}}
+@media (max-width:720px){body{font-size:16px}.dsent,.gsent{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.snow{display:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<header class="hero">
+  <button class="icon themebtn" id="themeBtn" aria-label="Switch light or dark">🌓</button>
+  <div class="wrap">
+    <div>
+      <h1>The Punctuation <span>Workshop</span></h1>
+      <p>Santa's Nice List is full of sentences, and every single one must be punctuated perfectly before Monday. Head Elf Adiaha and her crew need your help! 🎅</p>
+    </div>
+    <svg viewBox="0 0 360 330" id="treeSvg" role="img" aria-label="A Christmas tree with punctuation-mark ornaments. Tap an ornament to open its workshop.">
+      <rect x="166" y="270" width="28" height="40" rx="4" fill="var(--trunk)"/>
+      <polygon points="180,40 70,170 290,170" fill="var(--treeA)"/>
+      <polygon points="180,90 50,225 310,225" fill="var(--treeB)"/>
+      <polygon points="180,140 30,280 330,280" fill="var(--treeA)"/>
+      <path d="M110 150 Q180 175 250 150 M90 205 Q180 235 270 205 M70 258 Q180 290 290 258" stroke="var(--gold)" stroke-width="4" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <g class="star"><polygon points="180,8 189,30 213,31 194,45 201,68 180,54 159,68 166,45 147,31 171,30" fill="var(--gold)"/></g>
+      <g id="ornaments"></g>
+    </svg>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap">
+  <section id="view-home"></section>
+  <section id="view-topic" hidden></section>
+  <section id="view-nice" hidden></section>
+  <section id="view-race" hidden></section>
+  <section id="view-cheat" hidden></section>
+  <section id="view-quiz" hidden></section>
+</main>
+<footer>Made for Adiaha and her class at the North Pole branch of SKI. Merry Christmas and good luck on Monday! 🎄</footer>
+<canvas id="confetti"></canvas>
+
+<script>
+/* ============================ TOPICS ============================ */
+const T=[
+ {id:"end",n:"Ending Punctuation",mk:". ? !",c:"var(--red)",ic:"🔔",elf:"Zamari",room:"Bell Tower",
+  memo:"Elf Zamari rings the bell at the end of every sentence. But which bell? A calm <b>period</b>, a curious <b>question mark</b>, or an excited <b>exclamation point</b>?",
+  rules:[
+   ["Period .","Ends a statement or a polite request.",["good","Adiaha hung the star on top of the tree<span class=mk>.</span>"],["good","Please pass the sorrel<span class=mk>.</span>"]],
+   ["Question mark ?","Ends a direct question: someone is actually asking.",["good","Did Zamari wrap the presents<span class=mk>?</span>"]],
+   ["Exclamation point !","Shows strong feeling, surprise, or a warning. One is enough!",["good","Watch out for the falling ornament<span class=mk>!</span>"],["bad","It's Christmas!!!"]],
+   ["The sneaky one: indirect questions","When you REPORT a question instead of asking it, end with a period.",["good","Leila asked if the cake was ready<span class=mk>.</span>"],["bad","Leila asked if the cake was ready?"]]],
+  trick:"<b>Telling → period. Asking → question mark. Shouting with feeling → exclamation point.</b> If the sentence just <i>tells you</i> someone asked something, it's still a period!",
+  drop:{deco:[".","?","!"],items:["Do you think it will ever snow in St. Kitts[?]","Jordan wondered whether Santa uses a GPS[.]","Wow, that is the biggest present I have ever seen[!]","Please put the cookies on the blue plate[.]","Who ate all the black cake[?]","Andre asked who ate all the black cake[.]"]},
+  nn:[["Coryn asked where the wrapping paper was.",1],["Are you coming to the Christmas concert?",1],["Merry Christmas, everyone!",1],["Vihan asked if we were going caroling?",0,"Vihan asked if we were going caroling. (It's a reported question, so it gets a period.)"],["Where is the tape.",0,"Where is the tape? (It's a direct question.)"],["I can't believe it's Christmas!!!",0,"I can't believe it's Christmas! (One exclamation point is enough.)"]],
+  mc:[["Which sentence is correct?",["Shiloh asked if the tree was real.","Shiloh asked if the tree was real?","Shiloh asked, if the tree was real?"],"It's a reported (indirect) question, so it ends with a period."],["Which mark best ends this? “Ouch, the oven is hot__”",["!","?",":"],"Strong feeling or a warning gets an exclamation point."],["Which is a direct question?",["Will you help me hang the lights?","I wonder if you will help me hang the lights.","Deacon asked me to help hang the lights."],"Only the first one is actually asking someone something."],["Which uses ending punctuation correctly?",["What a beautiful tree!","What a beautiful tree?","What a beautiful tree,"],"“What a…!” is an exclamation, not a question."]]},
+ {id:"comma",n:"Commas",mk:",",c:"var(--pine)",ic:"🎀",elf:"Leila",room:"Ribbon Room",
+  memo:"Elf Leila ties tiny comma bows wherever a sentence needs a little pause. Too few and the sentence gets tangled. Too many and it falls apart!",
+  rules:[
+   ["Lists of three or more","Put a comma after each item. The comma before “and” (the serial comma) is always safe to use.",["good","We packed candy canes<span class=mk>,</span> ribbons<span class=mk>,</span> and tags."]],
+   ["Joining two sentences: comma + FANBOYS","When <b>f</b>or, <b>a</b>nd, <b>n</b>or, <b>b</b>ut, <b>o</b>r, <b>y</b>et, or <b>s</b>o joins two complete sentences, put a comma before it.",["good","Miquea baked the cake<span class=mk>,</span> and Aeva iced it."]],
+   ["After introductions","Use a comma after an opening word, phrase, or “when/if/after” clause.",["good","Yes<span class=mk>,</span> the lights are on."],["good","After the concert<span class=mk>,</span> we drank sorrel."]],
+   ["Talking TO someone (direct address)","Put commas around the name of the person you're speaking to.",["good","Luke<span class=mk>,</span> please pass the ham."],["good","Merry Christmas<span class=mk>,</span> Jessie!"]],
+   ["Extra information in the middle","Wrap extra details in a pair of commas, like a present.",["good","Mrs. Claus<span class=mk>,</span> the best baker at the North Pole<span class=mk>,</span> made gingerbread."]],
+   ["Dates and places","Between the day and year, and between city and country.",["good","December 25<span class=mk>,</span> 2026"],["good","Basseterre<span class=mk>,</span> St. Kitts"]],
+   ["The comma splice: NAUGHTY!","Never glue two full sentences together with just a comma.",["bad","Deacon opened his gift, it was a bike."],["good","Deacon opened his gift<span class=mk>,</span> and it was a bike."]]],
+  trick:"<b>A comma is a tiny breath, not a full stop.</b> Two complete sentences need more than a comma: add a FANBOYS word, use a period, or use a semicolon.",
+  gaps:["Adiaha^ can you help me wrap this gift?","After the parade^ we ate ham^ rice^ and black cake.","Markisio played the drums^ and Jessie sang the carol.","On December 24^ 2026^ the elves finally rested.","Mrs. Claus^ the best baker at the North Pole^ made gingerbread.","Yes^ the tree is real.","Luke wanted to go caroling^ but it started to rain.","We visited Basseterre^ St. Kitts^ for the Christmas parade."],
+  nn:[["Leila, Aeva, and Coryn decorated the classroom door.",1],["If it rains, the parade will be moved.",1],["Anna wanted cookies, so she baked some.",1],["Deacon opened his present, it was a new bike.",0,"Deacon opened his present, and it was a new bike. (Comma splice! Add a FANBOYS word.)"],["Jordan, ran to the tree.",0,"Jordan ran to the tree. (Don't split the subject from its verb.)"],["We need, ribbon, tape and scissors.",0,"We need ribbon, tape, and scissors. (No comma before the list starts.)"]],
+  mc:[["Which sentence has a comma splice?",["The lights twinkled, the music played.","The lights twinkled, and the music played.","The lights twinkled; the music played."],"Two complete sentences joined by only a comma is a comma splice."],["Where does the comma go? “Before dinner we sang carols.”",["after “dinner”","after “we”","after “sang”"],"The comma goes after the introductory phrase “Before dinner.”"],["Which is correct?",["Thank you, Zamari, for the card.","Thank you Zamari for the card.","Thank you, Zamari for the card."],"Zamari is being spoken to, so the name gets a comma on each side."],["Which date is punctuated correctly?",["Christmas is on Friday, December 25, 2026.","Christmas is on Friday December 25 2026.","Christmas is on Friday, December, 25 2026."],"Commas after the weekday and between the day and the year."]]},
+ {id:"quote",n:"Quotation Marks",mk:"“ ”",c:"var(--ice)",ic:"🎤",elf:"Coryn",room:"Carol Studio",
+  memo:"Elf Coryn records everything the elves say. Quotation marks are her microphone: they wrap the EXACT words someone spoke.",
+  rules:[
+   ["Exact words only","Use quotation marks for someone's exact words, not for a report of what they said.",["good","Amar'J said<span class=mk>, “</span>I love Christmas lights<span class=mk>.”</span>"],["good","Amar'J said that he loves Christmas lights. (no quotes)"]],
+   ["Start with a capital","A quoted sentence starts with a capital letter.",["good","Vihan shouted, “<span class=mk>S</span>now is falling!”"]],
+   ["Commas and periods go INSIDE","They always go before the closing quotation mark.",["good","“Let's bake cookies<span class=mk>,”</span> said Anna."],["bad","“Let's bake cookies”, said Anna."]],
+   ["Question marks and exclamation points","Put them inside if they belong to the quote. Then no comma is needed.",["good","Shiloh asked, “Is Santa real<span class=mk>?”</span>"]],
+   ["Split quotes","If a sentence is interrupted, the second part continues in lowercase.",["good","“If we hurry<span class=mk>,”</span> said Luke<span class=mk>, “</span>we'll catch the parade.”"]],
+   ["Titles of short works","Songs, poems, short stories, articles, and chapters go in quotation marks. Books and movies go in <i>italics</i>.",["good","Our class sang <span class=mk>“</span>Silent Night<span class=mk>”</span> at the concert."]]],
+  trick:"<b>Periods and commas always sleep INSIDE the quotation marks</b>, all tucked into bed on Christmas Eve.",
+  drop:{deco:[",",".","“","”","?","!"],items:["Zamari said[,] [“]Let's open the presents now[.][”]","[“]Is it time to eat[?][”] asked Coryn.","“If we hurry[,]” said Luke[,] “we'll catch the parade[.]”","Our class sang [“]Silent Night[”] at the concert.","Jessie shouted[,] [“]Merry Christmas[!][”]"]},
+  nn:[["Andre asked, “Where is the tape?”",1],["“I love sorrel,” said Kosisochukuw.",1],["Leila said that she wants a puppy for Christmas.",1],["“I love sorrel”, said Kosisochukuw.",0,"“I love sorrel,” said Kosisochukuw. (The comma goes inside.)"],["Leila said that “she wants a puppy for Christmas.”",0,"Leila said that she wants a puppy for Christmas. (Not her exact words, so no quotation marks.)"],["Deacon said “the tree is falling!”",0,"Deacon said, “The tree is falling!” (Add a comma and a capital letter.)"]],
+  mc:[["Which is correct?",["“We need more tinsel,” said Adiaha.","“We need more tinsel”, said Adiaha.","“We need more tinsel” said Adiaha."],"The comma goes inside the closing quotation mark."],["Which writes the poem's title correctly?",["We read the poem “A Visit from St. Nicholas.”","We read the poem A Visit from “St. Nicholas.”","We read the poem “A Visit from St. Nicholas”."],"Poems go in quotation marks, and the period goes inside."],["Which sentence does NOT need quotation marks?",["Jordan said that he finished his card.","Jordan said, I finished my card.","I finished my card, Jordan said."],"“Said that” reports the words instead of quoting them."],["Which split quote is correct?",["“After lunch,” said Miquea, “we can build a gingerbread house.”","“After lunch,” said Miquea, “We can build a gingerbread house.”","“After lunch” said Miquea “we can build a gingerbread house.”"],"The second part continues the same sentence, so it starts in lowercase."]]},
+ {id:"hyphen",n:"Hyphens",mk:"-",c:"var(--orange)",ic:"🍬",elf:"Andre",room:"Candy Cane Factory",
+  memo:"Elf Andre makes tiny candy-cane hooks called hyphens. They HOOK words together so they work as one idea.",
+  rules:[
+   ["Describing words before a noun","When two words team up to describe a noun that comes after them, hook them together.",["good","a well<span class=mk>-</span>known carol"],["good","a five<span class=mk>-</span>year<span class=mk>-</span>old elf"],["good","a last<span class=mk>-</span>minute gift"]],
+   ["Numbers 21 to 99","Use a hyphen when you write these numbers as words.",["good","twenty<span class=mk>-</span>five candy canes"],["bad","twenty five candy canes"]],
+   ["Fractions in words","",["good","two<span class=mk>-</span>thirds of the cake"]],
+   ["Some prefixes","self-, ex-, all-, great-, and any prefix before a capital letter.",["good","self<span class=mk>-</span>control, great<span class=mk>-</span>grandmother, mid<span class=mk>-</span>December"]],
+   ["Short, with NO spaces","A hyphen is the shortest line and touches the words on both sides.",["bad","forty - five"],["good","forty<span class=mk>-</span>five"]]],
+  trick:"<b>A hyphen is a tiny candy-cane hook</b> that joins words into ONE idea. Short line, no spaces.",
+  drop:{deco:["-","—",","],items:["Aeva baked twenty[-]four gingerbread men.","Coryn's great[-]grandmother taught her to make black cake.","It was a last[-]minute present.","Two[-]thirds of the class went caroling.","Jordan is a well[-]known singer at our school.","We sang carols in mid[-]December."]},
+  nn:[["We waited in a two-hour line to see Santa.",1],["Kosisochukuw has thirty-two ornaments.",1],["The elf was very self-confident.",1],["Thirty two elves worked all night.",0,"Thirty-two elves worked all night."],["We need forty - five cups.",0,"We need forty-five cups. (No spaces around a hyphen.)"],["My baby cousin is two-years-old.",0,"My baby cousin is two years old. (No hyphens when it comes after the noun.)"]],
+  mc:[["Which is correct?",["a three-foot-tall snowman","a three foot tall snowman","a three-foot tall-snowman"],"The three words team up to describe the snowman, so hook them all together."],["How do you write 47 in words?",["forty-seven","forty seven","fortyseven"],"Numbers from 21 to 99 get a hyphen."],["Which is correct?",["my great-aunt","my great aunt","my greataunt"],"“Great-” family words take a hyphen."],["Does a hyphen have spaces around it?",["No: it touches both words","Yes: one space on each side"],"Hyphens join words tightly, with no spaces."]]},
+ {id:"dash",n:"Dashes",mk:"— –",c:"var(--berry)",ic:"🛷",elf:"Jordan",room:"Sleigh Garage",
+  memo:"Elf Jordan drives the sleigh. A dash is a long, dramatic swoosh that makes the reader pause and pay attention!",
+  rules:[
+   ["Em dash —: a sudden break","Use the long dash for a sudden change or interruption.",["good","I was about to open my gift<span class=mk>—</span>then the lights went out!"]],
+   ["Em dash —: drama at the end","It points to something important.",["good","Andre wanted only one thing for Christmas<span class=mk>—</span>a drum set."]],
+   ["Em dashes in pairs: extra info","Like commas, but louder.",["good","My cousins<span class=mk>—</span>all seven of them<span class=mk>—</span>came for dinner."]],
+   ["Interrupted speech","",["good","“But I wasn't<span class=mk>—</span>” Luke began."]],
+   ["En dash –: ranges","The medium dash means “to” or “through” for numbers, dates, and times.",["good","December 1<span class=mk>–</span>24"],["good","pages 12<span class=mk>–</span>15"],["good","6:00<span class=mk>–</span>8:00 p.m."]],
+   ["Hyphen vs. dash","Hyphen (-) is short and JOINS words. Dashes (– —) are longer and SEPARATE ideas.",["good","a gift<span class=mk>-</span>wrapped box vs. the box<span class=mk>—</span>finally!"]]],
+  trick:"<b>Three lengths: hyphen - (hooks words), en dash – (number ranges), em dash — (big dramatic pause).</b> Typing two hyphens (--) usually makes an em dash.",
+  drop:{deco:["—","–","-",","],items:["The lights went out[—]and then we heard sleigh bells!","Read pages 45[–]52 before the holiday.","Miquea's present[—]a shiny red bike[—]was too big to wrap.","The party is from 6:00[–]9:00 p.m.","Vihan had just one wish[—]snow!","My great[-]uncle plays Santa every year."]},
+  nn:[["We finally finished decorating the tree—hooray!",1],["The holiday break runs from December 18–January 4.",1],["Shiloh's gift—a giant teddy bear—sat by the door.",1],["The concert is from 6:00—8:00.",0,"The concert is from 6:00–8:00. (Ranges use the en dash.)"],["My cousins - all seven of them - came.",0,"My cousins—all seven of them—came. (Use em dashes, not spaced hyphens.)"],["Shiloh's gift—a giant teddy bear, sat by the door.",0,"Shiloh's gift—a giant teddy bear—sat by the door. (Dashes in the middle come in pairs.)"]],
+  mc:[["Which mark shows a range, like pages 3__9?",["en dash (–)","em dash (—)","comma (,)"],"En dashes mean “through.”"],["Which uses a dash correctly?",["I know who ate the cookies—Santa!","I—know who ate the cookies Santa!","I know who—ate the cookies Santa!"],"The dash builds up to the dramatic reveal."],["“A gift-wrapped box”: hyphen or dash?",["hyphen: it joins two words into one describing word","dash: it separates two ideas"],"Joining words is the hyphen's job."],["Dashes in the middle of a sentence come in…",["pairs, like commas","threes","ones only"],"One dash opens the extra information and one closes it."]]},
+ {id:"semi",n:"Semicolons",mk:";",c:"var(--mint)",ic:"⛄",elf:"Aeva",room:"Snowman Lab",
+  memo:"Elf Aeva builds snowmen. A semicolon is like the stick holding two snowballs together: each snowball (sentence) must be complete on its own!",
+  rules:[
+   ["Join two related sentences","Use a semicolon instead of a comma + FANBOYS when the ideas are closely connected.",["good","Deacon loves Christmas<span class=mk>;</span> he starts decorating in November."]],
+   ["Before transition words","Before however, therefore, besides, or then when they join two sentences. Put a comma after the word.",["good","It rained all day<span class=mk>;</span> however<span class=mk>,</span> the parade still happened."]],
+   ["Lists that already have commas","Semicolons separate the big items so the reader doesn't get lost.",["good","We visited Basseterre, St. Kitts<span class=mk>;</span> Charlestown, Nevis<span class=mk>;</span> and Castries, St. Lucia."]],
+   ["The test","Cover each side. Could it be a sentence on its own? If not, NO semicolon.",["bad","Because it rained; we stayed inside."]]],
+  trick:"<b>A semicolon is a period sitting on top of a comma:</b> stronger than a comma, softer than a period. Both sides must stand on their own, like two snowmen.",
+  drop:{deco:[";",",",":"],items:["The cookies are ready[;] the milk is cold.","Coryn finished her card[;] however[,] she forgot to sign it.","Andre woke up at 4:00 a.m.[;] it was Christmas morning!","We sent cards to Anna in Basseterre, St. Kitts[;] Leila in Charlestown, Nevis[;] and Luke in Miami, Florida."]},
+  nn:[["Snow is rare here; we make paper snowflakes instead.",1],["The tree was huge; therefore, we needed a ladder.",1],["Markisio plays the trumpet; Jessie plays the steel pan.",1],["Because the store was closed; we made our own gifts.",0,"Because the store was closed, we made our own gifts. (The first part can't stand alone.)"],["Aeva bought; tape, ribbon, and bows.",0,"Aeva bought tape, ribbon, and bows."],["The cake was in the oven; and the ham was on the table.",0,"The cake was in the oven, and the ham was on the table. (Use a comma before “and,” not a semicolon.)"]],
+  mc:[["Which uses a semicolon correctly?",["I wrapped the gift; Vihan added the bow.","I wrapped; the gift Vihan added the bow.","Although I wrapped the gift; Vihan added the bow."],"Both sides are complete sentences."],["What comes after “however” in “…; however__ we still had fun”?",["a comma","a semicolon","nothing"],"; however, ← comma after the transition word."],["A semicolon can join…",["two complete sentences","a sentence and a fragment","a name and a verb"],"Each side must be a complete sentence."],["Which list needs semicolons?",["Dallas, Texas; Basseterre, St. Kitts; and Paris, France","red, green, and gold","ham, rice, and sorrel"],"The items already have commas inside them."]]},
+ {id:"colon",n:"Colons",mk:":",c:"var(--plum)",ic:"📜",elf:"Vihan",room:"List Office",
+  memo:"Elf Vihan keeps Santa's lists. A colon is his drumroll: it says “Here it comes!” But first he needs a complete sentence.",
+  rules:[
+   ["Introduce a list","Only after a complete sentence.",["good","Santa needs three things<span class=mk>:</span> reindeer, a sleigh, and cookies."]],
+   ["NOT after verbs like “are” or “include”","If the sentence isn't finished before the colon, don't use one.",["bad","My favorite foods are: ham and cake."],["good","My favorite foods are ham and cake."]],
+   ["Introduce an explanation or a big reveal","",["good","Adiaha knew the secret<span class=mk>:</span> the present was under her bed."]],
+   ["Time and ratios","",["good","7<span class=mk>:</span>30 p.m."],["good","a 2<span class=mk>:</span>1 win"]],
+   ["Business letters and subtitles","",["good","Dear Mrs. Claus<span class=mk>:</span>"],["good","Snow Days<span class=mk>:</span> A Winter Story"]]],
+  trick:"<b>A colon is a drumroll 🥁.</b> Read the part before it out loud: if it sounds like a finished sentence, the colon can introduce what's coming. If it doesn't, no colon!",
+  drop:{deco:[":",";",","],items:["The elves packed three things[:] toys, candy, and books.","The concert starts at 6[:]30 p.m.","Jessie learned one lesson[:] never leave cookies near the dog.","Kosisochukuw had a big decision to make[:] chocolate or vanilla?"]},
+  nn:[["Bring the following: wrapping paper, tape, and scissors.",1],["We wake up at 6:00 on Christmas morning.",1],["There is only one rule in Santa's workshop: be kind.",1],["For Christmas I want: a bike, a book, and a puppy.",0,"For Christmas I want a bike, a book, and a puppy. (“I want” isn't a complete thought yet.)"],["The gifts include: books, games, and toys.",0,"The gifts include books, games, and toys. (No colon after “include.”)"],["Miquea had: three candy canes.",0,"Miquea had three candy canes."]],
+  mc:[["Which uses a colon correctly?",["We need two things: lights and tinsel.","We need: lights and tinsel.","We need two: things lights and tinsel."],"A complete sentence comes before the colon."],["What must come BEFORE a colon (except in times)?",["a complete sentence","a comma","a question"],"The colon introduces something after a complete thought."],["How do you write half past seven?",["7:30","7;30","7,30"],"Times use a colon."],["“Andre had one fear __ reindeer.” Which mark?",["colon (:)","semicolon (;)"],"“reindeer” isn't a complete sentence, so it's a colon."]]},
+ {id:"ellip",n:"Ellipses",mk:"…",c:"var(--gold)",ic:"🔎",elf:"Miquea",room:"Mystery Room",
+  memo:"Elf Miquea loves mysteries. An ellipsis (three dots) means something is missing, or someone is pausing… dramatically.",
+  rules:[
+   ["Words left out of a quote","Use it when you cut words out of something you're quoting.",["good","Original: “Santa, who lives at the North Pole, delivers gifts.”"],["good","Shortened: “Santa <span class=mk>…</span> delivers gifts.”"]],
+   ["A pause or hesitation","Shows someone thinking, unsure, or trailing off.",["good","“Well <span class=mk>…</span> I guess I could share my cookies.”"]],
+   ["Suspense!","",["good","And under the tree was <span class=mk>…</span> a puppy!"]],
+   ["Exactly three dots","Not two, not ten. Don't use it in place of commas.",["bad","I wonder what's inside.."],["bad","We bought ham… rice… and cake."]]],
+  trick:"<b>Three dots, like three footprints in the snow</b>: someone walked away and left something out.",
+  drop:{deco:["…",".","—",","],items:["Um[…] I think I broke the ornament.","And the winner of the costume contest is[…] Adiaha!","Shortened quote: “Santa[…] delivers gifts.”","I was going to tell you[…] but I forgot."]},
+  nn:[["Well … maybe just one more cookie.",1],["The winner of the costume contest is … Luke!",1],["“Santa … delivers gifts,” the article said.",1],["I wonder what's inside..",0,"I wonder what's inside … (An ellipsis has exactly three dots.)"],["Let's go……….now!",0,"Let's go … now! (Exactly three dots.)"],["We bought ham… rice… and cake.",0,"We bought ham, rice, and cake. (Lists use commas, not ellipses.)"]],
+  mc:[["How many dots are in an ellipsis?",["three","two","as many as you like"],"Always three."],["Which shows hesitation?",["“Um … I'm not sure,” said Deacon.","“Um, I'm not sure!” said Deacon.","“Um; I'm not sure,” said Deacon."],"The ellipsis shows Deacon pausing to think."],["Why would a writer put an ellipsis in a quotation?",["to show that words were left out","to show a list","to end a question"],"It marks the gap where words were removed."],["Which uses an ellipsis correctly?",["And the gift was … a pair of socks.","And the gift was.. a pair of socks.","And the gift was …… a pair of socks."],"Exactly three dots."]]},
+ {id:"apos",n:"Apostrophes",mk:"’",c:"var(--pink)",ic:"🧦",elf:"Markisio",room:"Stocking Shop",
+  memo:"Elf Markisio hangs everyone's stockings. Apostrophes have two jobs: show who something <b>belongs to</b>, and show where letters are <b>missing</b>.",
+  rules:[
+   ["Contractions","The apostrophe takes the place of missing letters.",["good","can<span class=mk>’</span>t (cannot), we<span class=mk>’</span>re (we are), it<span class=mk>’</span>s (it is), let<span class=mk>’</span>s (let us)"]],
+   ["One owner: add ’s","",["good","the elf<span class=mk>’s</span> hat, Adiaha<span class=mk>’s</span> stocking"]],
+   ["Plural owners ending in s: add just ’","",["good","the students<span class=mk>’</span> cards (many students)"],["good","the girls<span class=mk>’</span> choir"]],
+   ["Plurals NOT ending in s: add ’s","",["good","the children<span class=mk>’s</span> party, the women<span class=mk>’s</span> choir"]],
+   ["Plain plurals: NO apostrophe","More than one, but not owning anything.",["bad","We sold candy cane’s."],["good","We sold candy canes."]],
+   ["its vs. it’s","its = belongs to it. it’s = it is. Same for your/you’re and their/they’re.",["good","The tree lost its needles. It<span class=mk>’</span>s snowing!"]]],
+  trick:"<b>The “it is” test:</b> try saying “it is.” If it works, write it’s. If not, write its. Words like its, yours, hers, ours, and theirs NEVER get apostrophes.",
+  drop:{deco:["’s","’","s","s’"],items:["The elf[’s] hat was green.","All the elves[’] hats were green.","The children[’s] party starts at noon.","We can[’]t find the tape anywhere.","The puppy wagged it[s] tail.","Coryn[’s] gingerbread house won first prize."]},
+  nn:[["The puppy chased its tail.",1],["It’s the best Christmas ever!",1],["The students’ cards covered the whole wall.",1],["We sold candy cane’s at the fair.",0,"We sold candy canes at the fair. (Plain plural: no apostrophe.)"],["The tree dropped it’s needles.",0,"The tree dropped its needles. (It is needles? No! So: its.)"],["Their going to the parade.",0,"They’re going to the parade. (They are going.)"]],
+  mc:[["Which is correct?",["The children’s choir sang carols.","The childrens’ choir sang carols.","The childrens choir sang carols."],"Children is already plural and doesn't end in s, so add ’s."],["“__ snowing at the North Pole!”",["It’s","Its"],"It is snowing → It’s."],["Show that the gifts belong to three boys:",["the boys’ gifts","the boy’s gifts","the boys gift’s"],"Plural owners ending in s: add just the apostrophe."],["Which word is a contraction?",["won’t","Zamari’s","elves’"],"Won’t = will not. The others show ownership."]]}
+];
+const TMAP=Object.fromEntries(T.map(t=>[t.id,t]));
+const BUGS=[
+ {seg:["Adiaha opened her present, ","it was a new keyboard."],bad:0,fix:["Adiaha opened her present; ","Adiaha opened her present ","Adiaha, opened her present, "],why:"Two complete sentences can't be glued together with just a comma. Use a semicolon (or a period, or “, and”)."},
+ {seg:["The puppy ","chewed it’s"," new bone."],bad:1,fix:["chewed its","chewed its’","chewed it is"],why:"Its (no apostrophe) means “belongs to it.”"},
+ {seg:["“I love this song”, ","said Amar’J."],bad:0,fix:["“I love this song,” ","“I love this song” ","I love this song, "],why:"Commas go inside the closing quotation mark."},
+ {seg:["For Christmas I want: ","a drum, a book, and a puppy."],bad:0,fix:["For Christmas I want ","For Christmas I want; ","For Christmas, I want: "],why:"No colon after a verb like “want.” The part before a colon must be a complete sentence."},
+ {seg:["Jessie is ","twenty two"," years old in elf years."],bad:1,fix:["twenty-two","twenty—two","twenty, two"],why:"Numbers from twenty-one to ninety-nine get a hyphen."},
+ {seg:["We sold ","candy cane’s"," at the school fair."],bad:1,fix:["candy canes","candy canes’","candy-canes"],why:"Plain plurals never get apostrophes."},
+ {seg:["The party is from ","6:00—9:00"," p.m."],bad:1,fix:["6:00–9:00","6:00;9:00","6:00:9:00"],why:"Ranges use the en dash (–), the medium-length dash."},
+ {seg:["Zamari asked if we could go caroling","?"],bad:1,fix:[".","!","?!"],why:"It's a reported (indirect) question, so it ends with a period."},
+ {seg:["Wait",".."," I think I hear reindeer on the roof!"],bad:1,fix:[" …",":","?"],why:"An ellipsis has exactly three dots."},
+ {seg:["Because the store was closed; ","we made our own wrapping paper."],bad:0,fix:["Because the store was closed, ","Because the store was closed: ","Because the store was closed "],why:"“Because the store was closed” can't stand alone, so it can't come before a semicolon. Use a comma after an introductory clause."}
+];
+const LETTER=[
+ "Dear Santa,",
+ "This year my friends and I tried to be extra kind.",["Its","It’s"],"been a busy month!","Coryn, Leila, and Aeva made",["card’s","cards"],"for the",["teachers","teachers’"],"lounge. Andre asked if we could visit the North",["Pole?","Pole."],"For Christmas, I would like three",["things;","things:"],"a keyboard, a book, and a puppy. My",["great grandmother","great-grandmother"],"says you are real, and I believe her.",["“Santa is the best”,","“Santa is the best,”"],"said Jordan. Please say hello to the reindeer for me.",["Thank you Santa!","Thank you, Santa!"],"",
+ "Love, Adiaha"
+];
+const JOBS=[["end",". ? !","Ending marks","Finishes a sentence: telling, asking, or exclaiming"],["comma",",","Comma","A tiny pause: lists, introductions, FANBOYS joins"],["quote","“ ”","Quotation marks","Wraps someone's exact words or a song title"],["hyphen","-","Hyphen","Hooks words together: twenty-one, well-known"],["dash","—","Dash","A dramatic break, or a range like 1–24"],["semi",";","Semicolon","Joins two closely related complete sentences"],["colon",":","Colon","Introduces a list or explanation after a complete sentence"],["ellip","…","Ellipsis","Shows left-out words or a trailing pause"],["apos","’","Apostrophe","Shows ownership or missing letters"]];
+
+/* ============================ HELPERS ============================ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let uidN=0;const uid=()=>"u"+(++uidN);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let prog=store.get("pw-prog",{});
+const mark=(id,g)=>{prog[id]=prog[id]||{};prog[id][g]=1;store.set("pw-prog",prog)};
+const topicDone=id=>prog[id]&&prog[id].a&&prog[id].b&&prog[id].c;
+let opened=store.get("pw-open",{});
+const markColor=m=>{const t=T.find(t=>t.mk.split(" ").some(x=>x===m||x.includes(m)));return m==="’s"||m==="s’"||m==="s"?"var(--pink)":m==="“"||m==="”"?"var(--ice)":t?t.c:"var(--red)"};
+$("#themeBtn").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";store.set("pw-theme",r.dataset.theme)};
+{const t=store.get("pw-theme",null);if(t)document.documentElement.dataset.theme=t;}
+
+/* ============================ SNOW + TREE ============================ */
+(function(){if(reduced())return;const s=$("#snow");const fl=["❄","❅","❆","•"];let h="";for(let i=0;i<22;i++){h+=`<i style="left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s">${pick(fl)}</i>`}s.innerHTML=h})();
+(function(){
+  const spots=[[150,128],[212,140],[110,192],[180,180],[250,196],[90,250],[150,240],[215,252],[272,246]];
+  $("#ornaments").innerHTML=T.map((t,i)=>{const [x,y]=spots[i];return `<g class="orn" data-t="${t.id}" tabindex="0" role="button" aria-label="${t.n}" style="transform-origin:${x}px ${y}px"><line x1="${x}" y1="${y-24}" x2="${x}" y2="${y-16}" stroke="var(--gold)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="17" fill="${t.c}"/><circle cx="${x-6}" cy="${y-6}" r="4" fill="#fff" opacity=".45"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${t.mk.length>2?11:17}" fill="#fff">${t.mk}</text></g>`}).join("");
+  $("#ornaments").addEventListener("click",e=>{const g=e.target.closest(".orn");if(g)openTopic(g.dataset.t)});
+  $("#ornaments").addEventListener("keydown",e=>{const g=e.target.closest(".orn");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openTopic(g.dataset.t)}});
+})();
+
+/* ============================ NAV ============================ */
+const VIEWS=[["home","🎄 Advent Calendar"],["topic","🎁 Workshops"],["nice","🎅 Naughty or Nice"],["race","🛷 Sleigh Race"],["cheat","📜 Cheat Sheet"],["quiz","⭐ Christmas Eve Final"]];
+$("#tabs").innerHTML=VIEWS.map(([id,l])=>`<button class="tab" data-view="${id}">${l}</button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest(".tab");if(b)show(b.dataset.view)};
+let curTopic=store.get("pw-cur","end");let raceTimer=null;
+function show(id){
+  if(raceTimer){clearInterval(raceTimer);raceTimer=null}
+  $$("main > section").forEach(s=>s.hidden=s.id!=="view-"+id);
+  $$(".tab").forEach(t=>t.setAttribute("aria-current",t.dataset.view===id?"page":"false"));
+  const tab=$(`.tab[data-view="${id}"]`);tab&&tab.scrollIntoView({inline:"center",block:"nearest"});
+  ({home:renderHome,topic:()=>renderTopic(curTopic),nice:renderNice,race:renderRace,cheat:renderCheat,quiz:renderQuiz})[id]();
+  if(show.ready)window.scrollTo({top:$("nav.tabs").offsetTop,behavior:"smooth"});show.ready=true;
+}
+function openTopic(id){curTopic=id;store.set("pw-cur",id);show("topic")}
+const head=(emo,c,t,p)=>`<div class="lhead"><div class="bauble" style="--tc:${c}">${emo}</div><div><h2>${t}</h2><p>${p}</p></div></div>`;
+
+/* ============================ HOME / CALENDAR ============================ */
+const EXTRA=[["nice","🎅","Naughty or Nice","var(--red)"],["race","🛷","Sleigh Race","var(--ice)"],["quiz","⭐","Christmas Eve Final","var(--gold)"]];
+function renderHome(){
+  const v=$("#view-home");const done=T.filter(t=>topicDone(t.id)).length;
+  const doors=[...T.map((t,i)=>({n:i+1,go:"t:"+t.id,ic:t.ic,name:t.n,sub:`${t.mk}`,c:t.c,star:topicDone(t.id)})),...EXTRA.map((x,i)=>({n:10+i,go:x[0],ic:x[1],name:x[2],sub:"",c:x[3],star:x[0]==="quiz"&&store.get("pw-best",null)!==null}))];
+  v.innerHTML=`<h2 style="font-family:var(--xmas);font-size:clamp(2rem,6vw,2.8rem);color:var(--pine)">12 Doors of Punctuation</h2>
+  <p class="hint">Open a door to visit an elf's workshop. Each workshop has the rules, an elf trick, and three games. Finish all three to earn a ⭐. Doors 10–12 mix everything together. Tip: tap an ornament on the tree to jump straight to its workshop!</p>
+  <div class="prog"><span>⭐ ${done} / 9 workshops</span><span class="bar"><i style="width:${done/9*100}%"></i></span></div>
+  <div class="cal" id="cal">${doors.map(d=>`<button class="door ${opened[d.n]?"open":""}" data-n="${d.n}" data-go="${d.go}" style="--dc:${d.c}" aria-label="Door ${d.n}: ${d.name}"><span class="in">${d.star?'<span class="stars">⭐</span>':""}<span class="ic">${d.ic}</span><b>${d.name}</b><small>${d.sub}</small></span><span class="flap"><span>${d.n}</span></span></button>`).join("")}</div>
+  <h3 class="sec">👩‍🎄 Meet the elves</h3>
+  <div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">${T.map(t=>`<div><b style="color:${t.c};font-family:var(--display)">Elf ${t.elf}</b>: the ${t.room} (${t.n})</div>`).join("")}<div><b style="color:var(--red);font-family:var(--display)">Head Elf Adiaha</b>: in charge of the whole workshop!</div></div>`;
+  $("#cal").onclick=e=>{const d=e.target.closest(".door");if(!d)return;const n=d.dataset.n;const go=()=>{const g=d.dataset.go;if(g.startsWith("t:"))openTopic(g.slice(2));else show(g)};
+    if(!opened[n]){opened[n]=1;store.set("pw-open",opened);d.classList.add("open");setTimeout(go,reduced()?0:750)}else go()};
+}
+
+/* ============================ TOPIC ============================ */
+function renderTopic(id){
+  const t=TMAP[id],v=$("#view-topic");v.style.setProperty("--tc",t.c);
+  const i=T.indexOf(t);
+  v.innerHTML=`<div class="tchips">${T.map(x=>`<button class="tchip ${topicDone(x.id)?"done":""}" data-t="${x.id}" style="--tc:${x.c}" aria-current="${x.id===id}">${x.ic} ${x.n}</button>`).join("")}</div>
+  ${head(t.mk,t.c,`Door ${i+1}: ${t.n}`,`Elf ${t.elf}'s ${t.room}`)}
+  <div class="memo">📨 <b>Memo from Santa:</b> ${t.memo}</div>
+  <h3 class="sec">📖 The rules</h3>
+  <div class="rules">${t.rules.map(([h,d,...ex])=>`<div class="rule"><h4>${h}</h4>${d?`<p>${d}</p>`:""}${ex.map(([k,s])=>`<div class="ex ${k}">${s}</div>`).join("")}</div>`).join("")}</div>
+  <div class="trick"><span class="e">🧝</span><div><b>Elf trick:</b> ${t.trick}</div></div>
+  <h3 class="sec">${t.gaps?"✏️ Game 1: Comma Elf":"🎄 Game 1: Hang the ornaments"} ${prog[id]&&prog[id].a?"⭐":""}</h3>
+  <p class="hint">${t.gaps?"Tap the spaces between words where a comma belongs. Tap again to remove it.":"Drag the right punctuation ornament into each empty spot."}</p><div id="g1"></div>
+  <h3 class="sec">🎅 Game 2: Naughty or Nice? ${prog[id]&&prog[id].b?"⭐":""}</h3>
+  <p class="hint">Drag each sentence onto the Nice List (punctuated correctly) or the Naughty List (has a mistake).</p><div id="g2"></div>
+  <h3 class="sec">✅ Game 3: Check it twice ${prog[id]&&prog[id].c?"⭐":""}</h3><div id="g3"></div>
+  <div class="navrow" style="margin-top:28px">${i>0?`<button class="btn ghost" data-t="${T[i-1].id}">← Door ${i}: ${T[i-1].n}</button>`:"<span></span>"}${i<T.length-1?`<button class="btn" data-t="${T[i+1].id}" style="--lc:${T[i+1].c}">Door ${i+2}: ${T[i+1].n} →</button>`:`<button class="btn" data-v="nice">Door 10: Naughty or Nice →</button>`}</div>`;
+  $$("[data-t]",v).forEach(b=>b.onclick=()=>openTopic(b.dataset.t));$$("[data-v]",v).forEach(b=>b.onclick=()=>show(b.dataset.v));
+  const fin=(g,s,m)=>{if(s/m>=.7)mark(id,g);if(s===m)confetti(.8);if(topicDone(id)){const c=$(`.tchip[data-t="${id}"]`);c&&c.classList.add("done")}};
+  const g1=()=>{const h=$("#g1");(t.gaps?gapSeq:dropSeq)(h,t.gaps?shuffle(t.gaps).slice(0,6):shuffle(t.drop.items),t.drop?t.drop.deco:null,(s,m)=>{fin("a",s,m);h.insertAdjacentHTML("beforeend",`<div class="pfoot"><span class="msg">🎄 ${s} / ${m}${s===m?" Perfect!":""}</span><button class="btn ghost again">Play again</button></div>`);$(".again",h).onclick=g1})};g1();
+  const g2=()=>{const h=$("#g2");nnGame(h,shuffle(t.nn),(s,m)=>{fin("b",s,m);h.insertAdjacentHTML("beforeend",`<div class="pfoot"><span class="msg">🎅 ${s} / ${m}</span><button class="btn ghost again">Play again</button></div>`);$(".again",h).onclick=g2})};g2();
+  const items=t.mc.map(([q,o,why])=>({q,correct:o[0],shuffled:shuffle(o),why}));$("#g3").innerHTML=mcHTML(items,items.map(x=>x.correct.length<12));wireMC($("#g3"),items,(s,m)=>fin("c",s,m),it=>it.why);
+}
+
+/* ---------- ornament drop ---------- */
+function dropTask(host,tpl,deco,done){
+  const id=uid();const need=[...tpl.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]);
+  const extra=shuffle(deco.filter(d=>!need.includes(d))).slice(0,2);
+  const pool=shuffle([...need,...extra]);
+  let k=0;const html=esc(tpl).replace(/\[([^\]]+)\]/g,()=>`<span class="drop one slot" data-i="${k++}"></span>`);
+  host.innerHTML=`<div class="dnd" id="${id}"><div class="dsent">${html}</div><div class="pool" id="${id}-pool">${pool.map(m=>chipHTML(m,{val:m},id+"-pool","orb"+(m.length>1&&m!=="…"?" wide":""),`--oc:${markColor(m)}`)).join("")}</div></div>
+  <div class="navrow" style="justify-content:flex-end"><button class="btn chk">Check</button></div><div class="res"></div>`;
+  $(".chk",host).onclick=()=>{const g=$("#"+id);const sl=$$(".slot",g);if(sl.some(s=>!s.querySelector(".chip"))){$(".res",host).innerHTML=`<p class="why bad">Fill every empty spot first! 🎄</p>`;return}
+    $(".chk",host).remove();g.classList.add("locked");let ok=true;sl.forEach(s=>{const c=s.querySelector(".chip");const good=c.dataset.val===need[+s.dataset.i];c.classList.add(good?"right":"wrong");if(!good)ok=false});
+    $(".res",host).innerHTML=`<p class="why ${ok?"good":"bad"}">${ok?"✅ Perfect!":"❌ Not quite. Here's the correct sentence:"}<br><b>${esc(tpl).replace(/\[([^\]]+)\]/g,'<span class="mk">$1</span>')}</b></p>`;done(ok)};
+}
+function dropSeq(host,items,deco,done){let i=0,s=0;const res=[];
+  const go=()=>{host.innerHTML=`<div class="dots">${items.map((x,k)=>`<i class="${k===i?"now":res[k]===1?"ok":res[k]===0?"no":""}"></i>`).join("")}</div><div class="dt"></div>`;
+    dropTask($(".dt",host),items[i],deco,ok=>{res[i]=ok?1:0;if(ok)s++;if(i<items.length-1){$(".dt",host).insertAdjacentHTML("beforeend",`<div class="navrow" style="justify-content:center"><button class="btn nx">Next sentence →</button></div>`);$(".nx",host).onclick=()=>{i++;go()}}else done(s,items.length)})};go()}
+
+/* ---------- comma elf ---------- */
+function gapTask(host,str,done){
+  const toks=str.split(" ");const want=new Set(toks.map((w,i)=>w.endsWith("^")?i:-1).filter(i=>i>=0));const words=toks.map(w=>w.replace("^",""));
+  host.innerHTML=`<div class="gsent">${words.map((w,i)=>`${esc(w)}${i<words.length-1?`<button class="gap" data-i="${i}" aria-label="Space after ${esc(w)}"></button>`:""}`).join("")}</div>
+  <div class="navrow" style="justify-content:flex-end"><button class="btn chk" style="--lc:var(--pine)">Check</button></div><div class="res"></div>`;
+  $(".gsent",host).onclick=e=>{const g=e.target.closest(".gap");if(!g||g.disabled)return;g.classList.toggle("on");g.textContent=g.classList.contains("on")?",":""};
+  $(".chk",host).onclick=()=>{$(".chk",host).remove();let ok=true;$$(".gap",host).forEach(g=>{g.disabled=true;const on=g.classList.contains("on"),w=want.has(+g.dataset.i);if(on&&w)g.classList.add("ok");else if(on&&!w){g.classList.add("no");ok=false}else if(!on&&w){g.classList.add("miss");g.textContent=",";ok=false}});
+    $(".res",host).innerHTML=`<p class="why ${ok?"good":"bad"}">${ok?"✅ Every comma in the right place!":"Green commas are where they belong. Red ones don't belong."}</p>`;done(ok)};
+}
+function gapSeq(host,items,_,done){let i=0,s=0;const res=[];
+  const go=()=>{host.innerHTML=`<div class="dots">${items.map((x,k)=>`<i class="${k===i?"now":res[k]===1?"ok":res[k]===0?"no":""}"></i>`).join("")}</div><div class="dt"></div>`;
+    gapTask($(".dt",host),items[i],ok=>{res[i]=ok?1:0;if(ok)s++;if(i<items.length-1){$(".dt",host).insertAdjacentHTML("beforeend",`<div class="navrow" style="justify-content:center"><button class="btn nx" style="--lc:var(--pine)">Next sentence →</button></div>`);$(".nx",host).onclick=()=>{i++;go()}}else done(s,items.length)})};go()}
+
+/* ---------- naughty or nice ---------- */
+function nnGame(host,list,done){
+  host.innerHTML=sortHTML(list.map(([s,ok])=>({text:esc(s),bin:ok?"nice":"naughty"})),[{key:"nice",label:"😇 Nice List",c:"var(--pine)"},{key:"naughty",label:"😈 Naughty List",c:"var(--red)"}]);
+  checkBtn(host,"Check the lists",()=>{const r=gradeSort($(".dnd",host));const fixes=list.filter(x=>!x[1]&&x[2]);
+    host.insertAdjacentHTML("beforeend",`<div class="why good"><b>🛠️ How to fix the naughty ones:</b><ul class="fixlist">${fixes.map(x=>`<li>${esc(x[2])}</li>`).join("")}</ul></div>`);done(r.score,r.max)});
+}
+
+/* ---------- bug hunt ---------- */
+function bugTask(host,b,done){
+  host.innerHTML=`<div class="panel"><p style="font-family:var(--display);font-weight:600;margin:0">🔎 Tap the part with the mistake:</p><p class="bugsent">${b.seg.map((s,i)=>`<button class="seg" data-i="${i}">${esc(s)}</button>`).join("")}</p><div class="bstep"></div></div>`;
+  let tries=0;
+  $(".bugsent",host).onclick=e=>{const s=e.target.closest(".seg");if(!s||s.disabled)return;
+    if(+s.dataset.i!==b.bad){tries++;s.classList.remove("nope");void s.offsetWidth;s.classList.add("nope");if(tries<2)return}
+    $$(".seg",host).forEach(z=>{z.disabled=true;if(+z.dataset.i===b.bad)z.classList.add("caught")});
+    const opts=shuffle(b.fix.map((f,i)=>[f,i===0]));
+    $(".bstep",host).innerHTML=`<p style="font-weight:700">${tries<2?"🐞 Found it!":"🐞 Here's the mistake."} Now pick the fix:</p><div class="opts">${opts.map(([f,ok])=>`<button class="opt" data-ok="${ok?1:0}">${esc(f)}</button>`).join("")}</div><div class="bres"></div>`;
+    $(".bstep .opts",host).onclick=e2=>{const o=e2.target.closest(".opt");if(!o||o.disabled)return;const ok=o.dataset.ok==="1"&&tries<2;
+      $$(".bstep .opt",host).forEach(z=>{z.disabled=true;if(z.dataset.ok==="1")z.classList.add(z===o?"right":"missed")});if(o.dataset.ok!=="1")o.classList.add("wrong");
+      $(".bres",host).innerHTML=`<p class="why ${ok?"good":"bad"}">${ok?"✅ Fixed!":"Not quite."} ${b.why}</p>`;done(ok)}};
+}
+function bugRun(host,list,done){let i=0,s=0;
+  const go=()=>{host.innerHTML=`<p class="hint">Gift tag ${i+1} of ${list.length}</p><div class="bt"></div>`;bugTask($(".bt",host),list[i],ok=>{if(ok)s++;
+    if(i<list.length-1){$(".bt",host).insertAdjacentHTML("beforeend",`<div class="navrow" style="justify-content:center"><button class="btn bn">Next tag →</button></div>`);$(".bn",host).onclick=()=>{i++;go()}}else done(s,list.length)})};go()}
+
+/* ---------- Santa's letter ---------- */
+function letterTask(host,done){
+  const errs=LETTER.filter(x=>Array.isArray(x)).length;
+  let html="";LETTER.forEach((x,i)=>{if(x==="")return;if(i===0||(typeof x==="string"&&x.startsWith("Love,"))){html+=`<p style="margin:0 0 6px">${x.split(" ").map(w=>`<button class="tok">${esc(w)}</button>`).join(" ")}</p>`;return}
+    if(Array.isArray(x))html+=`<button class="tok" data-fix="${esc(x[1])}">${esc(x[0])}</button> `;else html+=x.split(" ").map(w=>`<button class="tok">${esc(w)}</button>`).join(" ")+" "});
+  host.innerHTML=`<p class="hint">Head Elf Adiaha wrote Santa a letter, but ${errs} punctuation mistakes snuck in! Tap every word that has a mistake, then check.</p><div class="letter" id="ltr">${html}</div>
+  <div class="navrow"><span id="lcount" style="font-family:var(--display);font-weight:600">🚩 0 flagged</span><button class="btn chk">Check my edits</button></div><div class="res"></div>`;
+  const L=$("#ltr",host);
+  L.onclick=e=>{const t=e.target.closest(".tok");if(!t||L.dataset.lock)return;t.classList.toggle("flag");$("#lcount",host).textContent=`🚩 ${$$(".tok.flag",L).length} flagged`};
+  $(".chk",host).onclick=()=>{$(".chk",host).remove();L.dataset.lock=1;let hit=0,fal=0;
+    $$(".tok",L).forEach(t=>{const err=t.dataset.fix!==undefined,f=t.classList.contains("flag");t.classList.remove("flag");
+      if(err){t.classList.add(f?"hit":"miss");if(f)hit++;t.innerHTML=`${t.textContent} <sup>→ ${esc(t.dataset.fix)}</sup>`}else if(f){t.classList.add("false");fal++}});
+    const sc=Math.max(0,hit-fal);
+    $(".res",host).innerHTML=`<p class="why ${sc===errs?"good":"bad"}">Found <b>${hit}</b> of ${errs} mistakes${fal?`, with <b>${fal}</b> false alarm${fal>1?"s":""} (crossed out)`:""}. Green = caught, gold = missed. The fix is shown after each one.</p>`;done(sc,errs)};
+}
+
+/* ---------- match marks to jobs ---------- */
+function jobsTask(host,done){const id=uid();
+  host.innerHTML=`<div class="dnd" id="${id}"><div class="pool sticky" id="${id}-pool">${shuffle(JOBS).map(j=>chipHTML(`<b style="font-size:1.2em">${j[1]}</b> ${j[2]}`,{val:j[0]},id+"-pool","lbl")).join("")}</div>
+  ${shuffle(JOBS).map(j=>`<div class="mrow"><div class="drop one" data-a="${j[0]}"></div><div>${j[3]}</div></div>`).join("")}</div>`;
+  checkBtn(host,"Check my matches",()=>{const g=$("#"+id);g.classList.add("locked");let s=0;$$(".mrow .drop",g).forEach(d=>{const c=d.querySelector(".chip");const ok=c&&c.dataset.val===d.dataset.a;if(c)c.classList.add(ok?"right":"wrong");if(ok)s++;else d.insertAdjacentHTML("beforeend",`<span class="fix" style="margin-left:6px">✓ ${JOBS.find(j=>j[0]===d.dataset.a)[2]}</span>`)});done(s,JOBS.length)});
+}
+
+/* ============================ NAUGHTY OR NICE (door 10) ============================ */
+function renderNice(){
+  const v=$("#view-nice");
+  v.innerHTML=head("🎅","var(--red)","Door 10: Naughty or Nice","Santa's sentences from EVERY workshop got mixed up. Sort them, then check the fixes.")+`<div id="nng"></div>
+  <h3 class="sec">🐞 Fix the gift tags</h3><p class="hint">Each tag has one mistake. Tap it, then pick the fix.</p><div id="bugs"></div>`;
+  const run=()=>{const h=$("#nng");const list=shuffle(T.flatMap(t=>t.nn)).slice(0,10);nnGame(h,list,(s,m)=>{if(s===m)confetti(1);h.insertAdjacentHTML("beforeend",`<div class="pfoot"><span class="msg">🎅 ${s} / ${m}</span><button class="btn ghost again">New sentences</button></div>`);$(".again",h).onclick=run})};run();
+  const br=()=>bugRun($("#bugs"),shuffle(BUGS),(s,m)=>{$("#bugs").insertAdjacentHTML("beforeend",`<div class="pfoot"><span class="msg">🐞 ${s} / ${m} tags fixed</span><button class="btn ghost again">Play again</button></div>`);$("#bugs .again").onclick=br;if(s===m)confetti(1)});br();
+}
+
+/* ============================ SLEIGH RACE (door 11) ============================ */
+function raceQ(){
+  if(Math.random()<.5){const [s,ok]=pick(T.flatMap(t=>t.nn));return {q:`Nice or naughty?<span style="display:block;font-weight:400;margin-top:8px;font-size:1.15rem">${esc(s)}</span>`,yn:true,ans:ok?"nice":"naughty"}}
+  const one=x=>(x.match(/\[/g)||[]).length===1;const t=pick(T.filter(t=>t.drop&&t.drop.items.some(one)));const tpl=pick(t.drop.items.filter(one));
+  const m=tpl.match(/\[([^\]]+)\]/)[1];const opts=shuffle([m,...shuffle(t.drop.deco.filter(d=>d!==m)).slice(0,3)]);
+  return {q:`Which mark goes in the box?<span style="display:block;font-weight:400;margin-top:8px;font-size:1.15rem">${esc(tpl).replace(/\[[^\]]+\]/,'<span class="mk">⬜</span>')}</span>`,opts,ans:m};
+}
+function renderRace(){
+  const v=$("#view-race");const best=store.get("pw-race",0);
+  v.innerHTML=head("🛷","var(--ice)","Door 11: The Sleigh Race","60 seconds to fly Santa's sleigh home! Every right answer moves the sleigh. Get 3 in a row for double points and 5 in a row for triple!")+
+  `<div class="race panel"><div class="sky"><span class="sl" id="sl">🛷</span><span class="home">🏠</span></div><p style="font-size:1.2rem">Your best: <b>${best}</b> points</p><button class="btn big" id="rgo">🔔 Start the race!</button></div>`;
+  $("#rgo").onclick=()=>{
+    let t=60,score=0,streak=0,right=0,wrong=0,cur;
+    $(".race",v).innerHTML=`<div class="sky"><span class="sl" id="sl">🛷</span><span class="home">🏠</span></div><div class="bstats"><span>⏱️ <span id="rt">60</span>s</span><span>🔥 <span id="rs">0</span></span><span>⭐ <span id="rsc">0</span></span></div><div class="timer"><i id="rbar"></i></div><div class="bq" id="rq"></div><div id="ro"></div>`;
+    const nextQ=()=>{cur=raceQ();$("#rq").innerHTML=cur.q;$("#ro").innerHTML=cur.yn?`<div class="yn"><button class="opt big" data-v="nice">😇 Nice</button><button class="opt big" data-v="naughty">😈 Naughty</button></div>`:`<div class="opts two">${cur.opts.map(o=>`<button class="opt big" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`};
+    $("#ro").onclick=e=>{const b=e.target.closest(".opt");if(!b||!raceTimer)return;const ok=b.dataset.v===cur.ans;const p=$(".race",v);p.classList.remove("flash-ok","flash-no");void p.offsetWidth;
+      if(ok){streak++;right++;score+=streak>=5?3:streak>=3?2:1;p.classList.add("flash-ok")}else{streak=0;wrong++;p.classList.add("flash-no")}
+      $("#rs").textContent=streak+(streak>=5?" ×3":streak>=3?" ×2":"");$("#rsc").textContent=score;$("#sl").style.left=Math.min(82,score*2.2)+"%";nextQ()};
+    nextQ();
+    raceTimer=setInterval(()=>{t--;$("#rt").textContent=t;$("#rbar").style.width=(t/60*100)+"%";if(t<=0){clearInterval(raceTimer);raceTimer=null;const nb=score>best;if(nb)store.set("pw-race",score);
+      $(".race",v).innerHTML=`<h3 style="font-size:1.8rem">${nb?"🏆 New record!":"⏰ Time's up!"}</h3><p style="font-size:1.3rem"><b>${score}</b> points: ${right} right, ${wrong} wrong</p><button class="btn big" id="ragain">Race again</button>`;$("#ragain").onclick=renderRace;if(nb)confetti(1.5)}},1000);
+  };
+}
+
+/* ============================ CHEAT SHEET ============================ */
+function renderCheat(){
+  const v=$("#view-cheat");
+  const rows=[["var(--red)",". ? !","Ending marks","Period = telling. ? = asking. ! = strong feeling. Reported questions get a period.","Leila asked if it was time to eat."],
+   ["var(--pine)",",","Comma","Lists; before FANBOYS joining two sentences; after introductions; around names you're talking to; around extra info; dates and places. NO comma splices!","After dinner, Luke, Jessie, and Zamari sang carols, and we danced."],
+   ["var(--ice)","“ ”","Quotation marks","Exact words only. Capital to start. Commas and periods go INSIDE. Short-work titles (songs, poems, stories).","“Let's go,” said Anna. We sang “Silent Night.”"],
+   ["var(--orange)","-","Hyphen","Joins words: describing words before a noun, 21–99 in words, fractions, self-/great-/ex-. No spaces.","my great-aunt's twenty-two well-known cookies"],
+   ["var(--berry)","— –","Dashes","Em dash — for drama, interruptions, or extra info (in pairs). En dash – for ranges.","My gift—a bike—was huge! Read pages 4–9."],
+   ["var(--mint)",";","Semicolon","Joins two complete, related sentences; before however/therefore (comma after); lists with commas inside.","It rained; however, the parade went on."],
+   ["var(--plum)",":","Colon","After a COMPLETE sentence to introduce a list, explanation, or reveal. Times. Not after are/include/want.","Santa needs three things: reindeer, a sleigh, and cookies."],
+   ["var(--gold)","…","Ellipsis","Three dots: words left out of a quote, or a pause/hesitation/suspense.","And the winner is … Adiaha!"],
+   ["var(--pink)","’","Apostrophe","Contractions (can't). Ownership: elf's (one), elves' (many ending in s), children's. No apostrophe for plurals or its/yours/theirs.","It's Coryn's turn. The tree lost its star."]];
+  v.innerHTML=`<div class="noprint">${head("📜","var(--gold)","Santa's Cheat Sheet","Every punctuation mark on one page. Read it the night before the test!")}<div class="navrow" style="justify-content:flex-start;margin-bottom:10px"><button class="btn" id="pr">🖨️ Print it</button></div></div>
+  <table class="cheat">${rows.map(([c,m,n,r,e])=>`<tr><td style="--tc:${c}">${m}</td><td><b>${n}</b><br>${r}<br><i style="color:var(--muted)">${e}</i></td></tr>`).join("")}</table>`;
+  $("#pr").onclick=()=>window.print();
+}
+
+/* ============================ FINAL QUIZ (door 12) ============================ */
+const Q={i:0,res:[]};
+const PARTS=[
+ {e:"🎁",t:"Match each mark to its job",p:"Drag each mark onto the job it does.",r:jobsTask},
+ {e:"🔔",t:"Which mark goes here?",p:"Pick the mark that belongs in the box.",r:(b,d)=>{const items=shuffle(T.filter(t=>t.drop).flatMap(t=>t.drop.items.filter(x=>(x.match(/\[/g)||[]).length===1).map(x=>[x,t]))).slice(0,10).map(([tpl,t])=>{const m=tpl.match(/\[([^\]]+)\]/)[1];return {q:`<span style="font-weight:400">${esc(tpl).replace(/\[[^\]]+\]/,'<span class="mk">⬜</span>')}</span>`,correct:m,shuffled:shuffle([m,...shuffle(t.drop.deco.filter(x=>x!==m)).slice(0,3)]),why:`A job for ${t.n.toLowerCase()} (Elf ${t.elf}'s ${t.room}).`}});b.innerHTML=mcHTML(items,items.map(()=>true));wireMC(b,items,d)}},
+ {e:"🎅",t:"Naughty or Nice",p:"Sort sentences from every workshop.",r:(b,d)=>nnGame(b,shuffle(T.flatMap(t=>t.nn)).slice(0,10),d)},
+ {e:"✏️",t:"Comma Elf",p:"Tap where the commas belong.",r:(b,d)=>gapSeq(b,shuffle(TMAP.comma.gaps).slice(0,4),null,d)},
+ {e:"🎄",t:"Hang the ornaments",p:"Drag the right marks into each sentence.",r:(b,d)=>{const picks=shuffle(T.filter(t=>t.drop)).slice(0,4).map(t=>[pick(t.drop.items),t.drop.deco]);let i=0,s=0;const go=()=>{b.innerHTML=`<p class="hint">Sentence ${i+1} of 4</p><div class="dt"></div>`;dropTask($(".dt",b),picks[i][0],picks[i][1],ok=>{if(ok)s++;if(i<3){$(".dt",b).insertAdjacentHTML("beforeend",`<div class="navrow" style="justify-content:center"><button class="btn nx">Next →</button></div>`);$(".nx",b).onclick=()=>{i++;go()}}else d(s,4)})};go()}},
+ {e:"🧠",t:"Mixed bag",p:"Questions from every workshop.",r:(b,d)=>{const items=shuffle(T.flatMap(t=>t.mc)).slice(0,12).map(([q,o,why])=>({q,correct:o[0],shuffled:shuffle(o),why}));b.innerHTML=mcHTML(items,items.map(x=>x.correct.length<12));wireMC(b,items,d,it=>it.why)}},
+ {e:"🐞",t:"Fix the gift tags",p:"Tap the mistake, then pick the fix.",r:(b,d)=>bugRun(b,shuffle(BUGS).slice(0,6),d)},
+ {e:"💌",t:"Santa's letter",p:"Find all the mistakes in Adiaha's letter.",r:letterTask}
+];
+function renderQuiz(){
+  const v=$("#view-quiz");
+  v.innerHTML=head("⭐","var(--gold)","Door 12: The Christmas Eve Final",`${PARTS.length} rounds covering all 9 punctuation workshops. Score 90% or higher to save Christmas!`)+`<div class="qtop"><div class="qtrack" id="qtrack"></div><div class="total" id="qtotal"></div></div><div id="stage"></div>`;
+  Q.i=0;Q.res=[];part();
+}
+function totals(){let s=0,m=0;Q.res.forEach(r=>{if(r){s+=r.s;m+=r.m}});return {s,m}}
+function track(){$("#qtrack").innerHTML=PARTS.map((p,i)=>{const r=Q.res[i];let c="";if(r){const pc=r.s/r.m;c=pc>=.85?"good":pc>=.6?"meh":"low"}else if(i===Q.i)c="now";return `<span class="${c}" title="${esc(p.t)}"></span>`}).join("");const t=totals();$("#qtotal").textContent=`Score: ${t.s} / ${t.m}`}
+function part(){
+  const p=PARTS[Q.i];
+  $("#stage").innerHTML=`<div class="phead"><span class="pemo">${p.e}</span><div><h3>Round ${Q.i+1} of ${PARTS.length}: ${p.t}</h3><p>${p.p}</p></div></div><div id="pbody"></div><div class="pfoot"><span class="msg" id="pmsg"></span><button class="btn big" id="nextBtn" disabled>${Q.i===PARTS.length-1?"See my results":"Next round"}</button></div>`;
+  track();
+  p.r($("#pbody"),(s,m)=>{if(Q.res[Q.i])return;Q.res[Q.i]={t:p.t,s,m};track();const pc=s/m;$("#pmsg").textContent=`${s} / ${m}: ${pc===1?"Flawless! 🌟":pc>=.8?"Great work! 💪":pc>=.6?"Not bad, keep going!":"Review this one 💡"}`;const nb=$("#nextBtn");nb.disabled=false;nb.focus({preventScroll:true});if(pc===1)confetti(.6)});
+  $("#nextBtn").onclick=()=>{Q.i++;if(Q.i>=PARTS.length)results();else{part();$("#view-quiz").scrollIntoView({behavior:"smooth"})}};
+}
+function results(){
+  const t=totals();const pc=Math.round(t.s/t.m*100);const best=store.get("pw-best",null);if(best===null||pc>best)store.set("pw-best",pc);track();
+  const weak=Q.res.filter(r=>r.s/r.m<.8).map(r=>r.t);
+  $("#stage").innerHTML=`<div class="results"><div class="pct">${pc}%</div><div class="stars">${pc>=95?"⭐⭐⭐⭐⭐":pc>=85?"⭐⭐⭐⭐":pc>=70?"⭐⭐⭐":pc>=55?"⭐⭐":"⭐"}</div>
+  <h3 style="font-size:1.6rem">${pc>=90?"🎄 You saved Christmas! You're ready for Monday.":pc>=75?"🎁 So close! Review the rounds below and try again.":"🧝 The elves need more practice. Revisit the workshops, then retake!"}</h3><p style="color:var(--muted)">${t.s} out of ${t.m} points${best!==null?`. Best before: ${best}%`:""}</p>
+  <div class="breakdown">${Q.res.map(r=>`<div><span>${r.t}</span><b>${r.s} / ${r.m}</b></div>`).join("")}</div>
+  ${weak.length?`<p><b>Practice these:</b> ${weak.join(", ")}</p>`:""}
+  <div class="navrow" style="justify-content:center"><button class="btn big" id="retake">🔁 Retake</button><button class="btn ghost big" id="cs">📜 Cheat sheet</button></div></div>`;
+  $("#retake").onclick=renderQuiz;$("#cs").onclick=()=>show("cheat");confetti(pc>=85?2.4:pc>=70?1:0);
+}
+
+/* ============================ DRAG ENGINE ============================ */
+function chipHTML(text,data,poolId,cls,style){const attrs=Object.entries(data).map(([k,v])=>`data-${k}="${esc(v)}"`).join(" ");return `<div class="chip ${cls||""}" draggable="true" data-pool="${poolId}" ${attrs}${style?` style="${style}"`:""}><span>${text}</span><button class="x" aria-label="Send back">✕</button></div>`}
+function sortHTML(items,bins){const id=uid();return `<div class="dnd" id="${id}"><div class="pool sticky" id="${id}-pool">${items.map(it=>chipHTML(it.text,{bin:it.bin},id+"-pool","long")).join("")}</div><div class="bins">${bins.map(b=>`<div class="drop many bin" data-bin="${b.key}" style="--bc:${b.c}"><div class="binlabel">${b.label}</div><div class="binbody"></div></div>`).join("")}</div></div>`}
+function gradeSort(game){game.classList.add("locked");let score=0;const chips=$$(".chip",game);chips.forEach(c=>{const bin=c.closest(".bin");const ok=bin&&bin.dataset.bin===c.dataset.bin;c.classList.add(ok?"right":"wrong");if(ok)score++});return {score,max:chips.length}}
+function checkBtn(body,label,fn){const w=document.createElement("div");w.className="navrow";w.style.justifyContent="flex-end";w.innerHTML=`<button class="btn">${label}</button>`;body.appendChild(w);$(".btn",w).onclick=()=>{w.remove();fn()}}
+let drag=null,ghost=null,hiEl=null;
+function setHi(d){if(hiEl&&hiEl!==d)hiEl.classList.remove("hi");hiEl=d;if(d)d.classList.add("hi")}
+function dropFor(el,chip){if(!el||!el.closest||!chip)return null;const d=el.closest(".drop");if(!d)return null;if(d.closest(".dnd")!==chip.closest(".dnd"))return null;if(d.closest(".locked"))return null;return d}
+function refresh(game){if(game)$$(".drop.one",game).forEach(d=>d.classList.toggle("filled",!!d.querySelector(".chip")))}
+function sendBack(chip){const p=document.getElementById(chip.dataset.pool);if(p){p.appendChild(chip);pop(chip);refresh(chip.closest(".dnd"))}}
+function pop(el){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+function place(chip,d){const body=d.querySelector(".binbody")||d;if(d.classList.contains("one")){const ex=body.querySelector(".chip");if(ex&&ex!==chip)sendBack(ex)}body.appendChild(chip);pop(chip);refresh(d.closest(".dnd"))}
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".chip");if(!c)return;if(ghost||c.closest(".locked")){e.preventDefault();return}drag=c;c.classList.add("dragging");try{e.dataTransfer.setData("text/plain",c.textContent);e.dataTransfer.effectAllowed="move"}catch(_){}});
+document.addEventListener("dragend",()=>{if(drag&&!ghost){drag.classList.remove("dragging");drag=null}setHi(null)});
+document.addEventListener("dragover",e=>{if(!drag||ghost)return;const d=dropFor(e.target,drag);if(d){e.preventDefault();setHi(d)}else setHi(null)});
+document.addEventListener("drop",e=>{if(!drag||ghost)return;const d=dropFor(e.target,drag);if(d){e.preventDefault();place(drag,d)}setHi(null)});
+function moveGhost(t){ghost.style.left=(t.clientX-ghost._dx)+"px";ghost.style.top=(t.clientY-ghost._dy)+"px"}
+document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest(".chip");if(!c||e.target.closest(".x")||c.closest(".locked")||e.touches.length>1)return;const t=e.touches[0],r=c.getBoundingClientRect();drag=c;ghost=c.cloneNode(true);ghost.classList.add("ghost");ghost.classList.remove("pop");ghost.style.width=r.width+"px";ghost.style.height=r.height+"px";ghost._dx=t.clientX-r.left;ghost._dy=t.clientY-r.top;document.body.appendChild(ghost);moveGhost(t);c.classList.add("dragging")},{passive:true});
+document.addEventListener("touchmove",e=>{if(!ghost)return;e.preventDefault();const t=e.touches[0];moveGhost(t);setHi(dropFor(document.elementFromPoint(t.clientX,t.clientY),drag));if(t.clientY<90)window.scrollBy(0,-14);else if(t.clientY>innerHeight-90)window.scrollBy(0,14)},{passive:false});
+function endTouch(e,cancel){if(!ghost)return;const t=e.changedTouches[0];const d=cancel?null:dropFor(document.elementFromPoint(t.clientX,t.clientY),drag);ghost.remove();ghost=null;drag.classList.remove("dragging");if(d)place(drag,d);drag=null;setHi(null)}
+document.addEventListener("touchend",e=>endTouch(e,false));
+document.addEventListener("touchcancel",e=>endTouch(e,true));
+document.addEventListener("click",e=>{const x=e.target.closest(".x");if(!x)return;const c=x.closest(".chip");if(c&&!c.closest(".locked")){e.stopPropagation();sendBack(c)}});
+
+/* ============================ MC ============================ */
+function mcHTML(items,big){return items.map((it,qi)=>`<div class="q" data-qi="${qi}"><p class="qt"><span class="num">${qi+1}</span>${it.q}</p><div class="opts${big&&big[qi]?" two":""}">${it.shuffled.map(o=>`<button class="opt${big&&big[qi]?" big":""}" data-ok="${o===it.correct?1:0}">${esc(o)}</button>`).join("")}</div></div>`).join("")}
+function wireMC(body,items,done,whyFn){let answered=0,score=0;
+  body.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const q=b.closest(".q");if(!q||q.dataset.qi===undefined)return;const it=items[+q.dataset.qi];
+    $$(".opt",q).forEach(o=>{o.disabled=true;if(o.dataset.ok==="1")o.classList.add(o===b?"right":"missed")});
+    const ok=b.dataset.ok==="1";if(!ok)b.classList.add("wrong");else score++;
+    q.insertAdjacentHTML("beforeend",`<p class="why ${ok?"good":"bad"}">${ok?"✅ ":"❌ "}${whyFn?whyFn(it,ok):(it.why||(ok?"Correct!":`The answer is: ${esc(it.correct)}`))}</p>`);
+    if(++answered===items.length)done(score,items.length)})}
+
+/* ============================ CONFETTI ============================ */
+function confetti(sec){
+  if(!sec||reduced())return;
+  const cv=$("#confetti"),ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const cols=["#D7263D","#13704A","#E2A714","#FFFFFF","#2E8FD0","#DB3F86"];
+  const ps=Array.from({length:Math.round(120*Math.min(sec,1.5))},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:6+Math.random()*7,c:cols[Math.random()*cols.length|0]}));
+  const end=performance.now()+sec*1000+1800;
+  (function f(now){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.strokeStyle="rgba(0,0,0,.15)";ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(now<end)requestAnimationFrame(f);else ctx.clearRect(0,0,cv.width,cv.height)})(performance.now());
+}
+const setNavH=()=>document.documentElement.style.setProperty("--navh",$("nav.tabs").offsetHeight+"px");setNavH();addEventListener("resize",setNavH);
+show("home");
+</script>
+</body>
+</html>
