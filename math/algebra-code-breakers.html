@@ -845,7 +845,7 @@ function buildMission(){
   mcSeq($('#missionBox'),[
     {q:`🎡 ${P()} buys ${M('t')} ride tickets at the Carnival Village. Each costs EC$5. Which code shows the total cost?`, opts:['5t','t + 5','{t|5}','t5'].map(M), hint:'5 dollars for EACH ticket = groups of 5 → ×', ok:`${M('5t')}`},
     {q:`If ${P()} buys 4 tickets (${M('t = 4')}), how much is that?`, opts:['EC$20','EC$9','EC$54','EC$1.25'], ok:`${M('5(4)')} = EC$20`},
-    {q:`👧 ${f1} is ${M('x')} years old. Their cousin is 3 years <b>younger</b>. Cousin's age?`, opts:['x - 3','3 - x','3x','x + 3'].map(M), hint:'Younger = less than → danger flip! Start with x.', ok:`${M('x - 3')}`},
+    {q:`🎂 ${f1} is ${M('x')} years old. Their cousin is 3 years <b>younger</b>. Cousin's age?`, opts:['x - 3','3 - x','3x','x + 3'].map(M), hint:'Younger = less than → danger flip! Start with x.', ok:`${M('x - 3')}`},
     {q:`If ${f1} is 11, how old is the cousin?`, opts:['8','14','−8','33'], ok:`${M('11 - 3')} = 8`},
     {q:`🥭 ${f2} picks ${M('m')} mangoes and shares them <b>equally</b> among 4 friends. Each friend gets…`, opts:['{m|4}','{4|m}','4m','m - 4'].map(M), hint:'Shared equally = ÷, and the mangoes go on top.', ok:`${M('{m|4}')}`},
     {q:`🚕 A taxi from Basseterre to Frigate Bay costs EC$10 to start plus EC$3 for every km (${M('k')}). Total fare?`, opts:['10 + 3k','3(10 + k)','13k','10k + 3'].map(M), hint:'3 dollars for EACH km → 3k. Then add the 10 to start.', ok:`${M('10 + 3k')}`},
