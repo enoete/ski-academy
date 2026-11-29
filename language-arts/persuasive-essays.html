@@ -306,9 +306,9 @@ footer{padding:30px max(5vw,16px);font-size:15px;color:var(--soft)}
     <h3>Words to explain a quote</h3>
     <div class="words"><span>This shows that…</span><span>This means…</span><span>In other words…</span><span>This proves…</span></div>
 
-    <h3>Read this article first</h3>
-    <p>The games below use this article. Read it once, like you will on test day.</p>
-    <div id="artA1"></div>
+    <h3>Read these 2 articles first</h3>
+    <p>The games below use both of these articles. Read them once, like you will on test day — and notice <b>who wrote each one</b>!</p>
+    <div class="grid2" id="artA1"></div>
 
     <div class="act"><h3><span class="kind">Spot the mistake</span> Quote doctor</h3><p>Each classmate made <b>one</b> mistake. Tap it!</p><div id="clinic"></div></div>
     <div class="act"><h3><span class="kind">Put in order</span> Stack the sandwich</h3><div data-sort="sand1"></div></div>
@@ -381,7 +381,7 @@ footer{padding:30px max(5vw,16px);font-size:15px;color:var(--soft)}
   <div class="wrap">
     <span class="step">See it all together</span>
     <h2>An example essay</h2>
-    <p>Here's a whole essay about phones in school. <b>Tap any sentence</b> and Judge Hoot will tell you its job.</p>
+    <p>Here's a whole essay about phones in school, using the 2 phone articles from Part 2. <b>Tap any sentence</b> and Judge Hoot will tell you its job.</p>
     <div class="mbar"><button class="btn" id="colorBtn" aria-pressed="true">Colours: on</button><div class="key" id="key"></div></div>
     <div class="essay colors" id="essay"></div>
     <div class="mnote" id="mnote" aria-live="polite">Tap a sentence to see its job!</div>
@@ -423,6 +423,7 @@ footer{padding:30px max(5vw,16px);font-size:15px;color:var(--soft)}
     <span class="step">The big finish</span>
     <h2>Final quiz: the verdict!</h2>
     <p>22 questions. Your <b>first</b> answer counts, so take your time. Can you get all 5 stars?</p>
+    <div class="tip">Authors in this quiz: <b>Maria Thompson</b> (ban phones) · <b>David Charles</b> (allow phones) · <b>Keisha Liburd</b> (ban plastics) · <b>Ryan Morton</b> (don't ban all plastics) · <b>Grace Roberts</b> (no weekend homework) · <b>Peter James</b> (keep weekend homework). You can read all their articles in the Practice section.</div>
     <div id="quizBox"></div>
     <div id="quizResult"></div>
   </div>
@@ -596,7 +597,7 @@ const CLINIC=[
 {who:"Vihan wrote:",s:["According to the article,","\"Every buzz and ping pulls a student's attention away from the lesson.\"","(Thompson)"],a:1,why:"The full stop is in the wrong place! It goes <b>after</b> the brackets: \"…the lesson\" (Thompson)<b>.</b>"},
 {who:"Aeva wrote:",s:["One article says that","\"cruel messages and embarrassing photos can spread across a whole school in seconds\"","(Maria Thompson)."],a:2,why:"Last name only: (Thompson)."},
 {who:"Jordan wrote:",s:["One article says that","\"phones are really annoying and bad\"","(Thompson)."],a:1,why:"Those words aren't in the article! Quotation marks are only for the <b>exact</b> words."},
-{who:"Coryn wrote:",s:["According to one article,","\"A phone in the hands of a curious student is like a library in their pocket\"","(Thompson)."],a:2,why:"Wrong author! That sentence comes from David Charles's article, so it should be (Charles)."},
+{who:"Coryn wrote:",q:"Tap the mistake. (Hint: which article is this quote from?)",s:["According to one article,","\"A phone in the hands of a curious student is like a library in their pocket\"","(Thompson)."],a:2,why:"Wrong author! That sentence comes from David Charles's article, so it should be (Charles)."},
 {who:"Miquea wrote:",s:["Phones should be banned.","\"Every buzz and ping pulls a student's attention away from the lesson\" (Thompson).","Students need to focus."],a:1,why:"That quote has no bread! Nothing introduces it, and nothing explains it."}];
 const HUNTS=[
 {art:"A1",q:"Amar'J's reason: <b>phones make bullying easier.</b> Tap the best proof.",good:["2.1"],why:"\"Cruel messages and embarrassing photos can spread across a whole school in seconds\" shows exactly how phones spread bullying."},
@@ -607,7 +608,7 @@ const HUNTS=[
 const mount=(el,id,fn)=>{total++;fn(el,{done:ok=>{if(ok)win(id,el)}})};
 $$('[data-sort]').forEach(el=>mount(el,'s-'+el.dataset.sort,(e,o)=>sortGame(e,SORTS[el.dataset.sort],o)));
 $$('[data-mcq]').forEach(el=>mount(el,'m-'+el.dataset.mcq,(e,o)=>choice(e,MCQS[el.dataset.mcq],o)));
-$('#artA1').innerHTML=artHTML(ARTS.A1,false);
+$('#artA1').innerHTML=artHTML(ARTS.A1,false)+artHTML(ARTS.A2,false);
 CLINIC.forEach((c,i)=>{const d=document.createElement('div');d.style.margin='18px 0';$('#clinic').appendChild(d);mount(d,'c'+i,(e,o)=>spot(e,c,o))});
 HUNTS.forEach((h,i)=>{const d=document.createElement('div');$('#hunts').appendChild(d);mount(d,'h'+i,(e,o)=>hunt(e,h,o))});
 const sand=$('#sand');
@@ -700,7 +701,7 @@ const QUIZ=[
 {t:'mcq',q:"Which sentence explains a quote best?",o:["This is a very good quote.","This quote says what the author said.","This means that a few minutes of distraction can make a student miss the most important part of a lesson.","My cousin has a phone."],a:2,why:"It tells what the quote means and why it matters."},
 {t:'sort',g:{p:"Drag each linking word to its job.",bins:["Adding a reason","Bringing in the other side","Fighting back"],chips:[{t:"Also,",b:0},{t:"Another reason is",b:0},{t:"Finally,",b:0},{t:"Some people think",b:1},{t:"Others say",b:1},{t:"However,",b:2},{t:"But",b:2}]}},
 {t:'mcq',q:"Leila wrote: \"Some people say plastic bans cost shops too much.\" Which comeback is best?",o:["However, that isn't true.","However, reusable bags \"save money over time\" (Liburd), so the cost evens out.","However, I don't like plastic.","Shops are important."],a:1,why:"It fights back with proof from an article."},
-{t:'spot',q:{who:"Coryn wrote:",s:["One article says that","\"reusable bags can be used again and again\"","(Keisha)."],a:2,why:"Use the author's <b>last</b> name: (Liburd)."}},
+{t:'spot',q:{who:"Coryn wrote (the article is by Keisha Liburd):",s:["One article says that","\"reusable bags can be used again and again\"","(Keisha)."],a:2,why:"Use the author's <b>last</b> name: (Liburd)."}},
 {t:'tf',q:"The ending is a good place for a brand-new reason.",a:false,why:"No surprises at the end! Say it again, remind them, strong last line."},
 {t:'mcq',q:"Which sentence is a hook?",o:["Imagine a beach with more bottles than seashells.","Our island should ban plastics because they hurt animals, tourism and the sea.","In conclusion, plastic is bad.","According to Liburd, plastic is a problem."],a:0,why:"\"Imagine…\" pulls the reader right in."},
 {t:'hunt',q:{art:"B2",q:"Tap the sentence that best proves: <b>a plastic ban would hurt small shops.</b>",good:["1.0","1.1"],why:"Paragraph 2 is all about costs for small shops."}},
